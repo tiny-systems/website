@@ -52,8 +52,11 @@ instead, quietly breaking that. So the page prints
 
 To answer from a phone without breaking that, the
 [Tiny Systems app](https://tinysystems.io/) serves its own phone page
-from your Mac (Settings → Answer helpers from your phone). Answers there
-run with the Mac's kubeconfig, the same as `tiny answer`, so the person
-still performs the action. It is reachable only over this Mac's
-Tailscale addresses unless you also allow Wi-Fi, pairs by QR code, and
-signs every request with a key that never crosses the network.
+(Settings → Answer helpers from your phone). Answers there run with the
+Mac's kubeconfig, the same as `tiny answer`, so the person still
+performs the action. The phone reaches it through `phone.tinysystems.io`,
+a relay the Mac connects out to; requests are AES-GCM sealed and
+HMAC-signed with a key that exists only in the QR code and on the two
+devices, so the relay forwards ciphertext it can't read or forge. Direct
+access over Tailscale is an option for people who'd rather skip the
+relay.

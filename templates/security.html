@@ -58,7 +58,7 @@
     <div><dt>Take your logins</dt><dd>No GitHub token, SSH key or cloud login goes inside a helper. Finished work comes back when you pull it to your Mac.</dd></div>
     <div><dt>Be reached from outside</dt><dd>Helpers have no open ports. The app talks to them through the garden&#8217;s own control channel, with your access.</dd></div>
     <div><dt>Use your access without asking</dt><dd>Opening a port, starting another helper or turning on a feature arrives as a card that shows every detail. Only your Allow carries it out, with your access, not the helper&#8217;s.</dd></div>
-    <div><dt>Answer for you from your phone</dt><dd>The phone page is off until you switch it on, reachable only over Tailscale, and every request is signed with a key that never crosses the network.</dd></div>
+    <div><dt>Answer for you from your phone</dt><dd>The phone page is off until you switch it on. Your Mac connects out to phone.tinysystems.io, so nothing on it is reachable from the internet. What travels between your phone and Mac is encrypted with a key that exists only in the code you scanned and on the two devices: the relay passes it along without being able to read it, forge an answer or replay one.</dd></div>
   </dl>
 </div></section>
 
@@ -69,6 +69,7 @@
     <div><dt>Use its Claude or ChatGPT sign-in</dt><dd>By default the sign-in is stored inside each helper, where a tricked helper could read it. For Claude you can keep it out: turn on the key gateway (the key lives in the site filter, which adds it on the way out) or Claude Console federation (no key is stored at all). Either way, a helper can still spend your plan&#8217;s usage.</dd></div>
     <div><dt>Send things to sites you allowed</dt><dd>The list decides where a helper can connect, not what it sends. If a site that accepts uploads is on the list, a tricked helper could post to it. Keep the list short; the refusals log makes that easy.</dd></div>
     <div><dt>Run any command inside its sandbox</dt><dd>Helpers work without asking before each command; the sandbox is what makes that safe. Their questions are cooperative: a helper asks because it&#8217;s told to. What&#8217;s enforced is the sandbox, the site list and the missing keys.</dd></div>
+    <div><dt>Trust the phone page we serve</dt><dd>phone.tinysystems.io serves the page that holds the key on your phone. You rely on it being the open-source page in the app&#8217;s repository, the same trust as installing the app. If you&#8217;d rather not, the app can serve the page itself over Tailscale instead.</dd></div>
     <div><dt>Work with less isolation, if you choose</dt><dd>Turn extra isolation off, and helpers share the computer&#8217;s kernel inside a restricted container. Allow the phone page on Wi-Fi, and someone who can intercept traffic on that network could take over the pairing.</dd></div>
   </dl>
 </div></section>
