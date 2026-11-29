@@ -21,7 +21,9 @@ paying.
 | turn it on | `tiny gateway on` | `tiny federation set …` |
 
 Both apply to Claude sessions. Codex sessions keep their credential in
-`tiny-agent-env` as before.
+`tiny-agent-env` as before: a ChatGPT login (`~/.codex/auth.json`, which
+Codex refreshes in each session) or an OpenAI API key, stored by
+`tiny setup` or by the desktop app.
 
 ## The gateway
 
@@ -122,7 +124,12 @@ In the [desktop app](https://github.com/tiny-systems/tiny-systems), a garden's s
 kept and switch either mode: **Keep the key out of helpers** is the
 gateway (it needs "Sites you allow" on), **Use federation…** takes the
 rule and organization IDs. With federation on, the app offers to remove a
-key still stored in the garden.
+key still stored in the garden. A stored key can be replaced or removed
+there too. The same sheet signs Codex in: **Use this Mac's ChatGPT
+login** copies the login Codex saved on your Mac, **Sign in with
+ChatGPT…** opens `codex login` in Terminal first, or paste an OpenAI API
+key. With "Sites you allow" on, Codex also needs `api.openai.com` and
+`chatgpt.com` on the list; the sheet says when they're missing.
 
 Both modes are switched per namespace. The rest of the confinement is the
 same: see the [threat model](/docs/threat-model/).

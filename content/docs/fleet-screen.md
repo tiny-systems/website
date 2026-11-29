@@ -110,7 +110,15 @@ the helper list or on the Gardens screen, to open its page:
   whole disk), the app measures the folder with `du` in the background,
   every few minutes at most.
 
-**New helper** opens the form with this garden already chosen, and
+A helper that is starting shows the same thing in its own chat: the
+four stages (find a machine, download its software, prepare the
+workspace, start the agent) with the one it's on, and under **Details**
+the pod's recent Kubernetes events and the first lines it printed. A
+stage that fails turns red and says why.
+
+**New helper** opens the form with this garden already chosen (pick
+Claude Code or Codex at the top; the app warns when the garden can't sign
+that one in yet), and
 **Settings** opens the garden's internet and model-key settings (see
 [egress](/docs/egress/) and [model credentials](/docs/model-credentials/)).
 **Delete garden**, for a garden on your Mac, deletes its virtual machine
