@@ -86,6 +86,34 @@ same thing in a helper's **Changes** tab: the files on the left, each
 one's diff on the right, and **Pull…** to copy the project (history and
 uncommitted work included) into a new folder, like `tiny pull`.
 
+## A garden's page in the desktop app
+
+The desktop app calls a namespace a *garden*. Click a garden's name, in
+the helper list or on the Gardens screen, to open its page:
+
+- **Its computer.** Processor, memory and disk for each node, as bars that
+  turn amber and then red as they fill ("1.3 of 4 cores busy", "61 GB
+  free of 100"). The numbers come from the kubelet's stats, so they need
+  the rights to read node stats; without them only disk and memory
+  pressure show.
+- **Needs a look.** Helpers that can't start, in plain words: the image
+  won't download, it keeps crashing, or there's no room for it. This
+  section also counts leftover pods, which are failed pods Kubernetes has
+  already replaced (evictions after a full disk, mostly). **Clean up**
+  deletes those and only those, so nothing running or starting is
+  touched.
+- **Helpers.** How many are working, waiting on you, resting or done,
+  then a row each with its processor, memory and workspace size. A
+  starting helper says what it's waiting on, for example "downloading
+  agent:0.19.15". Where the kubelet can't size a workspace (a
+  `local-path` volume is a folder on the node's disk, so it reports the
+  whole disk), the app measures the folder with `du` in the background,
+  every few minutes at most.
+
+**New helper** opens the form with this garden already chosen, and
+**Settings** opens the garden's internet and model-key settings (see
+[egress](/docs/egress/) and [model credentials](/docs/model-credentials/)).
+
 ## Namespace settings
 
 `☰` toggles the add-ons: [registry cache](/docs/registry-cache/) (and
