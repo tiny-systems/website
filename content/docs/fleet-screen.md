@@ -113,6 +113,11 @@ the helper list or on the Gardens screen, to open its page:
 **New helper** opens the form with this garden already chosen, and
 **Settings** opens the garden's internet and model-key settings (see
 [egress](/docs/egress/) and [model credentials](/docs/model-credentials/)).
+**Delete garden**, for a garden on your Mac, deletes its virtual machine
+and everything in it (helpers, workspaces, conversations) once you type
+the garden's name, and removes the kubeconfig entry the installer added.
+**Remove**, for a garden on another computer, only takes it out of the
+app and out of tiny's profiles; its helpers keep running there.
 
 ## Namespace settings
 
