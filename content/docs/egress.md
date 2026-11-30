@@ -138,9 +138,9 @@ Hosts are checked before they go on the list: write `github.com` or
 `.github.com`, not a URL, a port or a `*` wildcard (the proxy would never
 match those). `remove` takes every line naming exactly that host.
 
-In the [desktop app](https://github.com/tiny-systems/tiny-systems), the same controls are under a garden's
-settings (the sliders button in Gardens): the mode, the list, and the
-sites turned away lately, each with an Allow button. When helpers are
+In the [desktop app](https://github.com/tiny-systems/tiny-systems), the same controls are on a garden's
+**Internet** tab (open the garden from Gardens): the mode, the list, and
+the sites turned away lately, each with an Allow button. When helpers are
 refused a site you haven't looked at yet, the Gardens view says so.
 
 An allowed host goes live in about a minute or two: kubelet syncs the
@@ -153,7 +153,10 @@ the main package registries. For Gemini that means three Google hosts
 (`generativelanguage.googleapis.com`, `cloudcode-pa.googleapis.com` and
 `oauth2.googleapis.com`), not all of `.googleapis.com`. A namespace set up
 before Gemini support doesn't have them; add them to run gemini sessions
-there.
+there. `platform.claude.com` is on the default list too: it's where
+Claude's account sign-in trades your login for a token. A namespace set
+up before tiny v0.19.18 needs it added to sign Claude in from the desktop
+app (the app offers to).
 
 ### What it still does not fix
 

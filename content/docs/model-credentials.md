@@ -120,16 +120,30 @@ its signing keys, which is rare, usually at an upgrade.
   call fails and Claude Code carries on; we haven't seen it change
   anything a session does.
 
-In the [desktop app](https://github.com/tiny-systems/tiny-systems), a garden's settings show where its key is
-kept and switch either mode: **Keep the key out of helpers** is the
-gateway (it needs "Sites you allow" on), **Use federation…** takes the
-rule and organization IDs. With federation on, the app offers to remove a
-key still stored in the garden. A stored key can be replaced or removed
-there too. The same sheet signs Codex in: **Use this Mac's ChatGPT
-login** copies the login Codex saved on your Mac, **Sign in with
-ChatGPT…** opens `codex login` in Terminal first, or paste an OpenAI API
-key. With "Sites you allow" on, Codex also needs `api.openai.com` and
-`chatgpt.com` on the list; the sheet says when they're missing.
+In the [desktop app](https://github.com/tiny-systems/tiny-systems), a garden's **Advanced** tab switches either
+mode: **Keep the Claude key out of helpers** is the gateway (it needs
+"Sites you allow" on), **Set up federation** takes the rule and
+organization IDs. With federation on, the app offers to remove a key
+still stored in the garden.
+
+The garden's **Assistants** tab has a card for each agent, and signs
+each in with your own account with nothing installed on your Mac:
+**Sign in with Claude**, **Sign in with ChatGPT** and **Sign in with
+Google** each start a short-lived
+pod in the garden that runs the agent's own login (`claude setup-token`,
+`codex login`, Gemini CLI's Google sign-in). Your browser opens the
+provider's page; when you finish, the page returns to a local port the
+app forwards into that pod, the pod hands the result back, and the app
+stores it in the garden and deletes the pod. Your password goes only to
+the provider. The pod mounts nothing, gets no Kubernetes token, and sits
+behind the same egress rules as a session. With "Sites you allow" on, the
+login itself needs `platform.claude.com` (Claude), `auth.openai.com`
+(Codex) or `oauth2.googleapis.com` (Gemini); the app names any that are
+missing and offers to add them. A login your Mac already has (Codex's or
+Gemini CLI's) is offered as a shortcut, and an API key can be pasted
+instead. With "Sites you allow" on, Codex also needs `api.openai.com`
+and `chatgpt.com` on the list to work; the Codex card says when they're
+missing.
 
 Both modes are switched per namespace. The rest of the confinement is the
 same: see the [threat model](/docs/threat-model/).

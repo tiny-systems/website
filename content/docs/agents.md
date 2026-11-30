@@ -60,6 +60,12 @@ already have:
   machine, then `tiny setup`: it finds `~/.gemini/oauth_creds.json` and
   offers to store it. A Gemini API key from Google AI Studio works too.
 
+The [desktop app](https://github.com/tiny-systems/tiny-systems) needs
+none of the CLIs on your Mac: its **Sign in with Claude / ChatGPT /
+Google** buttons run the agent's own login in a short-lived pod in the
+garden and open the provider's page in your browser (details in
+[model credentials](/docs/model-credentials/)).
+
 `tiny setup` writes the cluster Secret itself, and the credentials live
 side by side, so a mixed fleet works without extra setup. Each session
 holds only its own agent's credential: the others are blanked in its
