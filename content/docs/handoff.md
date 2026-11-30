@@ -68,6 +68,9 @@ drops you back into the same conversation from any machine.
   and puts the Claude Code or Codex conversation where this Mac's
   assistant looks for that folder, then pauses the helper. The app
   copies the command that carries on (`claude --continue` or `codex
-  resume --last` in that folder) for pasting into Terminal.
+  resume --last` in that folder) for pasting into Terminal. The
+  permissions the helper had in its sandbox (Claude Code's bypass, Codex's
+  never-ask and full access) are recorded in the conversation; they are
+  reset to the asking defaults before it lands on the Mac.
 - No local conversation to carry? [`tiny new --dir .`](/docs/first-session/)
   ships just the folder — same transfer, no transcript.
