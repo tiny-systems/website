@@ -1,6 +1,6 @@
 ---
 title: Handoff
-description: Move the local session you're in — files, dirty changes, transcript — to the cluster mid-conversation.
+description: Move a session mid-conversation, with its files, dirty changes and transcript: from your laptop to a garden, between gardens, and back.
 weight: 25
 section: START
 ---
@@ -17,10 +17,12 @@ tiny handoff
 
 Run from the project directory. In the
 [desktop app](https://github.com/tiny-systems/tiny-systems), **On this
-Mac** (under the gardens in the helper list) lists your Claude Code
-conversations from the last month, one per folder; **Move to garden**
-opens New helper with the folder chosen and **Continue its Claude Code
-conversation** ticked. (Or New helper → **Folder on this Mac** and pick
+Mac** (under the gardens in the helper list) lists your Claude Code and
+Codex conversations from the last month, one per folder and assistant;
+**Move to garden** opens New helper with the folder chosen, the same
+assistant picked and **Continue its conversation** ticked. A Codex
+conversation's recorded folder is rewritten to the helper's, so `codex
+resume --last` there finds it. (Or New helper → **Folder on this Mac** and pick
 it yourself.) Either way it ships three things into a new session:
 
 1. **The working tree**, exactly as it sits — uncommitted changes and
@@ -41,9 +43,9 @@ drops you back into the same conversation from any machine.
 
 - Stop the local claude before handing off. The command warns if the
   transcript was written seconds ago, but it can't see your terminal.
-- Claude Code only. The command reads the local Claude Code transcript,
-  so a Codex session cannot be moved this way. Everything after the move
-  works for either agent.
+- `tiny handoff` moves Claude Code only; the desktop app also moves Codex.
+  Gemini conversations can't move yet: the folder goes, the helper
+  starts a fresh conversation.
 - The tree ships whole, with no `.gitignore` filter and no exclude list.
   A 10GB repo ships 10GB, and `node_modules`, build output and any
   `.env` travel with it — tidy the directory before handing off a
@@ -52,5 +54,20 @@ drops you back into the same conversation from any machine.
   workspace back to a new local directory, and refuses to write into one
   that already has files in it. The session's `.git` stays behind; the
   history is rebuilt locally from a bundle.
+- **Between gardens.** In the app, a helper's **…** menu → **Move to
+  another garden** starts a helper there with the same assistant, model
+  and size, and streams the whole workspace into it: project with `.git`
+  and uncommitted changes, conversation, outbox. It goes helper to helper
+  through the app, never onto the Mac's disk, and it continues the
+  conversation. The source garden's sign-ins, repo deploy key (`~/.ssh`)
+  and any tool logins stay behind, and the receiving side skips them too;
+  the new helper uses its own garden's. The original is paused, not
+  removed: remove it once the new one is working.
+- **Back to this Mac.** **…** → **Move to this Mac** pulls the project
+  into a new folder (as `tiny pull` does, history rebuilt from a bundle)
+  and puts the Claude Code or Codex conversation where this Mac's
+  assistant looks for that folder, then pauses the helper. The app
+  copies the command that carries on (`claude --continue` or `codex
+  resume --last` in that folder) for pasting into Terminal.
 - No local conversation to carry? [`tiny new --dir .`](/docs/first-session/)
   ships just the folder — same transfer, no transcript.
