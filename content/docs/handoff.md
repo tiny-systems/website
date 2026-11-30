@@ -19,8 +19,9 @@ Run from the project directory. In the
 [desktop app](https://github.com/tiny-systems/tiny-systems), **On this
 Mac** (under the gardens in the helper list) lists your Claude Code and
 Codex conversations from the last month, one per folder and assistant;
-**Move to garden** opens New helper with the folder chosen, the same
-assistant picked and **Continue its conversation** ticked. A Codex
+**Copy to garden** opens New helper with the folder chosen, the same
+assistant picked and **Continue its conversation** ticked. Nothing on
+the Mac changes: it's a copy. A Codex
 conversation's recorded folder is rewritten to the helper's, so `codex
 resume --last` there finds it. (Or New helper → **Folder on this Mac** and pick
 it yourself.) Either way it ships three things into a new session:
@@ -35,6 +36,12 @@ it yourself.) Either way it ships three things into a new session:
    agent starts on the resume path, reopens your conversation, and keeps
    working. In our test its first act was `git status && git diff` to
    orient itself, which is exactly what you'd do.
+
+When the files land, a card above the new helper's conversation says
+what arrived: how many files and how big, the top of the project, the
+branch and uncommitted changes, and whether the conversation came. Each
+helper also wears a small mark for its assistant (Claude Code, Codex or
+Gemini CLI).
 
 Then close the laptop. `tiny` shows it working; `tiny attach <name>`
 drops you back into the same conversation from any machine.
@@ -54,20 +61,21 @@ drops you back into the same conversation from any machine.
   workspace back to a new local directory, and refuses to write into one
   that already has files in it. The session's `.git` stays behind; the
   history is rebuilt locally from a bundle.
-- **Between gardens.** In the app, a helper's **…** menu → **Move to
+- **Between gardens.** In the app, a helper's **…** menu → **Copy to
   another garden** starts a helper there with the same assistant, model
   and size, and streams the whole workspace into it: project with `.git`
   and uncommitted changes, conversation, outbox. It goes helper to helper
   through the app, never onto the Mac's disk, and it continues the
   conversation. The source garden's sign-ins, repo deploy key (`~/.ssh`)
   and any tool logins stay behind, and the receiving side skips them too;
-  the new helper uses its own garden's. The original is paused, not
-  removed: remove it once the new one is working.
-- **Back to this Mac.** **…** → **Move to this Mac** pulls the project
+  the new helper uses its own garden's. The card above its conversation
+  lists what arrived. The original is paused, not removed: remove it
+  once the new one is working.
+- **Back to this Mac.** **…** → **Copy to this Mac** pulls the project
   into a new folder (as `tiny pull` does, history rebuilt from a bundle)
   and puts the Claude Code or Codex conversation where this Mac's
-  assistant looks for that folder, then pauses the helper. The app
-  copies the command that carries on (`claude --continue` or `codex
+  assistant looks for that folder, then pauses the helper. A window
+  lists what arrived and offers the command that carries on (`claude --continue` or `codex
   resume --last` in that folder) for pasting into Terminal. The
   permissions the helper had in its sandbox (Claude Code's bypass, Codex's
   never-ask and full access) are recorded in the conversation; they are
