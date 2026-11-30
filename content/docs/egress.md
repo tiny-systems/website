@@ -144,8 +144,11 @@ match those). `remove` takes every line naming exactly that host.
 
 In the [desktop app](https://github.com/tiny-systems/tiny-systems), the same controls are on a garden's
 **Internet** tab (open the garden from Gardens): the mode, the list, and
-the sites turned away lately, each with an Allow button. When helpers are
-refused a site you haven't looked at yet, the Gardens view says so.
+the sites turned away lately, each with **Allow** and **Dismiss**
+(keeps it blocked and takes it off the list until a helper is turned
+away from it again). When helpers are refused a site you haven't looked
+at yet, the Gardens view says so, and a helper that stopped because of
+it offers to allow it from its own chat.
 
 An allowed host goes live in about a minute or two: kubelet syncs the
 ConfigMap into the proxy's volume on its own cycle, and the proxy re-reads

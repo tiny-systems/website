@@ -83,8 +83,36 @@ about.
 
 The [desktop app](https://github.com/tiny-systems/tiny-systems) reads the
 same thing in a helper's **Changes** tab: the files on the left, each
-one's diff on the right, and **Pull…** to copy the project (history and
-uncommitted work included) into a new folder, like `tiny pull`.
+one's diff on the right, reread every few seconds while the tab is open.
+To take the project home (history and uncommitted work included, like
+`tiny pull`), use **… → Copy to this Mac**.
+
+Its **Files** tab browses the helper's workspace volume: the project,
+the files you sent it, and its outbox. Folders come first; each file
+opens in the app (text and images) or saves to your Mac. Tags mark what
+is uncommitted, what arrived with a copy, and what the helper showed you
+in the chat. Sign-ins (`.ssh`, `.claude`, `.codex`…) and the agent's own
+files sit beside these folders and are never listed.
+
+## Size: CPU and memory
+
+The header of a helper in the desktop app shows how much processor and
+memory it is using, against the size it was given (or its machine's, if
+it was given none). Click it, or **… → Change size…**, to give it more
+or less. The helper's pod restarts with the new size in about half a
+minute; its workspace and conversation stay, and it carries on the way
+it does after a rest. Sizes bigger than the garden's biggest machine
+aren't offered, and are refused if asked for. A helper that is resting
+takes the new size when it is resumed.
+
+## A helper that stopped
+
+When a helper stops on an error, the error shows in its chat with what
+to do about it. If its garden only lets helpers reach sites you allow
+and turned some away around then, each one gets an **Allow** button.
+**Start again** gives the helper a fresh pod on the same workspace and
+conversation, on today's software and the garden's current internet
+rules.
 
 ## A garden's page in the desktop app
 
@@ -117,15 +145,17 @@ the pod's recent Kubernetes events and the first lines it printed. A
 stage that fails turns red and says why.
 
 **New helper** opens the form with this garden already chosen (pick
-Claude Code or Codex at the top; the app warns when the garden can't sign
-that one in yet), and
-**Settings** opens the garden's internet and model-key settings (see
-[egress](/docs/egress/) and [model credentials](/docs/model-credentials/)).
-**Delete garden**, for a garden on your Mac, deletes its virtual machine
-and everything in it (helpers, workspaces, conversations) once you type
-the garden's name, and removes the kubeconfig entry the installer added.
-**Remove**, for a garden on another computer, only takes it out of the
-app and out of tiny's profiles; its helpers keep running there.
+Claude Code, Codex or Gemini at the top; the app warns when the garden
+can't sign that one in yet). The page's tabs hold its settings:
+**Assistants** (sign-ins), **Internet** (see [egress](/docs/egress/))
+and **Advanced**: the sandbox switch, where the Claude key is kept (see
+[model credentials](/docs/model-credentials/)), and, last, deleting the
+garden. **Delete garden**, for a garden on your Mac, deletes its virtual
+machine and everything in it (helpers, workspaces, conversations) once
+you type the garden's name, and removes the kubeconfig entry the
+installer added. **Remove**, for a garden on another computer, only
+takes it out of the app and out of tiny's profiles; its helpers keep
+running there.
 
 ## Namespace settings
 
