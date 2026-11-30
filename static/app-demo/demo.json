@@ -22,6 +22,7 @@
         "activity": "Drafting the second paragraph, keeping it under 120 words",
         "message": "",
         "task": "",
+        "agent": "claude",
         "cpu": "210m",
         "mem": "380Mi",
         "age": "12m",
@@ -39,6 +40,7 @@
         "activity": "Opening the getting-started guide link",
         "message": "",
         "task": "",
+        "agent": "codex",
         "cpu": "",
         "mem": "",
         "age": "6m",
@@ -55,6 +57,7 @@
         "activity": "",
         "message": "",
         "task": "",
+        "agent": "claude",
         "cpu": "",
         "mem": "",
         "age": "40m",
@@ -81,6 +84,7 @@
         "activity": "",
         "message": "",
         "task": "",
+        "agent": "gemini",
         "cpu": "",
         "mem": "",
         "age": "25m",
@@ -114,6 +118,7 @@
         "activity": "",
         "message": "",
         "task": "",
+        "agent": "claude",
         "cpu": "",
         "mem": "",
         "age": "2h",
@@ -131,6 +136,7 @@
         "activity": "",
         "message": "",
         "task": "",
+        "agent": "codex",
         "cpu": "",
         "mem": "",
         "age": "1d",
@@ -147,6 +153,7 @@
         "activity": "",
         "message": "It couldn't download the new version: the website it needs isn't on this garden's list of allowed sites.",
         "task": "",
+        "agent": "claude",
         "cpu": "",
         "mem": "",
         "age": "3h",
@@ -163,6 +170,7 @@
         "activity": "",
         "message": "",
         "task": "",
+        "agent": "gemini",
         "cpu": "",
         "mem": "",
         "age": "20s",
@@ -172,7 +180,7 @@
         "stage": "downloading agent:main (this takes a minute when it's new)"
       }
     ],
-    "readAt": "15:26:23",
+    "readAt": "18:56:51",
     "needsYou": 2,
     "running": 4
   },
@@ -201,12 +209,12 @@
       {
         "from": "you",
         "text": "Write the welcome email for new customers. Friendly, short, and link the getting-started guide.",
-        "at": "2026-11-30T15:14:23Z"
+        "at": "2026-11-30T18:44:51Z"
       },
       {
         "from": "helper",
         "text": "Should it come from the team or from you personally?",
-        "at": "2026-11-30T15:17:23Z",
+        "at": "2026-11-30T18:47:51Z",
         "question": "q-b1",
         "options": [
           "From the team",
@@ -217,30 +225,30 @@
       {
         "from": "you",
         "text": "Mention the free onboarding call too.",
-        "at": "2026-11-30T15:22:23Z"
+        "at": "2026-11-30T18:52:51Z"
       }
     ],
     "s-fern": [
       {
         "from": "you",
         "text": "Fix the checkout test that fails on Mondays",
-        "at": "2026-11-30T14:46:23Z"
+        "at": "2026-11-30T18:16:51Z"
       },
       {
         "from": "helper",
         "text": "Found it: the test builds a date from the local clock and assumes a weekday. On Mondays the 'previous business day' wraps to Friday and the expected total is off by one.",
-        "at": "2026-11-30T14:55:23Z"
+        "at": "2026-11-30T18:25:51Z"
       },
       {
         "from": "helper",
         "text": "A month of runs by weekday: every Monday run fails, every other day passes.",
-        "at": "2026-11-30T14:57:23Z",
+        "at": "2026-11-30T18:27:51Z",
         "file": "/workspace/notes/runs-by-weekday.png"
       },
       {
         "from": "helper",
         "text": "The test depends on the local time zone. Should I pin it to UTC, or make the test run in every time zone?",
-        "at": "2026-11-30T15:20:23Z",
+        "at": "2026-11-30T18:50:51Z",
         "question": "q-fern",
         "options": [
           "Pin to UTC",
@@ -253,38 +261,38 @@
       {
         "from": "you",
         "text": "Updating the payment library",
-        "at": "2026-11-30T14:26:23Z"
+        "at": "2026-11-30T17:56:51Z"
       }
     ],
     "s-mint": [
       {
         "from": "you",
         "text": "Added a dark mode to the settings page",
-        "at": "2026-11-30T14:26:23Z"
+        "at": "2026-11-30T17:56:51Z"
       }
     ],
     "s-moss": [
       {
         "from": "you",
         "text": "Summarising last week's support tickets",
-        "at": "2026-11-30T14:26:23Z"
+        "at": "2026-11-30T17:56:51Z"
       }
     ],
     "s-rue": [
       {
         "from": "you",
         "text": "Build the new pricing page from the Figma notes in docs/pricing.md",
-        "at": "2026-11-30T15:01:23Z"
+        "at": "2026-11-30T18:31:51Z"
       },
       {
         "from": "helper",
         "text": "The page is up in the dev server with all three plans and the yearly toggle.",
-        "at": "2026-11-30T15:23:23Z"
+        "at": "2026-11-30T18:53:51Z"
       },
       {
         "from": "helper",
         "text": "Can I open port 5173 so you can look at the page in your browser?",
-        "at": "2026-11-30T15:24:23Z",
+        "at": "2026-11-30T18:54:51Z",
         "question": "q-rue",
         "options": [
           "allow",
@@ -304,14 +312,14 @@
       {
         "from": "you",
         "text": "Translating the help pages into Spanish",
-        "at": "2026-11-30T14:26:23Z"
+        "at": "2026-11-30T17:56:51Z"
       }
     ],
     "s-sorrel": [
       {
         "from": "you",
         "text": "Checking every link in the welcome email",
-        "at": "2026-11-30T14:26:23Z"
+        "at": "2026-11-30T17:56:51Z"
       }
     ]
   },
@@ -418,13 +426,13 @@
       {
         "host": "registry.yarnpkg.com",
         "count": 6,
-        "last": "2026-11-30T15:22:23.275778Z",
+        "last": "2026-11-30T18:52:51.542614Z",
         "lookup": false
       },
       {
         "host": "telemetry.example.dev",
         "count": 2,
-        "last": "2026-11-30T14:55:23.275778Z",
+        "last": "2026-11-30T18:25:51.542614Z",
         "lookup": false
       }
     ],
@@ -453,19 +461,19 @@
         {
           "id": "b1",
           "kind": "you",
-          "at": "2026-11-30T15:14:23Z",
+          "at": "2026-11-30T18:44:51Z",
           "text": "Write the welcome email for new customers. Friendly, short, and link the getting-started guide."
         },
         {
           "id": "b2",
           "kind": "text",
-          "at": "2026-11-30T15:14:23Z",
+          "at": "2026-11-30T18:44:51Z",
           "text": "I'll look at the brand guide and the last two emails we sent, then draft."
         },
         {
           "id": "bt1",
           "kind": "tool",
-          "at": "2026-11-30T15:14:23Z",
+          "at": "2026-11-30T18:44:51Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -477,7 +485,7 @@
         {
           "id": "bt2",
           "kind": "tool",
-          "at": "2026-11-30T15:14:23Z",
+          "at": "2026-11-30T18:44:51Z",
           "tool": {
             "name": "Glob",
             "verb": "Looked for files",
@@ -489,7 +497,7 @@
         {
           "id": "bt3",
           "kind": "tool",
-          "at": "2026-11-30T15:16:23Z",
+          "at": "2026-11-30T18:46:51Z",
           "tool": {
             "name": "Write",
             "verb": "Wrote",
@@ -502,7 +510,7 @@
         {
           "id": "b6",
           "kind": "text",
-          "at": "2026-11-30T15:18:23Z",
+          "at": "2026-11-30T18:48:51Z",
           "text": "First draft is in`emails/welcome.md`. I'm tightening the second paragraph to stay under 120 words."
         }
       ],
@@ -521,19 +529,19 @@
         {
           "id": "f1",
           "kind": "you",
-          "at": "2026-11-30T14:46:23Z",
+          "at": "2026-11-30T18:16:51Z",
           "text": "Fix the checkout test that fails on Mondays"
         },
         {
           "id": "f2",
           "kind": "text",
-          "at": "2026-11-30T14:47:23Z",
+          "at": "2026-11-30T18:17:51Z",
           "text": "I'll reproduce it first, then look at how the test builds its dates."
         },
         {
           "id": "ft1",
           "kind": "tool",
-          "at": "2026-11-30T14:47:23Z",
+          "at": "2026-11-30T18:17:51Z",
           "tool": {
             "name": "Bash",
             "verb": "Ran",
@@ -546,13 +554,13 @@
         {
           "id": "f4",
           "kind": "text",
-          "at": "2026-11-30T14:48:23Z",
+          "at": "2026-11-30T18:18:51Z",
           "text": "It passes today, so I'll pretend it's Monday."
         },
         {
           "id": "ft2",
           "kind": "tool",
-          "at": "2026-11-30T14:48:23Z",
+          "at": "2026-11-30T18:18:51Z",
           "tool": {
             "name": "Bash",
             "verb": "Ran",
@@ -565,7 +573,7 @@
         {
           "id": "ft3",
           "kind": "tool",
-          "at": "2026-11-30T14:50:23Z",
+          "at": "2026-11-30T18:20:51Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -577,7 +585,7 @@
         {
           "id": "ft4",
           "kind": "tool",
-          "at": "2026-11-30T14:50:23Z",
+          "at": "2026-11-30T18:20:51Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -589,7 +597,7 @@
         {
           "id": "ft5",
           "kind": "tool",
-          "at": "2026-11-30T14:50:23Z",
+          "at": "2026-11-30T18:20:51Z",
           "tool": {
             "name": "Grep",
             "verb": "Searched for",
@@ -601,13 +609,13 @@
         {
           "id": "f8",
           "kind": "text",
-          "at": "2026-11-30T14:53:23Z",
+          "at": "2026-11-30T18:23:51Z",
           "text": "Found it. The test uses the **local time zone**, so near midnight on Sunday in UTC it's already Monday where the CI runs:\n\n- `delivery.ts` calls `getDay()` on a local date\n- CI runs in UTC, laptops don't"
         },
         {
           "id": "ft6",
           "kind": "todo",
-          "at": "2026-11-30T14:53:23Z",
+          "at": "2026-11-30T18:23:51Z",
           "todos": [
             {
               "text": "Reproduce the Monday failure",
@@ -630,7 +638,7 @@
         {
           "id": "ft7",
           "kind": "tool",
-          "at": "2026-11-30T14:54:23Z",
+          "at": "2026-11-30T18:24:51Z",
           "tool": {
             "name": "Edit",
             "verb": "Edited",
@@ -644,7 +652,7 @@
         {
           "id": "f11",
           "kind": "text",
-          "at": "2026-11-30T14:55:23Z",
+          "at": "2026-11-30T18:25:51Z",
           "text": "Before I change the test too, one decision is yours."
         }
       ],
