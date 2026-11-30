@@ -112,7 +112,7 @@ denied` marks it: a tool resolving a name itself is a tool ignoring
 
 Switching the allow-list on or off also moves **sessions already in the
 namespace** onto the new route: saving the setting (from the app, `tiny
-settings` or `tiny init`) rewrites each session's proxy variables and
+egress` or `tiny init`) rewrites each session's proxy variables and
 resolver. A running session restarts once and resumes its conversation;
 a paused one picks the change up when it wakes. Before tiny v0.19.20 a
 session kept the route it was born with, so turning the allow-list on
