@@ -73,9 +73,9 @@ Yes — `tiny setup` mints an ed25519 deploy key; you add the public half
 to the repo. Clones happen with that key. Pushes still go through the
 [outbox](/docs/outbox/), so the key never needs write access.
 
-## Claude or Codex?
+## Claude, Codex or Gemini?
 
-[Both](/docs/agents/), per session. We don't have a strong opinion;
+[Any of them](/docs/agents/), per session. We don't have a strong opinion;
 run yours on the plan you already pay for.
 
 ## What's the catch?

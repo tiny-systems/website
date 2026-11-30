@@ -149,7 +149,11 @@ the file when it changes. Nothing restarts.
 
 The list itself is a ConfigMap (`tiny-egress-allow`) if you prefer to edit
 it directly. The default is short on purpose: the agent APIs, GitHub, and
-the main package registries.
+the main package registries. For Gemini that means three Google hosts
+(`generativelanguage.googleapis.com`, `cloudcode-pa.googleapis.com` and
+`oauth2.googleapis.com`), not all of `.googleapis.com`. A namespace set up
+before Gemini support doesn't have them; add them to run gemini sessions
+there.
 
 ### What it still does not fix
 

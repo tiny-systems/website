@@ -16,14 +16,15 @@ tiny new --image registry.internal/yourco/dev:latest "…"
 ## How injection works
 
 You don't bake an agent image. An init container copies the payload
-(claude, codex, a static tmux, `tiny-notify`, the entrypoint) into a
-shared volume, and your image runs with that mounted at `/tiny`. Your
+(claude, codex, a static tmux, `tiny-notify`, the entrypoint; for gemini
+sessions also Node and the Gemini CLI) into a shared volume, and your image runs with that mounted at `/tiny`. Your
 image itself is untouched.
 
 The contract your image must meet is deliberately small:
 
 - **glibc** (debian/ubuntu/fedora-family tags; alpine/musl won't run
-  claude — codex, a static musl binary, runs anywhere)
+  claude or gemini — codex, a static musl binary, runs anywhere; gemini's
+  Node also needs libstdc++, which those families have)
 - **git**
 - **/bin/sh**
 

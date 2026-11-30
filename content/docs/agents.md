@@ -1,50 +1,69 @@
 ---
-title: Claude & Codex
-seotitle: "Claude Code and Codex on Kubernetes — tiny docs"
-description: Claude Code and Codex, picked per session, signed in with the plan you already pay for.
+title: Claude, Codex & Gemini
+seotitle: "Claude Code, Codex and Gemini CLI on Kubernetes — tiny docs"
+description: Claude Code, Codex and Gemini CLI, picked per session, signed in with the plan you already pay for.
 weight: 65
 section: SESSIONS
 ---
 
-tiny runs two coding agents. Claude Code is the default; OpenAI's Codex
-is one flag away:
+tiny runs three coding agents. Claude Code is the default; OpenAI's
+Codex and Google's Gemini CLI are one flag away:
 
 ```
-tiny new "fix the flaky test"                 # Claude Code
-tiny new --agent codex "fix the flaky test"   # Codex
+tiny new "fix the flaky test"                  # Claude Code
+tiny new --agent codex "fix the flaky test"    # Codex
+tiny new --agent gemini "fix the flaky test"   # Gemini CLI
 tiny new --agent codex --model gpt-5.2-codex "…"
 ```
 
-`--model` works for both (`claude --model` / `codex -m` underneath), and
-the `o` options form on the fleet screen has both fields. The rest of the
-runtime does not care which agent is inside: the fleet screen, the
-[gate](/docs/gate/) tools, the durable inbox and pod-death resume behave
-the same. We test both agents by killing their pods mid-task.
+`--model` works for all three (`claude --model` / `codex -m` /
+`gemini -m` underneath), and the `o` options form on the fleet screen has
+both fields. The rest of the runtime does not care which agent is inside:
+the fleet screen, the [gate](/docs/gate/) tools, the durable inbox and
+pod-death resume behave the same. In the
+[desktop app](https://github.com/tiny-systems/tiny-systems), New helper
+starts with the choice of the three.
+
+Gemini is the newest. Its session runs Gemini CLI with `--yolo` inside
+the pod (the pod is the sandbox; the gate is the approval) and with its
+own `ask_user` tool turned off, so its questions arrive through
+`ask_human` like the others'. After a pod restart it reopens the newest
+chat with `--resume latest`. Unlike Claude's, its usage-limit resume
+hasn't been through a real limit for us yet.
 
 ## What the payload carries
 
-The [injected payload](/docs/images/) holds both CLIs, with versions
-pinned by the agent image. Agents don't self-update inside a workspace; a
-new agent version arrives as a new image. Codex is a static musl binary,
-so codex sessions run even in images claude can't (alpine).
+The [injected payload](/docs/images/) holds all three CLIs, with
+versions pinned by the agent image. Agents don't self-update inside a
+workspace; a new agent version arrives as a new image. Codex is a static
+musl binary, so codex sessions run even in images claude can't (alpine).
+Gemini CLI is a Node program: Node travels with it, and only gemini
+sessions get that part of the payload copied in, so the others start no
+slower. Node needs glibc and libstdc++, which debian, ubuntu and fedora
+images have.
 
 Each agent keeps its state on the workspace volume (`/workspace/.claude`,
-`/workspace/.codex`), which is why a replacement pod resumes the
-transcript instead of starting over.
+`/workspace/.codex`, `/workspace/.gemini`), which is why a replacement
+pod resumes the transcript instead of starting over.
 
 ## Credentials
 
-Both agents sign in the way they do on your laptop, on the subscription
-you already have:
+Each agent signs in the way it does on your laptop, on the plan you
+already have:
 
 - **Claude** — `claude setup-token` (Pro/Max) or an Anthropic API key;
   `tiny setup` stores either.
 - **Codex** — run `codex login` on your machine (ChatGPT Plus/Pro), then
   `tiny setup`: it finds the login and offers to store it. An
   `OPENAI_API_KEY` works too.
+- **Gemini** — sign in to Gemini CLI with your Google account on your
+  machine, then `tiny setup`: it finds `~/.gemini/oauth_creds.json` and
+  offers to store it. A Gemini API key from Google AI Studio works too.
 
-`tiny setup` writes the cluster Secret itself, and both credentials live
-side by side, so a mixed fleet works without extra setup. To keep the
+`tiny setup` writes the cluster Secret itself, and the credentials live
+side by side, so a mixed fleet works without extra setup. Each session
+holds only its own agent's credential: the others are blanked in its
+container, so a Claude session never sees the Google or ChatGPT login. To keep the
 Claude credential out of agent pods altogether, see
 [keeping the model key out of pods](/docs/model-credentials/). A session whose
 token expired says so on the fleet screen in the agent's own words;
@@ -106,9 +125,9 @@ finished command session as `✓ exited 0` or `✗ exited N`.
 
 ## House rules
 
-Claude reads `CLAUDE.md` and Codex reads `AGENTS.md`. tiny seeds both
-with the same rules: keep the title current, ask before doing anything
+Claude reads `CLAUDE.md`, Codex `AGENTS.md` and Gemini `GEMINI.md`.
+tiny seeds all three with the same rules: keep the title current, ask before doing anything
 hard to undo, use the outbox, spawn specialists for missing toolchains.
-Edit either file in the workspace and your version stays.
+Edit any of them in the workspace and your version stays.
 
 Running Codex on your own cluster instead of OpenAI's: [tiny vs Codex cloud](/compare/codex-cloud/).

@@ -47,8 +47,8 @@ tiny new [task]
 | `--repo <git URL>` | clone a repo into the workspace |
 | `--dir <path>` | ship a local folder instead — uncommitted changes and `.git` included, no remote needed |
 | `--image <ref>` | any glibc image with git; the agent injects itself into it |
-| `--agent claude\|codex` | which [agent](/docs/agents/) to run |
-| `--model <name>` | model override (`claude --model` / `codex -m`) |
+| `--agent claude\|codex\|gemini` | which [agent](/docs/agents/) to run |
+| `--model <name>` | model override (`claude --model` / `codex -m` / `gemini -m`) |
 | `--cpu`, `--memory` | per-session requests (memory is also the limit) |
 | `--user <uid>` | for images wired to a specific user (buildah: 1000) |
 | `--runtime-class <name>` | run under a sandboxed runtime the cluster provides, e.g. `gvisor` or `kata`, or `none` to skip the namespace sandbox; see [images](/docs/images/#sandboxed-runtimes-gvisor-and-kata) |
