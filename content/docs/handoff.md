@@ -1,6 +1,6 @@
 ---
 title: Handoff
-description: Move a session mid-conversation, with its files, dirty changes and transcript: from your laptop to a garden, between gardens, and back.
+description: "Copy a session mid-conversation, with its files, dirty changes and transcript: from your laptop to a garden, between gardens, and back."
 weight: 25
 section: START
 ---
