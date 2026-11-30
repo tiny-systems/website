@@ -110,9 +110,13 @@ A refused lookup is logged like a refused connect, and `tiny egress
 denied` marks it: a tool resolving a name itself is a tool ignoring
 `HTTPS_PROXY`, and allow-listing the host will not help it.
 
-Both changes reach **sessions started after the switch**. A session
-already running keeps the resolver and the direct route it was born
-with until it is recreated: a pod restart reuses the same template.
+Switching the allow-list on or off also moves **sessions already in the
+namespace** onto the new route: saving the setting (from the app, `tiny
+settings` or `tiny init`) rewrites each session's proxy variables and
+resolver. A running session restarts once and resumes its conversation;
+a paused one picks the change up when it wakes. Before tiny v0.19.20 a
+session kept the route it was born with, so turning the allow-list on
+cut existing sessions off until they were recreated.
 
 ### Seeing what was refused, and widening the list
 
