@@ -172,6 +172,22 @@ so no controller and no extra permissions are involved. A new schedule
 waits for its first time rather than going at once. A helper resting
 when one is due gets it once when it wakes, not once per missed time.
 
+## Pull requests
+
+Helpers can't push: they hold no git credentials. A helper finishes by
+writing its branch as a bundle to `/workspace/outbox/`, and **Changes**
+lists it as a finished branch waiting to go to GitHub. **Open pull
+request** does the courier's job from your Mac: it copies the bundle out,
+makes a blobless clone of the repository, pushes the branch with your own
+`gh` sign-in, and opens the pull request (title and description from the
+branch's last commit). The link is kept on the session, so the pull
+request shows under the conversation with its checks: passed, running,
+failing. **Send failures to …** gives the helper the failed checks and the
+last 60 lines of each failed job's log; when it bundles the branch again,
+**Update pull request** pushes the new commits to the same pull request.
+
+You need GitHub's `gh` installed and signed in (`gh auth login`).
+
 ## MCP servers from this Mac
 
 New helper lists the MCP servers Claude Code uses on this Mac (yours, and
