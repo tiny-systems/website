@@ -99,11 +99,22 @@ files sit beside these folders and are never listed.
 The header of a helper in the desktop app shows how much processor and
 memory it is using, against the size it was given (or its machine's, if
 it was given none). Click it, or **… → Change size…**, to give it more
-or less. The helper's pod restarts with the new size in about half a
-minute; its workspace and conversation stay, and it carries on the way
-it does after a rest. Sizes bigger than the garden's biggest machine
-aren't offered, and are refused if asked for. A helper that is resting
-takes the new size when it is resumed.
+or less: processor and memory each have a slider, and a tick box,
+**Whatever the machine has free**, that leaves the size to the garden.
+Untick it to set your own. The sliders stop at the garden's biggest
+machine, and bigger sizes are refused if asked for another way. The
+helper's pod restarts with the new size in about half a minute; its
+workspace and conversation stay, and it carries on the way it does after
+a rest. A helper that is resting takes the new size when it is resumed.
+
+## Model and effort
+
+The pill beside the size shows how full the helper's memory (its model's
+context window) is. Its menu starts with the model and the effort it
+works at, such as "Opus 5.5, high effort", then offers **Compact the
+conversation**, a switch to the other Claude model, and **Effort…**:
+low, medium, high, xhigh or max. More effort thinks longer and spends
+more of the plan; the change applies from the helper's next turn.
 
 ## A helper that stopped
 
