@@ -73,6 +73,8 @@
   const keeping = {};
   const queued = {};
   const schedules = {};
+  const mcp = {};
+  const prs = {};
   const nextAt = (hm) => {
     const [h, m] = hm.split(':').map(Number);
     const d = new Date(); d.setHours(h, m, 0, 0);
@@ -109,6 +111,19 @@
     RemoveSchedule: async (t, name, id) => { await ready; schedules[name] = (schedules[name] || []).filter((x) => x.id !== id); return null; },
     PauseSchedule: async (t, name, id, paused) => { await ready; for (const x of schedules[name] || []) if (x.id === id) x.paused = paused; return null; },
     SearchMac: async (q) => { await ready; return /colour|color/i.test(q) ? [{ dir: '/Users/you/Work/shop', name: 'shop', agent: 'claude', hits: [{ kind: 'you', at: new Date(Date.now() - 3600e3).toISOString(), text: 'Fix the checkout button colour on mobile' }] }] : []; },
+    Suggestion: async (t, name) => { await ready; return name === 's-sorrel' ? 'Check the pricing and help links next' : ''; },
+    MacMCPServers: async (dir) => { await ready; return [
+      { name: 'higgsfield', url: 'https://mcp.higgsfield.ai/mcp', kind: 'web' },
+      { name: 'linear', url: 'https://mcp.linear.app/mcp', kind: 'web' },
+      { name: 'home-assistant', url: 'http://ha.local/mcp', kind: 'key' },
+      { name: 'getfound', kind: 'local' },
+    ]; },
+    HelperMCP: async (t, name) => { await ready; return clone(mcp[name] || []); },
+    SetHelperMCP: async (t, name, keep, more) => { await ready; const all = { higgsfield: 'https://mcp.higgsfield.ai/mcp', linear: 'https://mcp.linear.app/mcp' }; mcp[name] = [...(mcp[name] || []).filter((m) => keep.includes(m.name)), ...more.map((n) => ({ name: n, url: all[n] }))]; return null; },
+    SignInMCP: async () => { await ready; return null; },
+    OpenPR: async (t, name, bundle) => { await ready; prs[name] = { url: 'https://github.com/acme/shop/pull/42', number: 42, title: 'Welcome email for new customers', state: 'OPEN', passed: 3, pending: 0, failing: ['lint'] }; return clone(prs[name]); },
+    HelperPR: async (t, name) => { await ready; return prs[name] ? clone(prs[name]) : null; },
+    SendCIFailures: async () => { await ready; return null; },
     Queue: async (t, name) => { await ready; return clone(queued[name] || []); },
     Unqueue: async (t, name, id) => { await ready; queued[name] = (queued[name] || []).filter((q) => q.id !== id); return null; },
     SendQueuedNow: async (t, name, id) => { await ready; queued[name] = (queued[name] || []).filter((q) => q.id !== id); return null; },
