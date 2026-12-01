@@ -181,7 +181,7 @@
         "stage": "downloading the assistant (about 1 GB the first time)"
       }
     ],
-    "readAt": "13:43:42",
+    "readAt": "18:24:38",
     "needsYou": 2,
     "running": 4
   },
@@ -210,12 +210,12 @@
       {
         "from": "you",
         "text": "Write the welcome email for new customers. Friendly, short, and link the getting-started guide.",
-        "at": "2026-12-01T13:31:42Z"
+        "at": "2026-12-01T18:12:38Z"
       },
       {
         "from": "helper",
         "text": "Should it come from the team or from you personally?",
-        "at": "2026-12-01T13:34:42Z",
+        "at": "2026-12-01T18:15:38Z",
         "question": "q-b1",
         "options": [
           "From the team",
@@ -224,32 +224,38 @@
         "answer": "From the team"
       },
       {
+        "from": "helper",
+        "text": "The first draft, from the team.",
+        "at": "2026-12-01T18:17:38Z",
+        "file": "/workspace/repo/emails/welcome.md"
+      },
+      {
         "from": "you",
         "text": "Mention the free onboarding call too.",
-        "at": "2026-12-01T13:39:42Z"
+        "at": "2026-12-01T18:20:38Z"
       }
     ],
     "s-fern": [
       {
         "from": "you",
         "text": "Fix the checkout test that fails on Mondays",
-        "at": "2026-12-01T13:03:42Z"
+        "at": "2026-12-01T17:44:38Z"
       },
       {
         "from": "helper",
         "text": "Found it: the test builds a date from the local clock and assumes a weekday. On Mondays the 'previous business day' wraps to Friday and the expected total is off by one.",
-        "at": "2026-12-01T13:12:42Z"
+        "at": "2026-12-01T17:53:38Z"
       },
       {
         "from": "helper",
         "text": "A month of runs by weekday: every Monday run fails, every other day passes.",
-        "at": "2026-12-01T13:14:42Z",
+        "at": "2026-12-01T17:55:38Z",
         "file": "/workspace/notes/runs-by-weekday.png"
       },
       {
         "from": "helper",
         "text": "The test depends on the local time zone. Should I pin it to UTC, or make the test run in every time zone?",
-        "at": "2026-12-01T13:37:42Z",
+        "at": "2026-12-01T17:49:38Z",
         "question": "q-fern",
         "options": [
           "Pin to UTC",
@@ -262,38 +268,38 @@
       {
         "from": "you",
         "text": "Updating the payment library",
-        "at": "2026-12-01T12:43:42Z"
+        "at": "2026-12-01T17:24:38Z"
       }
     ],
     "s-mint": [
       {
         "from": "you",
         "text": "Added a dark mode to the settings page",
-        "at": "2026-12-01T12:43:42Z"
+        "at": "2026-12-01T17:24:38Z"
       }
     ],
     "s-moss": [
       {
         "from": "you",
         "text": "Summarising last week's support tickets",
-        "at": "2026-12-01T12:43:42Z"
+        "at": "2026-12-01T17:24:38Z"
       }
     ],
     "s-rue": [
       {
         "from": "you",
         "text": "Build the new pricing page from the Figma notes in docs/pricing.md",
-        "at": "2026-12-01T13:18:42Z"
+        "at": "2026-12-01T17:59:38Z"
       },
       {
         "from": "helper",
         "text": "The page is up in the dev server with all three plans and the yearly toggle.",
-        "at": "2026-12-01T13:40:42Z"
+        "at": "2026-12-01T18:21:38Z"
       },
       {
         "from": "helper",
         "text": "Can I open port 5173 so you can look at the page in your browser?",
-        "at": "2026-12-01T13:41:42Z",
+        "at": "2026-12-01T18:22:38Z",
         "question": "q-rue",
         "options": [
           "allow",
@@ -313,14 +319,14 @@
       {
         "from": "you",
         "text": "Translating the help pages into Spanish",
-        "at": "2026-12-01T12:43:42Z"
+        "at": "2026-12-01T17:24:38Z"
       }
     ],
     "s-sorrel": [
       {
         "from": "you",
         "text": "Checking every link in the welcome email",
-        "at": "2026-12-01T12:43:42Z"
+        "at": "2026-12-01T17:24:38Z"
       }
     ]
   },
@@ -330,6 +336,12 @@
       "type": "image/png",
       "data": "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",
       "size": 1715
+    },
+    "/workspace/repo/emails/welcome.md": {
+      "name": "welcome.md",
+      "type": "text/markdown; charset=utf-8",
+      "data": "IyBXZWxjb21lIGFib2FyZAoKSGkgdGhlcmUsCgpUaGFua3MgZm9yIGpvaW5pbmcuIFRoZSBnZXR0aW5nLXN0YXJ0ZWQgZ3VpZGUgd2Fsa3MgeW91IHRocm91Z2ggeW91ciBmaXJzdCBwcm9qZWN0IGluIHRlbiBtaW51dGVzLgoKQm9vayBhIGZyZWUgb25ib2FyZGluZyBjYWxsIGFueSB0aW1lLgoKVGhlIHRlYW0K",
+      "size": 177
     }
   },
   "changes": {
@@ -340,6 +352,12 @@
           "path": "emails/welcome.md",
           "added": 9,
           "deleted": 0,
+          "committed": false
+        },
+        {
+          "path": "emails/header.png",
+          "added": -1,
+          "deleted": -1,
           "committed": false
         }
       ],
@@ -438,13 +456,13 @@
       {
         "host": "registry.yarnpkg.com",
         "count": 6,
-        "last": "2026-12-01T13:39:42.595333Z",
+        "last": "2026-12-01T18:20:38.058051Z",
         "lookup": false
       },
       {
         "host": "telemetry.example.dev",
         "count": 2,
-        "last": "2026-12-01T13:12:42.595333Z",
+        "last": "2026-12-01T17:53:38.058051Z",
         "lookup": false
       }
     ],
@@ -468,24 +486,24 @@
   },
   "transcripts": {
     "s-basil": {
-      "version": 10,
+      "version": 11,
       "entries": [
         {
           "id": "b1",
           "kind": "you",
-          "at": "2026-12-01T13:31:42Z",
+          "at": "2026-12-01T18:12:38Z",
           "text": "Write the welcome email for new customers. Friendly, short, and link the getting-started guide."
         },
         {
           "id": "b2",
           "kind": "text",
-          "at": "2026-12-01T13:31:42Z",
+          "at": "2026-12-01T18:12:38Z",
           "text": "I'll look at the brand guide and the last two emails we sent, then draft."
         },
         {
           "id": "bt1",
           "kind": "tool",
-          "at": "2026-12-01T13:31:42Z",
+          "at": "2026-12-01T18:12:38Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -497,7 +515,7 @@
         {
           "id": "bt2",
           "kind": "tool",
-          "at": "2026-12-01T13:31:42Z",
+          "at": "2026-12-01T18:12:38Z",
           "tool": {
             "name": "Glob",
             "verb": "Looked for files",
@@ -509,7 +527,7 @@
         {
           "id": "bt3",
           "kind": "tool",
-          "at": "2026-12-01T13:33:42Z",
+          "at": "2026-12-01T18:14:38Z",
           "tool": {
             "name": "Write",
             "verb": "Wrote",
@@ -520,9 +538,15 @@
           }
         },
         {
+          "id": "b5a",
+          "kind": "you",
+          "at": "2026-12-01T18:15:38Z",
+          "text": "Answer to your question \"q-b1\" (Should it come from the team or from you personally?): From the team"
+        },
+        {
           "id": "b6",
           "kind": "text",
-          "at": "2026-12-01T13:35:42Z",
+          "at": "2026-12-01T18:16:38Z",
           "text": "First draft is in`emails/welcome.md`. I'm tightening the second paragraph to stay under 120 words."
         }
       ],
@@ -531,6 +555,7 @@
       "agent": "claude",
       "usage": {
         "model": "claude-sonnet-5-5",
+        "effort": "high",
         "context": 41003,
         "output": 2300
       }
@@ -541,25 +566,25 @@
         {
           "id": "f0",
           "kind": "you",
-          "at": "2026-12-01T13:02:42Z",
+          "at": "2026-12-01T17:43:38Z",
           "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.\n\n\u003csystem-reminder\u003e\n\u003ctools-used-before-summary\u003eBash, Edit, Read\u003c/tools-used-before-summary\u003e\n\u003c/system-reminder\u003e\nSummary:\n1. **Primary request:** fix the flaky checkout test.\n2. **Done so far:** reproduced it locally; it passes on every day but Monday.\n3. **Next:** find where the delivery date is built."
         },
         {
           "id": "f1",
           "kind": "you",
-          "at": "2026-12-01T13:03:42Z",
+          "at": "2026-12-01T17:44:38Z",
           "text": "Fix the checkout test that fails on Mondays"
         },
         {
           "id": "f2",
           "kind": "text",
-          "at": "2026-12-01T13:04:42Z",
+          "at": "2026-12-01T17:45:38Z",
           "text": "I'll reproduce it first, then look at how the test builds its dates."
         },
         {
           "id": "ft1",
           "kind": "tool",
-          "at": "2026-12-01T13:04:42Z",
+          "at": "2026-12-01T17:45:38Z",
           "tool": {
             "name": "Bash",
             "verb": "Ran",
@@ -572,13 +597,13 @@
         {
           "id": "f4",
           "kind": "text",
-          "at": "2026-12-01T13:05:42Z",
+          "at": "2026-12-01T17:46:38Z",
           "text": "It passes today, so I'll pretend it's Monday."
         },
         {
           "id": "ft2",
           "kind": "tool",
-          "at": "2026-12-01T13:05:42Z",
+          "at": "2026-12-01T17:46:38Z",
           "tool": {
             "name": "Bash",
             "verb": "Ran",
@@ -591,7 +616,7 @@
         {
           "id": "ft3",
           "kind": "tool",
-          "at": "2026-12-01T13:07:42Z",
+          "at": "2026-12-01T17:48:38Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -603,7 +628,7 @@
         {
           "id": "ft4",
           "kind": "tool",
-          "at": "2026-12-01T13:07:42Z",
+          "at": "2026-12-01T17:48:38Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -615,7 +640,7 @@
         {
           "id": "ft5",
           "kind": "tool",
-          "at": "2026-12-01T13:07:42Z",
+          "at": "2026-12-01T17:48:38Z",
           "tool": {
             "name": "Grep",
             "verb": "Searched for",
@@ -627,13 +652,13 @@
         {
           "id": "f8",
           "kind": "text",
-          "at": "2026-12-01T13:10:42Z",
+          "at": "2026-12-01T17:51:38Z",
           "text": "Found it. The test uses the **local time zone**, so near midnight on Sunday in UTC it's already Monday where the CI runs:\n\n- `delivery.ts` calls `getDay()` on a local date\n- CI runs in UTC, laptops don't"
         },
         {
           "id": "ft6",
           "kind": "todo",
-          "at": "2026-12-01T13:10:42Z",
+          "at": "2026-12-01T17:51:38Z",
           "todos": [
             {
               "text": "Reproduce the Monday failure",
@@ -656,7 +681,7 @@
         {
           "id": "ft7",
           "kind": "tool",
-          "at": "2026-12-01T13:11:42Z",
+          "at": "2026-12-01T17:52:38Z",
           "tool": {
             "name": "Edit",
             "verb": "Edited",
@@ -670,7 +695,7 @@
         {
           "id": "f11",
           "kind": "text",
-          "at": "2026-12-01T13:12:42Z",
+          "at": "2026-12-01T17:53:38Z",
           "text": "Before I change the test too, one decision is yours."
         }
       ],
@@ -743,34 +768,34 @@
   "plans": [
     {
       "agent": "claude",
-      "at": "2026-12-01T13:41:42.590981Z",
+      "at": "2026-12-01T18:22:38.050796Z",
       "windows": [
         {
           "minutes": 300,
           "used": 62,
-          "resetsAt": "2026-12-01T15:20:42.590981Z"
+          "resetsAt": "2026-12-01T20:01:38.050796Z"
         },
         {
           "minutes": 10080,
           "used": 31,
-          "resetsAt": "2026-12-04T11:43:42.590981Z"
+          "resetsAt": "2026-12-04T16:24:38.050796Z"
         }
       ],
       "from": "s-basil"
     },
     {
       "agent": "codex",
-      "at": "2026-12-01T13:37:42.590981Z",
+      "at": "2026-12-01T18:18:38.050796Z",
       "windows": [
         {
           "minutes": 300,
           "used": 18,
-          "resetsAt": "2026-12-01T17:43:42.590981Z"
+          "resetsAt": "2026-12-01T22:24:38.050796Z"
         },
         {
           "minutes": 10080,
           "used": 44,
-          "resetsAt": "2026-12-06T13:43:42.590981Z"
+          "resetsAt": "2026-12-06T18:24:38.050796Z"
         }
       ],
       "from": "s-rue"
@@ -783,33 +808,39 @@
         "name": "emails",
         "dir": true,
         "size": 0,
-        "modified": "2026-12-01T13:23:42.590982Z"
+        "modified": "2026-12-01T18:04:38.0508Z"
       },
       {
         "name": "src",
         "dir": true,
         "size": 0,
-        "modified": "2026-12-01T13:23:42.590982Z"
+        "modified": "2026-12-01T18:04:38.0508Z"
       },
       {
         "name": "package.json",
         "dir": false,
         "size": 812,
-        "modified": "2026-12-01T13:23:42.590982Z"
+        "modified": "2026-12-01T18:04:38.0508Z"
       },
       {
         "name": "README.md",
         "dir": false,
         "size": 2140,
-        "modified": "2026-12-01T13:23:42.590982Z"
+        "modified": "2026-12-01T18:04:38.0508Z"
       }
     ],
     "repo/emails": [
       {
+        "name": "header.png",
+        "dir": false,
+        "size": 18342,
+        "modified": "2026-12-01T18:04:38.050802Z"
+      },
+      {
         "name": "welcome.md",
         "dir": false,
         "size": 1290,
-        "modified": "2026-12-01T13:23:42.590983Z"
+        "modified": "2026-12-01T18:04:38.050802Z"
       }
     ],
     "repo/src": [
@@ -817,13 +848,13 @@
         "name": "send.js",
         "dir": false,
         "size": 3304,
-        "modified": "2026-12-01T13:23:42.590983Z"
+        "modified": "2026-12-01T18:04:38.054578Z"
       },
       {
         "name": "templates.js",
         "dir": false,
         "size": 1820,
-        "modified": "2026-12-01T13:23:42.590983Z"
+        "modified": "2026-12-01T18:04:38.054578Z"
       }
     ],
     "uploads": [
@@ -831,7 +862,7 @@
         "name": "notes-from-sales.txt",
         "dir": false,
         "size": 1460,
-        "modified": "2026-12-01T13:23:42.590984Z"
+        "modified": "2026-12-01T18:04:38.05458Z"
       }
     ]
   },
@@ -842,5 +873,39 @@
     "repo/src/send.js": "// send.js\n",
     "repo/src/templates.js": "// templates.js\n",
     "uploads/notes-from-sales.txt": "From the sales call on Tuesday:\n- new customers ask about onboarding first\n- keep it short, they read it on a phone\n"
+  },
+  "images": {
+    "repo/emails/header.png": {
+      "name": "header.png",
+      "type": "image/png",
+      "data": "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",
+      "size": 1715
+    }
+  },
+  "sizes": {
+    "outbox": {
+      "total": 0,
+      "dirs": {}
+    },
+    "repo": {
+      "total": 27708,
+      "git": 48211,
+      "dirs": {
+        "emails": 19632,
+        "src": 5124
+      }
+    },
+    "repo/emails": {
+      "total": 19632,
+      "dirs": {}
+    },
+    "repo/src": {
+      "total": 5124,
+      "dirs": {}
+    },
+    "uploads": {
+      "total": 1460,
+      "dirs": {}
+    }
   }
 }
