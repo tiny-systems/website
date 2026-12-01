@@ -157,6 +157,29 @@ It switches itself off after 30 rounds without a message from you, or
 after 3 rounds in a row in which neither the project nor the reply
 changed. The switch is the file `/workspace/.tiny/keep-going`.
 
+## Voice input
+
+The microphone button beside Send turns speech into a message. Click it,
+talk, and the words appear in the box as you say them, after anything
+you already typed; click again, press Esc or send to stop. Nothing is
+sent until you press Send, so you can fix a word first.
+
+It's macOS's own speech recognition, in your Mac's language. Where the
+language supports it, recognition runs on the Mac and no audio leaves it;
+otherwise macOS uses Apple's speech service. The first time, macOS asks
+for the microphone and for speech recognition. If either was turned
+off, the app offers to open the System Settings pane where it's turned
+back on.
+
+## Restarting a helper
+
+**… → Restart…**, or **Restart…** in the Monitoring tab, gives a helper a
+fresh container on the garden's current helper software and internet
+rules, in about half a minute. Its files and conversation stay. Use it
+for a helper that's stuck, or to pick up a new tiny release. A helper in
+the middle of a turn is interrupted, and the confirm says so. A helper
+that stopped on an error offers **Start again**, which does the same.
+
 ## After this turn: queued messages
 
 A message you send while a helper works reaches it after the current
