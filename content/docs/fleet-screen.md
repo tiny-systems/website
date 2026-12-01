@@ -213,8 +213,9 @@ when one is due gets it once when it wakes, not once per missed time.
 ## Pull requests
 
 Helpers can't push: they hold no git credentials. A helper finishes by
-writing its branch as a bundle to `/workspace/outbox/`, and **Changes**
-lists it as a finished branch waiting to go to GitHub. **Open pull
+writing its branch as a bundle to `/workspace/outbox/`. A card under the
+conversation, and the **Changes** tab, show it as a finished branch
+waiting to go to GitHub; nothing pushes it until you do. **Open pull
 request** does the courier's job from your Mac: it copies the bundle out,
 makes a blobless clone of the repository, pushes the branch with your own
 `gh` sign-in, and opens the pull request (title and description from the
