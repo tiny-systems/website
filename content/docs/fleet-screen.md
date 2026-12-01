@@ -181,6 +181,13 @@ helper's last 20 conversations, the messages and replies only, not the
 steps. Click a match to open that chat with the matches highlighted.
 Paused helpers are searched once they wake.
 
+It also searches the Claude Code and Codex conversations on this Mac from
+the last 90 days, listed with **This Mac** and a **Copy to garden**
+button. For those the app keeps an index of the messages alone (no tool
+output) in `~/Library/Caches/Tiny Systems`, built in the background when
+it starts and read on from where it stopped, so a search takes a moment
+only the first time.
+
 ## A garden's page in the desktop app
 
 The desktop app calls a namespace a *garden*. Click a garden's name, in
