@@ -142,6 +142,21 @@ It switches itself off after 30 rounds without a message from you, or
 after 3 rounds in a row in which neither the project nor the reply
 changed. The switch is the file `/workspace/.tiny/keep-going`.
 
+## After this turn: queued messages
+
+A message you send while a helper works reaches it after the current
+step, in the middle of its turn. To wait until the helper is done
+instead, press **After this turn** beside Send (or ⌥↩). The message
+waits in the helper's inbox and the conversation shows it under the
+working line. Queued messages go one per turn, oldest first: the helper
+finishes, gets the first, works on it, and only then gets the next.
+**Send now** sends one at once; × takes it back before it goes.
+
+The queue is part of the session (`spec.inbox`, marked `queued`), so it
+carries on with the app closed and survives a restart. A garden whose
+Session CRD predates it sends the message at once and says so; `tiny
+init` upgrades it.
+
 ## Search every conversation
 
 The search box above the helper list filters helpers by name and, below
