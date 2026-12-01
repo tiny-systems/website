@@ -172,6 +172,23 @@ so no controller and no extra permissions are involved. A new schedule
 waits for its first time rather than going at once. A helper resting
 when one is due gets it once when it wakes, not once per missed time.
 
+## MCP servers from this Mac
+
+New helper lists the MCP servers Claude Code uses on this Mac (yours, and
+the chosen folder's). A server with a web address a helper can reach is
+ticked when you send a folder; it becomes one of the helper's own MCP
+servers (`spec.mcpServers`). Two kinds stay on this Mac: a server that
+sends a key from your settings (the key isn't copied into the garden),
+and one that runs as a program here.
+
+**… → MCP servers…** shows a helper's servers, drops or adds them (the
+helper restarts, files and conversation kept), and signs in. **Sign in**
+runs `claude mcp login` inside the helper, opens the sign-in page in your
+browser, and forwards the server's sign-in return port (47101 and up)
+from this Mac into the helper, so the page comes back there. The sign-in
+is saved in the helper's workspace and outlives restarts; the helper
+restarts once to use it. Signing in works for Claude Code helpers.
+
 ## Search every conversation
 
 The search box above the helper list filters helpers by name and, below
