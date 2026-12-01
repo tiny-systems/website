@@ -157,6 +157,21 @@ carries on with the app closed and survives a restart. A garden whose
 Session CRD predates it sends the message at once and says so; `tiny
 init` upgrades it.
 
+## Schedules
+
+**… → Schedule a message…** gives a helper a recurring message: every
+day or on weekdays at a time, once a week, or every 15 minutes to 8
+hours. The time is read in your Mac's time zone. The helper gets it like
+a message from you, after this turn: once it finishes what it's doing.
+Schedules show under the conversation with when each goes next, and can
+be paused or deleted.
+
+They run in the garden, not in the app: the schedule is part of the
+session (`spec.schedules`, up to 20), and the helper's own pod sends it,
+so no controller and no extra permissions are involved. A new schedule
+waits for its first time rather than going at once. A helper resting
+when one is due gets it once when it wakes, not once per missed time.
+
 ## Search every conversation
 
 The search box above the helper list filters helpers by name and, below
