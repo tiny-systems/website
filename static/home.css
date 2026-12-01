@@ -278,6 +278,9 @@ section { position: relative; }
 
 /* Security page */
 .wrap.narrow { max-width: 760px; }
+/* The security page's lists read better wider; its lead keeps a line length. */
+.sec .wrap.narrow { max-width: 920px; }
+.sec .sec-hero p { max-width: 68ch; }
 .sec-hero { padding: 120px 0 24px; }
 .sec-hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
 .lede.left { margin: 22px 0 0; max-width: 60ch; }
