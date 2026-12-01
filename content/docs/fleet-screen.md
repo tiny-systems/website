@@ -91,8 +91,11 @@ Its **Files** tab browses the helper's workspace volume: the project,
 the files you sent it, and its outbox. Folders come first; each file
 opens in the app (text and images) or saves to your Mac. Tags mark what
 is uncommitted, what arrived with a copy, and what the helper showed you
-in the chat. Sign-ins (`.ssh`, `.claude`, `.codex`…) and the agent's own
-files sit beside these folders and are never listed.
+in the chat. Each folder shows its size, and the header the folder's
+total, with the project's git history counted apart. Sign-ins (`.ssh`,
+`.claude`, `.codex`…) and the agent's own files sit beside these folders
+and are never listed. In **Changes**, a changed image shows as a picture
+with its dimensions instead of a diff.
 
 ## Size: CPU and memory
 
