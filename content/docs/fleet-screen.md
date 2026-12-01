@@ -114,6 +114,43 @@ and turned some away around then, each one gets an **Allow** button.
 conversation, on today's software and the garden's current internet
 rules.
 
+## How much of the plan is left
+
+In the desktop app, each garden's name in the helper list carries a small
+ring per plan its helpers sign in with: Claude, and ChatGPT for Codex. The
+outer arc is the 5-hour limit, the inner one the week. They turn amber at
+75% and red at 90%; hover for the percentages and when each window resets.
+
+The helpers report these numbers themselves. Claude Code passes its limits
+to its status line, which tiny keeps in `/workspace/.tiny/plan.json` and
+shows at the bottom of the helper's terminal (`plan 37% of 5h · 12% of
+week`). Codex logs its limits, and tiny copies the newest every 30
+seconds. A garden signed in with an API key has no plan limits, so it
+shows no ring. Needs helpers started on tiny 0.19.28 or later.
+
+## Keep working, and keep going on its own
+
+A helper that finished its turn has a **Keep working** button under its
+conversation in the desktop app. It sends the helper back to its task
+without you writing anything.
+
+**Keep going on its own** (under the conversation, or in **…**) does that
+for you each time it stops. It's for Claude Code helpers, and it runs in
+the helper, so it carries on with the app closed. Claude Code's Stop hook
+sends it back to work until it ends a reply with a line that says `DONE`.
+It switches itself off after 30 rounds without a message from you, or
+after 3 rounds in a row in which neither the project nor the reply
+changed. The switch is the file `/workspace/.tiny/keep-going`.
+
+## Search every conversation
+
+The search box above the helper list filters helpers by name and, below
+them, lists **In conversations**: the running helpers that said what you
+typed, or were told it, with the words around it. It searches each
+helper's last 20 conversations, the messages and replies only, not the
+steps. Click a match to open that chat with the matches highlighted.
+Paused helpers are searched once they wake.
+
 ## A garden's page in the desktop app
 
 The desktop app calls a namespace a *garden*. Click a garden's name, in
