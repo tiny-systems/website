@@ -159,8 +159,11 @@ it directly. The default is short on purpose: the agent APIs, GitHub, and
 the main package registries. For Gemini that means three Google hosts
 (`generativelanguage.googleapis.com`, `cloudcode-pa.googleapis.com` and
 `oauth2.googleapis.com`), not all of `.googleapis.com`. A namespace set up
-before Gemini support doesn't have them; add them to run gemini sessions
-there. `platform.claude.com` is on the default list too: it's where
+before Gemini support doesn't have them. Starting a session checks:
+when the list lacks what that agent needs, `tiny new` names the hosts and
+asks before adding them (`--yes` adds them), and the desktop app asks
+**Allow and start**. Nothing is added without that answer, and nothing
+starts that would stall at its own sign-in. `platform.claude.com` is on the default list too: it's where
 Claude's account sign-in trades your login for a token. A namespace set
 up before tiny v0.19.18 needs it added to sign Claude in from the desktop
 app (the app offers to).
