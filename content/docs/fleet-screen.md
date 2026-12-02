@@ -57,8 +57,9 @@ A session that has waited 30 minutes for a message puts itself to sleep:
 its pod scales to zero, so it stops using CPU and memory, and its
 workspace and transcript stay on the volume. The row shows `☾`. The
 next message wakes it, whether it comes from the desktop app, the phone,
-`tiny say` or a GitHub delivery. It takes about a minute, and then the
-agent reads the message where it left off. `p` (or `tiny resume`) wakes
+`tiny say` or a GitHub delivery. It takes about a minute: the row says
+`waking up` (Waking up in the desktop app) until the agent can take the
+message, then it reads it where it left off. `p` (or `tiny resume`) wakes
 it without a message.
 
 It stays awake while it works, while a message waits to be typed in,
