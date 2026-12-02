@@ -29,6 +29,7 @@ the bare `tiny` start asks which fleet.
 |---|---|
 | `tiny` | the fleet screen: who runs, who needs you, live titles, CPU/MEM |
 | `tiny diff [session]` | what a session changed — files, lines, branch, pending bundles. Bare: the whole fleet, plus files two sessions are both editing |
+| `tiny idle-sleep <session> [30m\|2h\|off\|default]` | how long it waits for a message before it sleeps; bare shows the setting |
 | `tiny pause <session>` / `--all` | scale it to zero: frees its cpu and memory, keeps the workspace and transcript |
 | `tiny rename <session> [name]` | give a session your own name, shown in the desktop app; no name brings back the one its agent gave the conversation |
 | `tiny resume <session>` / `--all` | bring a paused session back; a fresh pod replays the transcript |
@@ -54,6 +55,7 @@ tiny new [task]
 | `--user <uid>` | for images wired to a specific user (buildah: 1000) |
 | `--runtime-class <name>` | run under a sandboxed runtime the cluster provides, e.g. `gvisor` or `kata`, or `none` to skip the namespace sandbox; see [images](/docs/images/#sandboxed-runtimes-gvisor-and-kata) |
 | `--unconfined` | lift the seccomp and capability hardening — rootless buildah/podman need user namespaces; see [images](/docs/images/#confinement-and---unconfined) |
+| `--idle-sleep <duration>` | sleep after waiting this long for a message (`30m` by default, `2h`, `off`); see [sleeping](/docs/fleet-screen/#sleeping) |
 | `--quiet` | skip the follow-up hint |
 
 With no task the session boots idle and attaches you straight in.

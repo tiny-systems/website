@@ -51,6 +51,28 @@ calls those sessions by what they are doing until you rename them. The
 session ID (`s-x7k2f`) never changes: commands take it, and this screen's
 NAME column still shows it.
 
+## Sleeping
+
+A session that has waited 30 minutes for a message puts itself to sleep:
+its pod scales to zero, so it stops using CPU and memory, and its
+workspace and transcript stay on the volume. The row shows `☾`. The
+next message wakes it, whether it comes from the desktop app, the phone,
+`tiny say` or a GitHub delivery. It takes about a minute, and then the
+agent reads the message where it left off. `p` (or `tiny resume`) wakes
+it without a message.
+
+It stays awake while it works, while a message waits to be typed in,
+while someone has its terminal open, while the container is busy (a build
+the agent left running), and if it has schedules, because its own pod
+sends those. Anything the agent left running in the background stops
+when it sleeps; only files on disk are kept.
+
+Change the wait per session with `tiny new --idle-sleep 2h` or
+`tiny idle-sleep <session> 2h`; `off` keeps it awake. Sleep needs the
+runtime from `tiny init` on a cluster running Kubernetes 1.30 or newer:
+the pod may scale only its own Deployment, and only to zero, which an
+admission policy checks against the pod's own token.
+
 ## Keys
 
 | key | what |
