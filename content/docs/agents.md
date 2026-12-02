@@ -134,6 +134,9 @@ finished command session as `✓ exited 0` or `✗ exited N`.
 Claude reads `CLAUDE.md`, Codex `AGENTS.md` and Gemini `GEMINI.md`.
 tiny seeds all three with the same rules: keep the title current, ask before doing anything
 hard to undo, use the outbox, spawn specialists for missing toolchains.
-Edit any of them in the workspace and your version stays.
+tiny's rules sit between two marker comments and are rewritten every time the session
+starts, so a session made by an older release follows the current ones after an upgrade.
+Add your own rules outside the markers: those lines stay. A file tiny didn't write is never
+touched.
 
 Running Codex on your own cluster instead of OpenAI's: [tiny vs Codex cloud](/compare/codex-cloud/).
