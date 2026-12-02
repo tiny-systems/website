@@ -168,6 +168,23 @@
     SaveFile: async () => '',
     Resize: notInDemo,
     Restart: notInDemo,
+    // Voice input in the demo: a made-up sentence arrives word by word
+    // until Stop, as the Mac's recognizer sends it.
+    StartDictation: async () => {
+      const words = 'Make the welcome email shorter, people read it on a phone.'.split(' ');
+      let n = 0;
+      clearInterval(state.dictTimer);
+      state.dictTimer = setInterval(() => {
+        n++;
+        emit('dictation', { text: words.slice(0, n).join(' '), final: n >= words.length });
+        if (n >= words.length) clearInterval(state.dictTimer);
+      }, 120);
+    },
+    StopDictation: async () => {
+      clearInterval(state.dictTimer);
+      emit('dictation', { text: '', final: true });
+    },
+    OpenPrivacySettings: async () => {},
     MoveHelper: notInDemo,
     MoveToMac: notInDemo,
     DeleteGarden: notInDemo,
@@ -235,7 +252,16 @@
     },
     GeminiSignOut: async () => { await ready; state.gardenSettings.gemini = { kind: '' }; state.health.gemini = false; },
     ClaudeSignOut: async () => { await ready; Object.assign(state.gardenSettings.model, { mode: 'none', stored: '' }); },
-    SetGateway: async (t, on) => { await ready; const m = state.gardenSettings.model; m.mode = on ? 'gateway' : 'stored'; m.kind = on ? 'oauth' : ''; },
+    SetGateway: async (t, on) => { await ready; const m = state.gardenSettings.model; m.mode = on ? 'gateway' : 'stored'; m.kind = on ? 'oauth' : ''; m.accounts = on ? [{ label: 'main', kind: 'oauth', main: true }] : []; },
+    // More Claude accounts, as the garden's gateway keeps them.
+    AddClaudeAccount: async (t, label, token) => {
+      await ready;
+      if (!/^sk-ant-oat/.test((token || '').trim())) throw new Error('the main account is a subscription token, so another account must be a subscription token too');
+      const m = state.gardenSettings.model;
+      m.accounts = [...(m.accounts || []).filter((a) => a.label !== label), { label, kind: 'oauth' }].sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0) || a.label.localeCompare(b.label));
+    },
+    AgentSignInAccount: async () => { await ready; throw new Error('Not available in the demo: get the app to do this on your own computers.'); },
+    RemoveClaudeAccount: async (t, label) => { await ready; const m = state.gardenSettings.model; m.accounts = (m.accounts || []).filter((a) => a.label !== label); },
     SetFederation: notInDemo,
     ClearFederation: notInDemo,
     RemoveStoredKey: notInDemo,
