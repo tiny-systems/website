@@ -157,6 +157,20 @@ It switches itself off after 30 rounds without a message from you, or
 after 3 rounds in a row in which neither the project nor the reply
 changed. The switch is the file `/workspace/.tiny/keep-going`.
 
+## More Claude accounts
+
+A garden can hold several Claude accounts. In the garden's settings,
+**Assistants → Claude Code → Accounts** lists them, main first. **Add an
+account** takes a name and a token from `claude setup-token` (run while
+signed in to the other account), or signs in through the browser. When
+one account reaches its usage limit, helpers carry on with the next
+without restarting, and it comes back first once its limit resets.
+
+It works through the model gateway, which keeps the key out of helpers;
+if the gateway is off, the card offers to turn it on (it needs Internet
+set to "Sites you allow"). All accounts must be the same kind: all
+subscriptions or all API keys. Details: [model credentials](/docs/model-credentials/).
+
 ## Voice input
 
 The microphone button beside Send turns speech into a message. Click it,

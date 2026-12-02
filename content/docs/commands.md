@@ -62,6 +62,7 @@ With no task the session boots idle and attaches you straight in.
 | command | what |
 |---|---|
 | `tiny gateway [on\|off]` | move the Claude credential into the egress proxy; agent pods hold a placeholder. Needs the allow-list. Bare: on or off |
+| `tiny gateway account [list\|add NAME\|remove NAME]` | more Claude accounts the gateway switches to when one reaches its usage limit; `add` reads the token from standard input |
 | `tiny sandbox [on [class]\|off]` | run every new session under gVisor (or the class named); refuses a class the cluster lacks. Per session: `--runtime-class <name>` or `none`. Bare: on or off |
 | `tiny federation` | print what the Claude Console needs for Workload Identity Federation: issuer, subject, audience, signing keys |
 | `tiny federation set --rule … --organization … [--service-account …] [--workspace …]` | sign Claude sessions in with federation; no stored credential. `--remove-stored-credential` deletes the old one without asking |

@@ -56,6 +56,37 @@ The details:
 `tiny gateway off` moves the credential back. Bare `tiny gateway` says
 whether it's on.
 
+### More accounts, for when one hits its limit
+
+The gateway can hold several Claude accounts:
+
+```
+claude setup-token | tiny gateway account add work   # signed in to the other account
+tiny gateway account                                # main, then the others by name
+tiny gateway account remove work
+```
+
+It uses the main account (the one `tiny setup` stored) until Anthropic
+answers a request with 429, meaning the usage limit is reached. Then it
+sends the same request again with the next account, in name order. The
+agent gets a normal answer and never sees the limit, so nothing restarts.
+The limited account rests until the reset time in Anthropic's answer (the
+5-hour or weekly window for a subscription, `Retry-After` for an API
+key), then it's first again. When every account is resting, the agent
+gets Anthropic's own 429 from the account whose limit ends first.
+
+- **One kind per garden.** Every account must be the same kind as the
+  main one: all subscription tokens or all API keys. Claude Code shapes
+  its requests for one or the other.
+- **Accounts live beside the main credential** in `tiny-model-credential`,
+  as `account.<name>.oauth` or `account.<name>.apikey`. Replacing the main
+  token keeps them. `tiny gateway off` deletes them with the Secret.
+- **The app does the same** from the garden's settings: Assistants,
+  Claude, Accounts. Add one by pasting a token or by signing in through
+  the browser.
+- Respect each account's terms: this is for accounts you hold, such as a
+  personal and a work subscription, not for pooling other people's.
+
 ## Federation
 
 Anthropic's [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)
