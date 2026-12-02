@@ -231,6 +231,14 @@ for a helper that's stuck, or to pick up a new tiny release. A helper in
 the middle of a turn is interrupted, and the confirm says so. A helper
 that stopped on an error offers **Start again**, which does the same.
 
+## The message box
+
+Enter sends, Shift+Enter starts a new line. What you type for a helper
+waits as a draft when you switch to another helper or quit the app.
+Images you paste stay until you quit. In an empty box, ↑ brings back
+what you sent that helper before, as in a terminal; ↓ goes forward
+again, back to your draft.
+
 ## After this turn: queued messages
 
 A message you send while a helper works reaches it after the current
