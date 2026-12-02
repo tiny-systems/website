@@ -117,8 +117,8 @@ A helper's **Monitoring** tab (the last one) shows how much processor and
 memory it is using, against the size it was given (or its machine's, if
 it was given none). **Change size…** there, or in **…**, gives it more
 or less: processor and memory each have a slider, and a tick box,
-**Whatever the machine has free**, that leaves the size to the garden.
-Untick it to set your own. The sliders stop at the garden's biggest
+**Whatever the machine has free**, that leaves the size to the greenhouse.
+Untick it to set your own. The sliders stop at the greenhouse's biggest
 machine, and bigger sizes are refused if asked for another way. The
 helper's pod restarts with the new size in about half a minute; its
 workspace and conversation stay, and it carries on the way it does after
@@ -131,21 +131,21 @@ Monitoring also names the helper's model and shows how full its memory
 switch to the other Claude model. **Effort** sets how hard it thinks:
 low, medium, high, xhigh or max. More effort thinks longer and spends
 more of the plan; the change applies from the helper's next turn. The
-garden's plans sit below, shared by every helper on the same account.
+greenhouse's plans sit below, shared by every helper on the same account.
 When a helper's memory is nearly full, a pill in its header says so.
 
 ## A helper that stopped
 
 When a helper stops on an error, the error shows in its chat with what
-to do about it. If its garden only lets helpers reach sites you allow
+to do about it. If its greenhouse only lets helpers reach sites you allow
 and turned some away around then, each one gets an **Allow** button.
 **Start again** gives the helper a fresh pod on the same workspace and
-conversation, on today's software and the garden's current internet
+conversation, on today's software and the greenhouse's current internet
 rules.
 
 ## How much of the plan is left
 
-In the desktop app, each garden's name in the helper list carries a small
+In the desktop app, each greenhouse's name in the helper list carries a small
 ring per plan its helpers sign in with: Claude, and ChatGPT for Codex. The
 outer arc is the 5-hour limit, the inner one the week. They turn amber at
 75% and red at 90%; hover for the percentages and when each window resets.
@@ -154,7 +154,7 @@ The helpers report these numbers themselves. Claude Code passes its limits
 to its status line, which tiny keeps in `/workspace/.tiny/plan.json` and
 shows at the bottom of the helper's terminal (`plan 37% of 5h · 12% of
 week`). Codex logs its limits, and tiny copies the newest every 30
-seconds. A garden signed in with an API key has no plan limits, so it
+seconds. A greenhouse signed in with an API key has no plan limits, so it
 shows no ring. Needs helpers started on tiny 0.19.28 or later.
 
 ## Keep working, and keep going on its own
@@ -173,7 +173,7 @@ changed. The switch is the file `/workspace/.tiny/keep-going`.
 
 ## More Claude accounts
 
-A garden can hold several Claude accounts. In the garden's settings,
+A greenhouse can hold several Claude accounts. In the greenhouse's settings,
 **Assistants → Claude Code → Accounts** lists them, main first. **Add an
 account** takes a name and a token from `claude setup-token` (run while
 signed in to the other account), or signs in through the browser. When
@@ -202,7 +202,7 @@ back on.
 ## Restarting a helper
 
 **… → Restart…**, or **Restart…** in the Monitoring tab, gives a helper a
-fresh container on the garden's current helper software and internet
+fresh container on the greenhouse's current helper software and internet
 rules, in about half a minute. Its files and conversation stay. Use it
 for a helper that's stuck, or to pick up a new tiny release. A helper in
 the middle of a turn is interrupted, and the confirm says so. A helper
@@ -219,7 +219,7 @@ finishes, gets the first, works on it, and only then gets the next.
 **Send now** sends one at once; × takes it back before it goes.
 
 The queue is part of the session (`spec.inbox`, marked `queued`), so it
-carries on with the app closed and survives a restart. A garden whose
+carries on with the app closed and survives a restart. A greenhouse whose
 Session CRD predates it sends the message at once and says so; `tiny
 init` upgrades it.
 
@@ -232,7 +232,7 @@ a message from you, after this turn: once it finishes what it's doing.
 Schedules show under the conversation with when each goes next, and can
 be paused or deleted.
 
-They run in the garden, not in the app: the schedule is part of the
+They run in the greenhouse, not in the app: the schedule is part of the
 session (`spec.schedules`, up to 20), and the helper's own pod sends it,
 so no controller and no extra permissions are involved. A new schedule
 waits for its first time rather than going at once. A helper resting
@@ -261,7 +261,7 @@ New helper lists the MCP servers Claude Code uses on this Mac (yours, and
 the chosen folder's). A server with a web address a helper can reach is
 ticked when you send a folder; it becomes one of the helper's own MCP
 servers (`spec.mcpServers`). Two kinds stay on this Mac: a server that
-sends a key from your settings (the key isn't copied into the garden),
+sends a key from your settings (the key isn't copied into the greenhouse),
 and one that runs as a program here.
 
 **… → MCP servers…** shows a helper's servers, drops or adds them (the
@@ -282,16 +282,16 @@ steps. Click a match to open that chat with the matches highlighted.
 Paused helpers are searched once they wake.
 
 It also searches the Claude Code and Codex conversations on this Mac from
-the last 90 days, listed with **This Mac** and a **Copy to garden**
+the last 90 days, listed with **This Mac** and a **Copy to greenhouse**
 button. For those the app keeps an index of the messages alone (no tool
 output) in `~/Library/Caches/Tiny Systems`, built in the background when
 it starts and read on from where it stopped, so a search takes a moment
 only the first time.
 
-## A garden's page in the desktop app
+## A greenhouse's page in the desktop app
 
-The desktop app calls a namespace a *garden*. Click a garden's name, in
-the helper list or on the Gardens screen, to open its page:
+The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
+the helper list or on the Greenhouses screen, to open its page:
 
 - **Its computer.** Processor, memory and disk for each node, as bars that
   turn amber and then red as they fill ("1.3 of 4 cores busy", "61 GB
@@ -318,16 +318,16 @@ workspace, start the agent) with the one it's on, and under **Details**
 the pod's recent Kubernetes events and the first lines it printed. A
 stage that fails turns red and says why.
 
-**New helper** opens the form with this garden already chosen (pick
-Claude Code, Codex or Gemini at the top; the app warns when the garden
+**New helper** opens the form with this greenhouse already chosen (pick
+Claude Code, Codex or Gemini at the top; the app warns when the greenhouse
 can't sign that one in yet). The page's tabs hold its settings:
 **Assistants** (sign-ins), **Internet** (see [egress](/docs/egress/))
 and **Advanced**: the sandbox switch, where the Claude key is kept (see
 [model credentials](/docs/model-credentials/)), and, last, deleting the
-garden. **Delete garden**, for a garden on your Mac, deletes its virtual
+greenhouse. **Delete greenhouse**, for a greenhouse on your Mac, deletes its virtual
 machine and everything in it (helpers, workspaces, conversations) once
-you type the garden's name, and removes the kubeconfig entry the
-installer added. **Remove**, for a garden on another computer, only
+you type the greenhouse's name, and removes the kubeconfig entry the
+installer added. **Remove**, for a greenhouse on another computer, only
 takes it out of the app and out of tiny's profiles; its helpers keep
 running there.
 

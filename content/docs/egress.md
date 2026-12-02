@@ -142,12 +142,12 @@ Hosts are checked before they go on the list: write `github.com` or
 `.github.com`, not a URL, a port or a `*` wildcard (the proxy would never
 match those). `remove` takes every line naming exactly that host.
 
-In the [desktop app](https://github.com/tiny-systems/tiny-systems), the same controls are on a garden's
-**Internet** tab (open the garden from Gardens): the mode, the list, and
+In the [desktop app](https://github.com/tiny-systems/tiny-systems), the same controls are on a greenhouse's
+**Internet** tab (open the greenhouse from Greenhouses): the mode, the list, and
 the sites turned away lately, each with **Allow** and **Dismiss**
 (keeps it blocked and takes it off the list until a helper is turned
 away from it again). When helpers are refused a site you haven't looked
-at yet, the Gardens view says so, and a helper that stopped because of
+at yet, the Greenhouses view says so, and a helper that stopped because of
 it offers to allow it from its own chat.
 
 An allowed host goes live in about a minute or two: kubelet syncs the

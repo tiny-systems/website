@@ -24,14 +24,14 @@ virtual machine on your Mac or on any Kubernetes cluster you point it at.
 | where the agent runs | your computer, or a server you run, or their hosted server | its own container, in a VM on your Mac or on your cluster |
 | what the agent can touch | its folder, with `danger-full-access` and no approvals | its own workspace; gVisor sandbox optional |
 | internet | full access | anywhere, web only, or an allow-list; refused sites listed with Allow |
-| model key | each CLI's login on the host | stored in the garden; or a gateway, so the agent never holds it; or Claude Console federation, so there is no key at all |
+| model key | each CLI's login on the host | stored in the greenhouse; or a gateway, so the agent never holds it; or Claude Console federation, so there is no key at all |
 | approvals | none after first-launch consent | questions and permission cards that say what Allow will do |
 | how you see the agent | chat over the SDK and ACP | chat from the agent's own session log, plus its real terminal and a shell |
 | reviewing changes | not described | Changes tab with each file's diff; Pull copies the work to your Mac |
 | agents | 12, including Claude, Codex, Gemini, Grok, Cursor, Copilot | Claude Code and Codex |
 | desktop | macOS, Windows, Linux | macOS; the `tiny` CLI runs anywhere |
 | phone | iPhone and Android apps | phone page for questions and approvals, end-to-end encrypted through a relay |
-| extras | embedded browser, computer use, message queue | machine monitoring and cleanup for each garden, GitHub issues that start helpers |
+| extras | embedded browser, computer use, message queue | machine monitoring and cleanup for each greenhouse, GitHub issues that start helpers |
 | licence | PolyForm Noncommercial | MIT |
 
 ## Where OpenBot is the better choice
@@ -47,7 +47,7 @@ virtual machine on your Mac or on any Kubernetes cluster you point it at.
 
 - **You want to leave agents running.** An agent with full access to your
   laptop and the open internet is fine while you watch it. Overnight it
-  isn't. In a Tiny Systems garden it can only reach its own workspace and
+  isn't. In a Tiny Systems greenhouse it can only reach its own workspace and
   the sites you allowed.
 - **Keys you'd rather not hand over.** With the gateway or federation the
   agent never holds a long-lived model key. What a prompt injection can

@@ -75,13 +75,13 @@ The limited account rests until the reset time in Anthropic's answer (the
 key), then it's first again. When every account is resting, the agent
 gets Anthropic's own 429 from the account whose limit ends first.
 
-- **One kind per garden.** Every account must be the same kind as the
+- **One kind per greenhouse.** Every account must be the same kind as the
   main one: all subscription tokens or all API keys. Claude Code shapes
   its requests for one or the other.
 - **Accounts live beside the main credential** in `tiny-model-credential`,
   as `account.<name>.oauth` or `account.<name>.apikey`. Replacing the main
   token keeps them. `tiny gateway off` deletes them with the Secret.
-- **The app does the same** from the garden's settings: Assistants,
+- **The app does the same** from the greenhouse's settings: Assistants,
   Claude, Accounts. Add one by pasting a token or by signing in through
   the browser.
 - Respect each account's terms: this is for accounts you hold, such as a
@@ -151,21 +151,21 @@ its signing keys, which is rare, usually at an upgrade.
   call fails and Claude Code carries on; we haven't seen it change
   anything a session does.
 
-In the [desktop app](https://github.com/tiny-systems/tiny-systems), a garden's **Advanced** tab switches either
+In the [desktop app](https://github.com/tiny-systems/tiny-systems), a greenhouse's **Advanced** tab switches either
 mode: **Keep the Claude key out of helpers** is the gateway (it needs
 "Sites you allow" on), **Set up federation** takes the rule and
 organization IDs. With federation on, the app offers to remove a key
-still stored in the garden.
+still stored in the greenhouse.
 
-The garden's **Assistants** tab has a card for each agent, and signs
+The greenhouse's **Assistants** tab has a card for each agent, and signs
 each in with your own account with nothing installed on your Mac:
 **Sign in with Claude**, **Sign in with ChatGPT** and **Sign in with
 Google** each start a short-lived
-pod in the garden that runs the agent's own login (`claude setup-token`,
+pod in the greenhouse that runs the agent's own login (`claude setup-token`,
 `codex login`, Gemini CLI's Google sign-in). Your browser opens the
 provider's page; when you finish, the page returns to a local port the
 app forwards into that pod, the pod hands the result back, and the app
-stores it in the garden and deletes the pod. Your password goes only to
+stores it in the greenhouse and deletes the pod. Your password goes only to
 the provider. The pod mounts nothing, gets no Kubernetes token, and sits
 behind the same egress rules as a session. With "Sites you allow" on, the
 login itself needs `platform.claude.com` (Claude), `auth.openai.com`

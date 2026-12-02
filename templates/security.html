@@ -37,7 +37,7 @@
   <span class="navlinks">
     <a href="/#what">What it does</a>
     <a href="/security/" aria-current="page">Security</a>
-    <a href="/#gardens">Gardens</a>
+    <a href="/#gardens">Greenhouses</a>
     <a href="/#faq">Questions</a>
     <a href="{{devsite}}/">For developers</a>
   </span>
@@ -53,10 +53,10 @@
 <section class="sec-part"><div class="wrap narrow">
   <h2>What a helper can&#8217;t do</h2>
   <dl class="closed">
-    <div><dt>Touch the computer it runs on</dt><dd>Each helper has its own container. With extra isolation, which is on unless you turn it off when adding a garden, it also runs in the gVisor sandbox with a kernel of its own. Containers run without root powers either way.</dd></div>
-    <div><dt>Reach the whole internet</dt><dd>A helper reaches only the sites on its garden&#8217;s list. Every other address, and every name lookup for one, is refused. The garden&#8217;s settings show what was turned away, with an Allow button beside each.</dd></div>
+    <div><dt>Touch the computer it runs on</dt><dd>Each helper has its own container. With extra isolation, which is on unless you turn it off when adding a greenhouse, it also runs in the gVisor sandbox with a kernel of its own. Containers run without root powers either way.</dd></div>
+    <div><dt>Reach the whole internet</dt><dd>A helper reaches only the sites on its greenhouse&#8217;s list. Every other address, and every name lookup for one, is refused. The greenhouse&#8217;s settings show what was turned away, with an Allow button beside each.</dd></div>
     <div><dt>Take your logins</dt><dd>No GitHub token, SSH key or cloud login goes inside a helper. Finished work comes back when you pull it to your Mac.</dd></div>
-    <div><dt>Be reached from outside</dt><dd>Helpers have no open ports. The app talks to them through the garden&#8217;s own control channel, with your access.</dd></div>
+    <div><dt>Be reached from outside</dt><dd>Helpers have no open ports. The app talks to them through the greenhouse&#8217;s own control channel, with your access.</dd></div>
     <div><dt>Use your access without asking</dt><dd>Opening a port, starting another helper or turning on a feature arrives as a card that shows every detail. Only your Allow carries it out, with your access, not the helper&#8217;s.</dd></div>
     <div><dt>Answer for you from your phone</dt><dd>The phone page is off until you switch it on. Your Mac connects out to phone.tinysystems.io, so nothing on it is reachable from the internet. What travels between your phone and Mac is encrypted with a key that exists only in the code you scanned and on the two devices: the relay passes it along without being able to read it, forge an answer or replay one.</dd></div>
   </dl>

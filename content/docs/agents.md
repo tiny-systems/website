@@ -63,7 +63,7 @@ already have:
 The [desktop app](https://github.com/tiny-systems/tiny-systems) needs
 none of the CLIs on your Mac: its **Sign in with Claude / ChatGPT /
 Google** buttons run the agent's own login in a short-lived pod in the
-garden and open the provider's page in your browser (details in
+greenhouse and open the provider's page in your browser (details in
 [model credentials](/docs/model-credentials/)).
 
 `tiny setup` writes the cluster Secret itself, and the credentials live

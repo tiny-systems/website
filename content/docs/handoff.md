@@ -1,6 +1,6 @@
 ---
 title: Handoff
-description: "Copy a session mid-conversation, with its files, dirty changes and transcript: from your laptop to a garden, between gardens, and back."
+description: "Copy a session mid-conversation, with its files, dirty changes and transcript: from your laptop to a greenhouse, between greenhouses, and back."
 weight: 25
 section: START
 ---
@@ -17,9 +17,9 @@ tiny handoff
 
 Run from the project directory. In the
 [desktop app](https://github.com/tiny-systems/tiny-systems), **On this
-Mac** (under the gardens in the helper list) lists your Claude Code and
+Mac** (under the greenhouses in the helper list) lists your Claude Code and
 Codex conversations from the last month, one per folder and assistant;
-**Copy to garden** opens New helper with the folder chosen, the same
+**Copy to greenhouse** opens New helper with the folder chosen, the same
 assistant picked and **Continue its conversation** ticked. Nothing on
 the Mac changes: it's a copy. A Codex
 conversation's recorded folder is rewritten to the helper's, so `codex
@@ -61,14 +61,14 @@ drops you back into the same conversation from any machine.
   workspace back to a new local directory, and refuses to write into one
   that already has files in it. The session's `.git` stays behind; the
   history is rebuilt locally from a bundle.
-- **Between gardens.** In the app, a helper's **…** menu → **Copy to
-  another garden** starts a helper there with the same assistant, model
+- **Between greenhouses.** In the app, a helper's **…** menu → **Copy to
+  another greenhouse** starts a helper there with the same assistant, model
   and size, and streams the whole workspace into it: project with `.git`
   and uncommitted changes, conversation, outbox. It goes helper to helper
   through the app, never onto the Mac's disk, and it continues the
-  conversation. The source garden's sign-ins, repo deploy key (`~/.ssh`)
+  conversation. The source greenhouse's sign-ins, repo deploy key (`~/.ssh`)
   and any tool logins stay behind, and the receiving side skips them too;
-  the new helper uses its own garden's. The card above its conversation
+  the new helper uses its own greenhouse's. The card above its conversation
   lists what arrived. The original is paused, not removed: remove it
   once the new one is working.
 - **Back to this Mac.** **…** → **Copy to this Mac** pulls the project
