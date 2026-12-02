@@ -239,6 +239,25 @@ Images you paste stay until you quit. In an empty box, ↑ brings back
 what you sent that helper before, as in a terminal; ↓ goes forward
 again, back to your draft.
 
+## Keyboard shortcuts
+
+Each is also in the menu bar, under File, View, Go or Help. ⌘/ shows the
+list in the app.
+
+| Keys | Does |
+|---|---|
+| ⌘N | New helper |
+| ⌘, | Settings |
+| ⌘K | Search helpers and conversations |
+| ⌘F | Find in the conversation |
+| ⌥⌘↑ / ⌥⌘↓ | Previous / next helper in the list |
+| ⌘J | Next helper that needs you |
+| ⌘1 to ⌘6 | Chat, Changes, Files, Assistant, Shell, Monitoring |
+| ⌘L | Go to the message box |
+| ⌘. | Stop what the helper is doing (like Esc in the CLI) |
+| ⌘W | Close the window; helpers keep running, the Dock icon brings it back |
+| ⌘/ | List the shortcuts |
+
 ## After this turn: queued messages
 
 A message you send while a helper works reaches it after the current
