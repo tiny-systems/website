@@ -1,6 +1,6 @@
 // Tiny Systems home: pollen in the hero, the embedded app scaled to fit,
-// blur-in reveals, the grove that grows as you scroll, the keys falling
-// away to "0 keys" and the stacked garden cards.
+// blur-in reveals, the grove that grows as you scroll, the three
+// scenes that play as they come into view, and the stacked garden cards.
 (function () {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -232,6 +232,45 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
 
+  // Scenes: each plays once as it comes into view; Play again replays it.
+  // The CSS rests on each scene's final frame, so with reduced motion
+  // (or no JS) the outcome simply shows.
+  const scenes = [...document.querySelectorAll('[data-scene]')];
+  function runClock(el) {
+    const mins = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+    const [from, to] = el.dataset.clock.split('-');
+    const start = mins(from), span = (mins(to) - start + 1440) % 1440;
+    const fmt = (v) => { v = ((v % 1440) + 1440) % 1440; return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`; };
+    const t0 = performance.now(), dur = 4200;
+    el._run = t0;
+    (function step(t) {
+      if (el._run !== t0) return;
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(start + Math.round((span * p) / 10) * 10);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function play(sc) {
+    sc.classList.remove('play');
+    void sc.offsetWidth;
+    sc.classList.add('play');
+    const c = sc.querySelector('[data-clock]');
+    if (c) runClock(c);
+  }
+  if (reduce) {
+    scenes.forEach((sc) => { const b = sc.querySelector('.replay'); if (b) b.hidden = true; });
+  } else {
+    const so = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { play(e.target); so.unobserve(e.target); }
+    }, { threshold: 0.35 });
+    scenes.forEach((sc) => {
+      sc.classList.add('armed');
+      so.observe(sc);
+      const b = sc.querySelector('.replay');
+      if (b) b.addEventListener('click', () => play(sc));
+    });
+  }
+
   // Grove: one helper, then its computer, then a whole garden.
   const grove = $('grove');
   const field = $('grove-field');
@@ -315,16 +354,6 @@
   }
   if (reduce) groveAt(1, true);
 
-  // Zero keys: the keys an agent usually gets fall away one by one as the
-  // section passes, and the count drops to 0. Without JS it just says 0.
-  const zero = $('zero');
-  const chips = [...document.querySelectorAll('#keychips li')];
-  const zeroN = $('zero-n');
-  if (zero && !reduce) {
-    $('keychips').classList.add('live');
-    chips.forEach((c, i) => c.style.setProperty('--r', `${(i % 2 ? -1 : 1) * (6 + (i * 5) % 9)}deg`));
-  }
-
   // Stacked cards: the list beside them follows the card on top.
   const cards = [...document.querySelectorAll('.scard')];
   const nav = [...document.querySelectorAll('#stack-nav li')];
@@ -338,14 +367,6 @@
     if (grove && !reduce) {
       const r = grove.getBoundingClientRect();
       groveAt(clamp(-r.top / (r.height - vh)), r.top < vh * 0.45);
-    }
-    if (zero && !reduce) {
-      const r = zero.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh + r.height));
-      let left = 0;
-      chips.forEach((c, i) => { const gone = p > 0.3 + i * 0.045; c.classList.toggle('gone', gone); if (!gone) left++; });
-      zeroN.textContent = left;
-      $('zero-u').textContent = left === 1 ? 'key' : 'keys';
     }
     if (cards.length && nav.length) {
       let top = 0;
