@@ -37,6 +37,20 @@ Run `tiny` with no arguments:
   [`tiny run --keep`](/docs/run/) reads `running its command` until it
   ends, then `✓ exited 0` or `✗ exited N`.
 
+## Names
+
+Every session has a name that says what it is about. Claude Code names
+its conversation on its own, or takes the name you set with `/rename` in
+its terminal, and tiny picks the name up at the end of every turn. Give a
+session your own name with `tiny rename <session> <name>`, or with
+Rename… (or a double-click on the name) in the desktop app: yours wins.
+`tiny rename <session>` with no name brings the agent's back.
+
+Codex and Gemini don't name their conversations, so the desktop app
+calls those sessions by what they are doing until you rename them. The
+session ID (`s-x7k2f`) never changes: commands take it, and this screen's
+NAME column still shows it.
+
 ## Keys
 
 | key | what |

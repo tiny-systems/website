@@ -83,13 +83,13 @@
   <div class="grove-stage">
     <div class="grove-copy">
       <h2 class="words" id="grove-title"><span>Your</span> <span>helpers</span> <span>grow</span> <span>together.</span></h2>
-      <p class="grove-sub" id="grove-sub">Each helper has its own task, its own workspace and a name you'll remember. They hand work to each other and come to you only when it matters.</p>
+      <p class="grove-sub" id="grove-sub">Each helper has its own task, its own workspace and a name that says what it&#8217;s on, which you can change. They hand work to each other and come to you only when it matters.</p>
     </div>
     <div class="grove-field" id="grove-field" aria-hidden="true">
       <svg class="grove-lines" id="grove-lines" viewBox="0 0 1000 560" preserveAspectRatio="none"></svg>
       <div class="node mac" id="node-mac"><span class="machine"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 19.5h8M12 16v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><em>Home Mac</em></div>
-      <div class="node hero-node" id="node-fern"><span class="av leaf lg"><svg><use href="#g-grow"/></svg></span><em>Fern</em><p class="bubble" id="fern-bubble">The checkout test is flaky on slow runs. Basil, can you review my fix?</p></div>
-      <div class="node" id="node-basil"><span class="av sky lg"><svg><use href="#g-grow"/></svg></span><em>Basil</em></div>
+      <div class="node hero-node" id="node-fern"><span class="av leaf lg"><svg><use href="#g-grow"/></svg></span><em>Flaky checkout test</em><p class="bubble" id="fern-bubble">Fixed the wait on slow runs. Sending it to Code review to check.</p></div>
+      <div class="node" id="node-basil"><span class="av sky lg"><svg><use href="#g-grow"/></svg></span><em>Code review</em></div>
     </div>
   </div>
 </section>
@@ -114,7 +114,7 @@
       </div>
       <div class="stage guard" aria-hidden="true">
         <div class="pod">
-          <div class="pod-h"><span class="av leaf sm"><svg><use href="#g-grow"/></svg></span><b>Fern</b></div>
+          <div class="pod-h"><span class="av leaf sm"><svg><use href="#g-grow"/></svg></span><b>Flaky checkout test</b></div>
           <ul class="pod-keys"><li>GitHub token</li><li>SSH key</li><li>Cloud login</li></ul>
           <p class="pod-zero"><b>0</b> keys inside</p>
         </div>
@@ -123,7 +123,7 @@
           <div class="lane ok l2"><span class="wire"><i></i></span><span class="dest">registry.npmjs.org<em>allowed</em></span></div>
           <div class="lane no l3"><span class="wire"><i></i><b class="wall"></b></span><span class="dest">paste-dump.site<em>refused</em></span></div>
         </div>
-        <div class="toast refuse"><span class="dot"></span><div><b>Refused paste-dump.site</b><p>Fern tried a site you haven&#8217;t allowed.</p></div><span class="tbtn">Allow</span></div>
+        <div class="toast refuse"><span class="dot"></span><div><b>Refused paste-dump.site</b><p>Flaky checkout test tried a site you haven&#8217;t allowed.</p></div><span class="tbtn">Allow</span></div>
       </div>
     </article>
 
@@ -137,9 +137,9 @@
       <div class="stage boxes" aria-hidden="true">
         <div class="host-h">Your computer</div>
         <div class="cells">
-          <div class="cell"><div class="cell-h"><span class="av leaf xs"><svg><use href="#g-grow"/></svg></span>Fern<i class="busy"></i></div><ul><li>src/</li><li>tests/</li><li>README.md</li></ul><div class="kernel">own kernel</div></div>
-          <div class="cell bad"><div class="cell-h"><span class="av sky xs"><svg><use href="#g-grow"/></svg></span>Basil<i class="busy"></i></div><code class="cmd">$ rm -rf /</code><ul><li>src/</li><li>tests/</li><li>README.md</li></ul><p class="wiped">Only Basil&#8217;s box is empty</p><div class="kernel">own kernel</div></div>
-          <div class="cell"><div class="cell-h"><span class="av petal xs"><svg><use href="#g-grow"/></svg></span>Clover<i class="busy"></i></div><ul><li>app/</li><li>docs/</li><li>package.json</li></ul><div class="kernel">own kernel</div></div>
+          <div class="cell"><div class="cell-h"><span class="av leaf xs"><svg><use href="#g-grow"/></svg></span>Checkout tests<i class="busy"></i></div><ul><li>src/</li><li>tests/</li><li>README.md</li></ul><div class="kernel">own kernel</div></div>
+          <div class="cell bad"><div class="cell-h"><span class="av sky xs"><svg><use href="#g-grow"/></svg></span>Old build cleanup<i class="busy"></i></div><code class="cmd">$ rm -rf /</code><ul><li>src/</li><li>tests/</li><li>README.md</li></ul><p class="wiped">Only its own box is empty</p><div class="kernel">own kernel</div></div>
+          <div class="cell"><div class="cell-h"><span class="av petal xs"><svg><use href="#g-grow"/></svg></span>Pricing page<i class="busy"></i></div><ul><li>app/</li><li>docs/</li><li>package.json</li></ul><div class="kernel">own kernel</div></div>
         </div>
         <div class="host-ok"><svg><use href="#g-check"/></svg>Your files, your apps, the other helpers: untouched</div>
       </div>
@@ -159,12 +159,12 @@
         </div>
         <div class="garden-h">Mac mini in the hall, always on</div>
         <div class="runs">
-          <div class="run r1"><span class="av leaf xs"><svg><use href="#g-grow"/></svg></span><b>Fern</b><span class="bar"><i></i></span><em class="st done">Finished</em></div>
-          <div class="run r2"><span class="av sky xs"><svg><use href="#g-grow"/></svg></span><b>Basil</b><span class="bar"><i></i></span><em class="st done">Finished</em></div>
-          <div class="run r3"><span class="av amber xs"><svg><use href="#g-ask"/></svg></span><b>Clover</b><span class="bar"><i></i></span><em class="st ask">Waiting for you</em></div>
-          <div class="run r4"><span class="av lilac xs"><svg><use href="#g-grow"/></svg></span><b>Ivy</b><span class="bar"><i></i></span><em class="st done">Finished</em></div>
+          <div class="run r1"><span class="av leaf xs"><svg><use href="#g-grow"/></svg></span><b>Checkout tests</b><span class="bar"><i></i></span><em class="st done">Finished</em></div>
+          <div class="run r2"><span class="av sky xs"><svg><use href="#g-grow"/></svg></span><b>Code review</b><span class="bar"><i></i></span><em class="st done">Finished</em></div>
+          <div class="run r3"><span class="av amber xs"><svg><use href="#g-ask"/></svg></span><b>Payment mock</b><span class="bar"><i></i></span><em class="st ask">Waiting for you</em></div>
+          <div class="run r4"><span class="av lilac xs"><svg><use href="#g-grow"/></svg></span><b>Dark mode</b><span class="bar"><i></i></span><em class="st done">Finished</em></div>
         </div>
-        <div class="toast morning"><span class="tilemark sm"><svg><use href="#g-grow"/></svg></span><div><b>Good morning</b><p>3 helpers finished overnight. Clover has one question.</p></div><time>07:00</time></div>
+        <div class="toast morning"><span class="tilemark sm"><svg><use href="#g-grow"/></svg></span><div><b>Good morning</b><p>3 helpers finished overnight. Payment mock has one question.</p></div><time>07:00</time></div>
       </div>
     </article>
   </div>
@@ -195,14 +195,14 @@
       <div class="hs-top"><span class="tilemark sm"><svg><use href="#g-grow"/></svg></span><b>Tiny Systems</b><em>Live</em></div>
       <p class="hs-h"><span>1</span> helper needs you</p>
       <div class="hs-card">
-        <div class="hs-who"><span class="av amber sm"><svg><use href="#g-ask"/></svg></span><div><b>Fern</b><small>Fixing the checkout test</small></div></div>
+        <div class="hs-who"><span class="av amber sm"><svg><use href="#g-ask"/></svg></span><div><b>Flaky checkout test</b><small>Fixing the wait on slow runs</small></div></div>
         <p>The payment form loads slowly on some runs. How should I fix the test?</p>
         <div class="hs-opts"><span>Wait for the form</span><span class="picked">Mock the payment service</span></div>
       </div>
-      <div class="hs-row"><span class="av leaf xs"><svg><use href="#g-grow"/></svg></span><div><b>Basil</b><small><i>Working</i> · Reviewing the fix</small></div></div>
-      <div class="hs-row"><span class="av petal xs"><svg><use href="#g-done"/></svg></span><div><b>Clover</b><small><i class="d">Finished</i> · Merged #212</small></div></div>
+      <div class="hs-row"><span class="av leaf xs"><svg><use href="#g-grow"/></svg></span><div><b>Code review</b><small><i>Working</i> · Reviewing the fix</small></div></div>
+      <div class="hs-row"><span class="av petal xs"><svg><use href="#g-done"/></svg></span><div><b>Settings dark mode</b><small><i class="d">Finished</i> · Merged #212</small></div></div>
     </div>
-    <div class="hs-note"><span class="tilemark sm"><svg><use href="#g-grow"/></svg></span><div><b>Fern needs you</b><p>How should I fix the checkout test?</p></div><time>now</time></div>
+    <div class="hs-note"><span class="tilemark sm"><svg><use href="#g-grow"/></svg></span><div><b>Flaky checkout test needs you</b><p>How should I fix the checkout test?</p></div><time>now</time></div>
   </div>
 </div></section>
 

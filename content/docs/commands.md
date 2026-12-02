@@ -30,6 +30,7 @@ the bare `tiny` start asks which fleet.
 | `tiny` | the fleet screen: who runs, who needs you, live titles, CPU/MEM |
 | `tiny diff [session]` | what a session changed — files, lines, branch, pending bundles. Bare: the whole fleet, plus files two sessions are both editing |
 | `tiny pause <session>` / `--all` | scale it to zero: frees its cpu and memory, keeps the workspace and transcript |
+| `tiny rename <session> [name]` | give a session your own name, shown in the desktop app; no name brings back the one its agent gave the conversation |
 | `tiny resume <session>` / `--all` | bring a paused session back; a fresh pod replays the transcript |
 | `tiny rm <session>...` / `--all` | delete sessions with their workspace and transcript. Asks y/N (`--all`: type "delete all"); without a terminal it refuses unless `-y`. Warns first about bundles still in a session's outbox |
 
