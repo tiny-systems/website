@@ -170,7 +170,9 @@ the provider. The pod mounts nothing, gets no Kubernetes token, and sits
 behind the same egress rules as a session. With "Sites you allow" on, the
 login itself needs `platform.claude.com` (Claude), `auth.openai.com`
 (Codex) or `oauth2.googleapis.com` (Gemini); the app names any that are
-missing and offers to add them. A login your Mac already has (Codex's or
+missing and offers to add them. For Gemini, Google sign-in works only for
+Code Assist Standard and Enterprise accounts since June 2026; everyone
+else pastes a Gemini API key from Google AI Studio. A login your Mac already has (Codex's or
 Gemini CLI's) is offered as a shortcut, and an API key can be pasted
 instead. With "Sites you allow" on, Codex also needs `api.openai.com`
 and `chatgpt.com` on the list to work; the Codex card says when they're

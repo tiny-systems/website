@@ -344,8 +344,8 @@ The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
 the helper list or on the Greenhouses screen, to open its page:
 
 - **Its computer.** Processor, memory and disk for each node, as bars that
-  turn amber and then red as they fill ("1.3 of 4 cores busy", "61 GB
-  free of 100"). The numbers come from the kubelet's stats, so they need
+  turn amber and then red as they fill ("1.3 of 4 cores busy", "39 of 100
+  GB used, 61 free"). The numbers come from the kubelet's stats, so they need
   the rights to read node stats; without them only disk and memory
   pressure show.
 - **Needs a look.** Helpers that can't start, in plain words: the image

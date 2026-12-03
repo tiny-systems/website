@@ -56,9 +56,11 @@ already have:
 - **Codex** — run `codex login` on your machine (ChatGPT Plus/Pro), then
   `tiny setup`: it finds the login and offers to store it. An
   `OPENAI_API_KEY` works too.
-- **Gemini** — sign in to Gemini CLI with your Google account on your
-  machine, then `tiny setup`: it finds `~/.gemini/oauth_creds.json` and
-  offers to store it. A Gemini API key from Google AI Studio works too.
+- **Gemini** — create an API key in [Google AI Studio](https://aistudio.google.com/apikey)
+  (a free tier, then billed per use) and give it to `tiny setup`. Google
+  ended free Google-account sign-in for Gemini CLI in June 2026: only Code
+  Assist Standard and Enterprise accounts can still sign in with Google,
+  and for them `tiny setup` still finds `~/.gemini/oauth_creds.json`.
 
 The [desktop app](https://github.com/tiny-systems/tiny-systems) needs
 none of the CLIs on your Mac: its **Sign in with Claude / ChatGPT /
