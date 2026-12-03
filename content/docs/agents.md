@@ -22,7 +22,11 @@ both fields. The rest of the runtime does not care which agent is inside:
 the fleet screen, the [gate](/docs/gate/) tools, the durable inbox and
 pod-death resume behave the same. In the
 [desktop app](https://github.com/tiny-systems/tiny-systems), New helper
-starts with the choice of the three.
+starts with the choice of the three, and a Model list under it: Opus,
+Sonnet or Haiku for Claude Code, Pro, Flash or Flash Lite for Gemini
+(each name keeps meaning the newest of its kind), or Other for any name
+the assistant takes. Codex has no such names, so it lists Default and
+Other.
 
 Gemini is the newest. Its session runs Gemini CLI with `--yolo` inside
 the pod (the pod is the sandbox; the gate is the approval) and with its
