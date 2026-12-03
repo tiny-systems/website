@@ -348,12 +348,16 @@ the helper list or on the Greenhouses screen, to open its page:
   GB used, 61 free"). The numbers come from the kubelet's stats, so they need
   the rights to read node stats; without them only disk and memory
   pressure show.
-- **Needs a look.** Helpers that can't start, in plain words: the image
-  won't download, it keeps crashing, or there's no room for it. This
-  section also counts leftover pods, which are failed pods Kubernetes has
-  already replaced (evictions after a full disk, mostly). **Clean up**
-  deletes those and only those, so nothing running or starting is
-  touched.
+- **Notifications.** A bell beside New helper, with a count of the unread
+  ones; the same bell sits on each greenhouse's row on the Greenhouses
+  screen. Click it for the list, each with its button: an update for the
+  greenhouse, sites helpers were turned away from, a sign-in missing, a
+  full disk, a helper that can't start (the image won't download, it
+  keeps crashing, there's no room for it), and leftover pods, which are
+  failed pods Kubernetes has already replaced (evictions after a full
+  disk, mostly). **Clean up** deletes those and only those, so nothing
+  running or starting is touched. Opening the list reads them; one stays
+  listed until it's dealt with, and counts again if it changes.
 - **Helpers.** How many are working, waiting on you, resting or done,
   then a row each with its processor, memory and workspace size. A
   starting helper says what it's waiting on, for example "downloading
