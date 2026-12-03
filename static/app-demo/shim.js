@@ -22,6 +22,16 @@
       d.fleet.needsYou += 1;
       ((d.conversations ||= {})[perm.name] ||= []).push({ from: 'helper', question: q.name, open: true, options: q.options, text, permission: true, at: new Date().toISOString() });
     }
+    // ?stuck=<helper>&why=<reason> starts that helper with a message you
+    // sent that hasn't gone in, for the reason given (starting, busy,
+    // approval, input), held up for 80 seconds so far. Without why= the
+    // helper says nothing about it, like an older runtime.
+    const stuck = d.fleet.rows.find((r) => r.name === params.get('stuck'));
+    if (stuck) {
+      const since = new Date(Date.now() - 80 * 1000).toISOString();
+      if (params.get('why')) stuck.wait = { reason: params.get('why'), since };
+      ((d.conversations ||= {})[stuck.name] ||= []).push({ from: 'you', text: 'Also add a test for the empty case.', at: since, id: 'm-stuck' });
+    }
     // ?remote=1 shows the demo garden as one on another computer (tests).
     if (params.get('remote')) for (const g of d.gardens || []) { g.local = false; g.vmStatus = ''; g.where = 'garden.example'; }
     return d;
@@ -160,8 +170,10 @@
     },
     CleanUp: async () => { await ready; const n = state.monitor.dead || 0; state.monitor.dead = 0; return n; },
     Local: async () => ({ lima: false, vms: [], hint: 'Get the app to add greenhouses.' }),
-    Conversation: async (t, name) => { await ready; return clone(convo(name)); },
-    Transcript: async (t, name, have) => { await ready; const v = state.transcripts?.[name]; if (!v) return { none: true, entries: [] }; return v.version === have ? { version: have, same: true } : clone(v); },
+    // ?slow=1 (tests): a helper's conversation takes a moment to arrive,
+    // as it does from a greenhouse far away.
+    Conversation: async (t, name) => { await ready; if (params.get('slow')) await new Promise((ok) => setTimeout(ok, 1500)); return clone(convo(name)); },
+    Transcript: async (t, name, have) => { await ready; if (params.get('slow')) await new Promise((ok) => setTimeout(ok, 1500)); const v = state.transcripts?.[name]; if (!v) return { none: true, entries: [] }; return v.version === have ? { version: have, same: true } : clone(v); },
     ReadShown: async (t, name, file) => { await ready; const f = state.shown?.[file]; if (!f) throw new Error(`no such file: ${file}`); return clone(f); },
     SaveShown: async () => '',
     Changes: async (t, name) => { await ready; return clone(state.changes?.[name] || { branch: 'main', files: [] }); },

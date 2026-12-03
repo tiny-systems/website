@@ -13,6 +13,21 @@ when it is awake, after resume when it is not. The inbox survives pod
 restarts and usage-limit pauses, and a replacement pod replays whatever
 never landed.
 
+When a message can't go in yet, the pod says why in the session's
+`status.inboxWait`, with the time the wait began, and clears it once
+nothing is held up:
+
+| Reason | What holds the message |
+|---|---|
+| `starting` | The agent's prompt isn't up yet. |
+| `busy` | A queued message waits for the current turn to end. |
+| `approval` | The agent's own approval prompt is open, and typing would answer it. Answer it first. |
+| `input` | The agent's input box holds text tiny couldn't clear. Clear it in the agent's own screen. |
+
+The desktop app shows the reason and how long it has waited under the
+message. `kubectl get session <name> -o jsonpath='{.status.inboxWait}'`
+reads it directly.
+
 On the fleet screen, `m` messages the selected session. From anywhere
 else:
 
