@@ -361,7 +361,12 @@ the helper list or on the Greenhouses screen, to open its page:
 - **Helpers.** How many are working, waiting on you, resting or done,
   then a row each with its processor, memory and workspace size. A
   starting helper says what it's waiting on, for example "downloading
-  agent:0.19.15". Where the kubelet can't size a workspace (a
+  the assistant (968 MB) · 1m 20s": the size comes from the image's
+  registry, and on a greenhouse on this Mac it's how much has arrived.
+  Kubernetes itself doesn't report download progress. To spare the wait,
+  the app has each greenhouse fetch a new version's helper image in the
+  background as soon as it sees the greenhouse: a one-pod job per machine
+  that lacks it, running `/bin/true`, gone two minutes after it finishes. Where the kubelet can't size a workspace (a
   `local-path` volume is a folder on the node's disk, so it reports the
   whole disk), the app measures the folder with `du` in the background,
   every few minutes at most.
