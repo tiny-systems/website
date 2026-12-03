@@ -87,6 +87,19 @@ gets Anthropic's own 429 from the account whose limit ends first.
 - Respect each account's terms: this is for accounts you hold, such as a
   personal and a work subscription, not for pooling other people's.
 
+### Gemini's key
+
+A Gemini API key goes to the gateway on its own whenever the greenhouse
+runs the allow-list: there is no switch. `tiny setup` and the app store
+it in the gateway's Secret, and a key stored earlier in `tiny-agent-env`
+moves there the next time a Gemini session starts. The session gets a
+placeholder key and `GOOGLE_GEMINI_BASE_URL` pointing at the gateway's
+`/gemini` route, which forwards the Gemini API (and nothing else) to
+`generativelanguage.googleapis.com` with the real key. A Gemini session
+that prints its environment shows only the placeholder, and it needs
+none of Google's sites on the allow-list. Without the allow-list the key
+stays in `tiny-agent-env`, as before.
+
 ## Federation
 
 Anthropic's [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)

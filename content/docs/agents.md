@@ -27,8 +27,13 @@ starts with the choice of the three.
 Gemini is the newest. Its session runs Gemini CLI with `--yolo` inside
 the pod (the pod is the sandbox; the gate is the approval) and with its
 own `ask_user` tool turned off, so its questions arrive through
-`ask_human` like the others'. After a pod restart it reopens the newest
-chat with `--resume latest`. Unlike Claude's, its usage-limit resume
+`ask_human` like the others'. Gemini CLI still asks before some commands
+even with `--yolo`, whenever parts of one came from text it doesn't
+trust (a web page, a command's output), and nothing turns that off.
+tiny shows that prompt as a question with the command and Gemini's
+choices, **Allow once** or **Decline**, and types your answer into its
+prompt; if you answer in the terminal instead, the card goes away. After
+a pod restart it reopens the newest chat with `--resume latest`. Unlike Claude's, its usage-limit resume
 hasn't been through a real limit for us yet.
 
 ## What the payload carries
