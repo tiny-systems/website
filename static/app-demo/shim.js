@@ -120,7 +120,9 @@
     Targets: async () => { await ready; return clone(state.targets); },
     Contexts: async () => [],
     // ?slowfleet=1 (tests): the greenhouse takes 2 s to answer, like a far one.
-    Fleet: async () => { await ready; if (params.get('slowfleet') && !state.fleetOnce) { state.fleetOnce = true; await new Promise((ok) => setTimeout(ok, 2000)); } recount(); return clone({ ...state.fleet, readAt: new Date().toLocaleTimeString() }); },
+    // ?fleetfail=N (tests): the first N asks fail, as a greenhouse on the
+    // network does while macOS checks a freshly updated app.
+    Fleet: async () => { await ready; if ((state.fleetFails = (state.fleetFails || 0) + 1) <= Number(params.get('fleetfail') || 0)) return { error: 'dial tcp 192.168.31.76:6443: connect: no route to host', rows: [] }; if (params.get('slowfleet') && !state.fleetOnce) { state.fleetOnce = true; await new Promise((ok) => setTimeout(ok, 2000)); } recount(); return clone({ ...state.fleet, readAt: new Date().toLocaleTimeString() }); },
     Gardens: async () => { await ready; return clone(state.gardens); },
     Health: async () => { await ready; return clone(state.health); },
     Monitor: async () => { await ready; return clone(state.monitor); },
@@ -174,7 +176,7 @@
     // ?slow=1 (tests): a helper's conversation takes a moment to arrive,
     // as it does from a greenhouse far away.
     Conversation: async (t, name) => { await ready; if (params.get('slow')) await new Promise((ok) => setTimeout(ok, 1500)); return clone(convo(name)); },
-    Transcript: async (t, name, have) => { await ready; if (params.get('slow')) await new Promise((ok) => setTimeout(ok, 1500)); const v = state.transcripts?.[name]; if (!v) return { none: true, entries: [] }; return v.version === have ? { version: have, same: true } : clone(v); },
+    Transcript: async (t, name, have) => { await ready; if (params.get('slow')) await new Promise((ok) => setTimeout(ok, 1500)); if (params.get('slowtx') && have !== -1 && !(state.txOnce ||= new Set()).has(name)) { state.txOnce.add(name); await new Promise((ok) => setTimeout(ok, 1500)); } const v = state.transcripts?.[name]; if (!v) return { none: true, entries: [] }; return v.version === have ? { version: have, same: true } : clone(v); },
     ReadShown: async (t, name, file) => { await ready; const f = state.shown?.[file]; if (!f) throw new Error(`no such file: ${file}`); return clone(f); },
     SaveShown: async () => '',
     Changes: async (t, name) => { await ready; return clone(state.changes?.[name] || { branch: 'main', files: [] }); },
