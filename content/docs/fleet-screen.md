@@ -332,8 +332,8 @@ steps. Click a match to open that chat with the matches highlighted.
 Paused helpers are searched once they wake.
 
 It also searches the Claude Code and Codex conversations on this Mac from
-the last 90 days, listed with **This Mac** and a **Copy to greenhouse**
-button. For those the app keeps an index of the messages alone (no tool
+the last 90 days, listed with **This Mac**. Click one to read it in the
+pane, with **Copy to greenhouse** under it. For those the app keeps an index of the messages alone (no tool
 output) in `~/Library/Caches/Tiny Systems`, built in the background when
 it starts and read on from where it stopped, so a search takes a moment
 only the first time.

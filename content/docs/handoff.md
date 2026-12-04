@@ -18,8 +18,10 @@ tiny handoff
 Run from the project directory. In the
 [desktop app](https://github.com/tiny-systems/tiny-systems), **On this
 Mac** (under the greenhouses in the helper list) lists your Claude Code and
-Codex conversations from the last month, one per folder and assistant;
-**Copy to greenhouse** opens New helper with the folder chosen, the same
+Codex conversations from the last month, one per folder and assistant.
+Click one to read it in the pane first: the latest part of the
+conversation that would be copied, read-only, refreshed every few seconds
+while it's still open on the Mac. **Copy to greenhouse** under it opens New helper with the folder chosen, the same
 assistant picked and **Continue its conversation** ticked. Nothing on
 the Mac changes: it's a copy. A Codex
 conversation's recorded folder is rewritten to the helper's, so `codex
