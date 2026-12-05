@@ -122,11 +122,19 @@ be federated.
    the cluster's public signing keys.
 
 2. **In the Claude Console,** go to Settings, then Workload identity,
-   then Connect workload, and choose Kubernetes. Register the issuer. A
-   cluster whose issuer isn't reachable from the internet, like most
-   self-hosted ones, uses inline keys: paste the keys `tiny federation`
-   printed. Create a service account and a rule matching the subject and
-   audience above.
+   then Connect workload.
+   - If the cluster's issuer is reachable from the internet (most managed
+     clusters), choose **Kubernetes** and register it.
+   - If it isn't, like most self-hosted ones, choose **Custom OIDC**
+     instead: the Kubernetes tile only takes public issuers. Enter the
+     issuer URL, paste the keys `tiny federation` printed (the list
+     inside `"keys"`, without the wrapper), and tick the box that says
+     the keys are reachable. With inline keys Anthropic never fetches
+     anything, and the wizard confirms "Signing keys were provided
+     inline."
+
+   Then create a rule with the subject above (enable it in one
+   workspace, not all) and a service account for it.
 
 3. **Give tiny the IDs the Console shows:**
 
@@ -134,7 +142,7 @@ be federated.
    tiny federation set --rule fdrl_... --organization <org id> --service-account svac_...
    ```
 
-   Add `--workspace wrkspc_...` when the rule covers several workspaces.
+   Add `--workspace wrkspc_...` (Settings, then Workspaces) to pin the workspace.
    If `tiny-agent-env` still holds a Claude credential, tiny offers to
    delete it. Pods no longer see it either way, but federation's point is
    storing none.
