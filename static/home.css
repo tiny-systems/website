@@ -378,3 +378,26 @@ section { position: relative; }
 .hs-note time { margin-left: auto; align-self: flex-start; font-size: 10.5px; color: var(--text-3); }
 @media (prefers-reduced-motion: no-preference) { .hs-note { animation: nudge 5s ease-in-out infinite; } @keyframes nudge { 0%, 12% { opacity: 0; transform: translateY(-10px); } 20%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(-10px); } } }
 @media (max-width: 860px) { .phone-in { grid-template-columns: 1fr; gap: 48px; } .hs-note { left: -8px; right: 8px; } }
+
+/* Long-form pages on the app site: comparisons and guides. */
+.crumb { color: var(--text-2); font-size: 14px; margin: 0 0 14px; }
+.crumb a { color: var(--text); text-underline-offset: 3px; }
+.app-prose { color: var(--text-2); font-size: 17px; line-height: 1.65; }
+.app-prose > * { max-width: 68ch; }
+.app-prose h2 { color: var(--text); font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; line-height: 1.2; margin: 44px 0 14px; text-wrap: balance; }
+.app-prose h3 { color: var(--text); font-size: 19px; margin: 28px 0 10px; }
+.app-prose p, .app-prose ul, .app-prose ol { margin: 0 0 16px; }
+.app-prose li { margin: 6px 0; }
+.app-prose strong { color: var(--text); font-weight: 600; }
+.app-prose a { color: var(--text); text-underline-offset: 3px; }
+.app-prose code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .88em; }
+.app-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; line-height: 1.45; margin: 8px 0 22px; }
+.app-prose th, .app-prose td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line-2); min-width: 150px; }
+.app-prose th { color: var(--text); font-weight: 600; }
+.app-prose td:first-child { color: var(--text); min-width: 170px; }
+.app-prose .cta { margin-top: 36px; }
+.cmp-list { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 4px; max-width: 68ch; }
+.cmp-list a { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
+.cmp-list strong { color: var(--text); font-size: 19px; font-weight: 600; }
+.cmp-list span { color: var(--text-2); font-size: 15px; }
+.cmp-list a:hover strong, .cmp-list a:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }

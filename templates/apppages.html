@@ -1,0 +1,43 @@
+{{define "appcompare"}}{{template "apptop" (dict_ "title" (or .Page.SEOTitle .Page.Title) "desc" .Page.Description "path" .Page.Path "cur" "compare" "article" true "ld" (ldarticle .Page))}}
+<main class="sec">
+<header class="sec-hero"><div class="wrap narrow">
+  <p class="crumb"><a href="/compare/">Comparisons</a> · facts checked {{nicedate .Page.Updated}}</p>
+  <h1>{{.Page.Title}}</h1>
+  <p class="lede left">{{.Page.Description}}</p>
+</div></header>
+<section class="sec-part"><div class="wrap narrow app-prose">
+{{.Page.Content}}
+  <div class="cta"><a class="btn light" href="https://github.com/tiny-systems/tiny-systems/releases/latest/download/Tiny-Systems.dmg">Download for macOS</a><a class="btn ghost" href="/security/">How helpers are kept in</a></div>
+</div></section>
+</main>
+{{template "appfoot"}}{{end}}
+
+{{define "appguide"}}{{template "apptop" (dict_ "title" (or .Page.SEOTitle .Page.Title) "desc" .Page.Description "path" .Page.Path "article" true "ld" (ldarticle .Page))}}
+<main class="sec">
+<header class="sec-hero"><div class="wrap narrow">
+  <p class="crumb">Guide · updated {{nicedate .Page.Updated}}</p>
+  <h1>{{.Page.Title}}</h1>
+  <p class="lede left">{{.Page.Description}}</p>
+</div></header>
+<section class="sec-part"><div class="wrap narrow app-prose">
+{{.Page.Content}}
+  <div class="cta"><a class="btn light" href="https://github.com/tiny-systems/tiny-systems/releases/latest/download/Tiny-Systems.dmg">Download for macOS</a><a class="btn ghost" href="/compare/">Compare with other apps</a></div>
+</div></section>
+</main>
+{{template "appfoot"}}{{end}}
+
+{{define "appcompareindex"}}{{template "apptop" (dict_ "title" "Claude Code and Codex desktop apps compared · Tiny Systems" "desc" "How Tiny Systems compares with Conductor, OpenBot, Vibe Kanban and Crystal for running Claude Code and Codex agents in parallel, including where each of them is the better pick." "path" "/compare/" "cur" "compare")}}
+<main class="sec">
+<header class="sec-hero"><div class="wrap narrow">
+  <h1>How Tiny Systems compares</h1>
+  <p class="lede left">Several apps run Claude Code and Codex side by side. Most run them on your computer, as you. Tiny Systems gives each one a sandbox of its own, on computers you own. Each page below says where the other app is the better pick, too.</p>
+</div></header>
+<section class="sec-part"><div class="wrap narrow">
+  <ul class="cmp-list">
+  {{range .Site.AppCompare}}<li><a href="{{.Path}}"><strong>{{.Title}}</strong><span>{{.Description}}</span></a></li>
+  {{end}}</ul>
+  <p class="sec-lead">Running sessions on a Kubernetes cluster instead, or comparing with Claude Code cloud sessions and Codex cloud? The engine underneath has <a href="{{devsite}}/compare/">its own comparisons</a>.</p>
+  <p class="sec-lead">New to this? Start with <a href="/guides/run-claude-code-agents-in-parallel/">how to run several Claude Code agents at once</a>.</p>
+</div></section>
+</main>
+{{template "appfoot"}}{{end}}

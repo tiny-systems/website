@@ -2,8 +2,8 @@
 title: "Tiny Systems vs OpenBot"
 seotitle: "OpenBot alternative: run Claude Code and Codex in their own sandbox"
 description: "OpenBot runs agents on your computer with full access. The Tiny Systems app runs each one in its own container, with a network allow-list and the key kept out."
-weight: 40
-updated: "2026-12-05"
+weight: 20
+updated: "2026-12-06"
 ---
 
 [OpenBot](https://openbot.run/) is a desktop and phone app for running
@@ -12,7 +12,7 @@ each in a chat. It is the most popular app of its kind (about 14,000
 GitHub stars), ships almost daily, and runs on macOS, Windows, Linux,
 iPhone and Android.
 
-The [Tiny Systems app](https://tinysystems.io/) does the same job for Claude Code, Codex and Gemini CLI,
+The Tiny Systems app does the same job for Claude Code, Codex and Gemini CLI,
 with one difference that shapes everything else: the agent doesn't run on
 your computer. Each helper gets its own container, either in a small
 virtual machine on your Mac or on any Kubernetes cluster you point it at.
@@ -22,7 +22,7 @@ virtual machine on your Mac or on any Kubernetes cluster you point it at.
 | | OpenBot | Tiny Systems |
 |---|---|---|
 | where the agent runs | your computer, a Linux server you run, or their hosted server | its own container, in a VM on your Mac or on your cluster |
-| what the agent can touch | everything your account can, with `danger-full-access` and `approvalPolicy: never` | its own workspace; gVisor sandbox optional |
+| what the agent can touch | everything your account can, with `danger-full-access` and `approvalPolicy: never` | its own workspace, in a gVisor sandbox unless you turn it off |
 | internet | full access | anywhere, web only, or an allow-list; refused sites listed with Allow |
 | model key | each CLI's login on the host | stored in the greenhouse; or a gateway, so the agent never holds it; or Claude Console federation, so there is no key at all |
 | approvals | none after first-launch consent | questions and permission cards that say what Allow will do |
@@ -57,7 +57,7 @@ virtual machine on your Mac or on any Kubernetes cluster you point it at.
   the sites you allowed.
 - **Keys you'd rather not hand over.** With the gateway or federation the
   agent never holds a long-lived model key. What a prompt injection can
-  still do is listed in the [threat model](/docs/threat-model/).
+  still do is listed in the [threat model](https://tinysystems.dev/docs/threat-model/).
 - **The real CLI.** Helpers run Claude Code, Codex and Gemini CLI unmodified, so the
   terminal tab is the actual tool, and the chat reads the agent's own log.
 - **Commercial use.** MIT, with no noncommercial clause.

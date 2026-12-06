@@ -62,6 +62,10 @@ type SiteData struct {
 	Docs    []*Page
 	Posts   []*Page
 	Compare []*Page
+	// The app site's own pages: comparisons with other desktop apps, and
+	// guides written for what people search before they find the app.
+	AppCompare []*Page
+	AppGuides  []*Page
 }
 
 var md = goldmark.New(
@@ -101,7 +105,17 @@ func run() error {
 	}
 	sort.Slice(compare, func(i, j int) bool { return compare[i].Weight < compare[j].Weight })
 
-	data := &SiteData{Docs: docs, Posts: posts, Compare: compare}
+	appCompare, err := loadDir("content/app/compare", "/compare/")
+	if err != nil {
+		return err
+	}
+	sort.Slice(appCompare, func(i, j int) bool { return appCompare[i].Weight < appCompare[j].Weight })
+	appGuides, err := loadDir("content/app/guides", "/guides/")
+	if err != nil {
+		return err
+	}
+
+	data := &SiteData{Docs: docs, Posts: posts, Compare: compare, AppCompare: appCompare, AppGuides: appGuides}
 
 	// asset stamps a content-hash version onto a /static path so a changed
 	// file always gets a fresh URL past the day-long edge cache.
@@ -120,6 +134,7 @@ func run() error {
 		"appsite":   func() string { return appSite },
 		"asset":     asset,
 		"ldhome":    ldHome,
+		"ldapp":     ldApp,
 		"ldarticle": ldArticle,
 		"ldfaq":     ldFAQ,
 		"dict_": func(kv ...any) (map[string]any, error) {
@@ -151,6 +166,16 @@ func run() error {
 		{"notfound", "404.html", nil},
 		{"privacy", "privacy/index.html", nil},
 		{"appsecurity", "security/index.html", nil},
+		{"appcompareindex", "compare/index.html", nil},
+	}
+	appPaths := []string{"/", "/security/", "/compare/", "/privacy/"}
+	for _, c := range appCompare {
+		appJobs = append(appJobs, job{"appcompare", filepath.Join("compare", c.Slug, "index.html"), c})
+		appPaths = append(appPaths, c.Path+"|"+c.Updated)
+	}
+	for _, g := range appGuides {
+		appJobs = append(appJobs, job{"appguide", filepath.Join("guides", g.Slug, "index.html"), g})
+		appPaths = append(appPaths, g.Path+"|"+g.Updated)
 	}
 	devJobs := []job{
 		{"home", "index.html", nil},
@@ -202,7 +227,7 @@ func run() error {
 	if err := build(appSite, "dist/io", appJobs, map[string]bool{}); err != nil {
 		return err
 	}
-	if err := writeSitemap("dist/io", "/", "/security/", "/privacy/"); err != nil {
+	if err := writeSitemap("dist/io", appPaths...); err != nil {
 		return err
 	}
 	// The web build of the app is only shown on the app's site.
@@ -356,6 +381,24 @@ func jsonLD(v any) (template.JS, error) {
 }
 
 var org = map[string]any{"@type": "Organization", "name": "tiny systems", "url": site}
+
+// ldApp describes the desktop app on its own site.
+func ldApp() (template.JS, error) {
+	return jsonLD(map[string]any{
+		"@context":            "https://schema.org",
+		"@type":               "SoftwareApplication",
+		"name":                "Tiny Systems",
+		"description":         "Mac app that runs Claude Code, Codex and Gemini CLI agents in parallel, each in its own sandbox on your Mac or a computer you own.",
+		"url":                 appSite + "/",
+		"applicationCategory": "DeveloperApplication",
+		"operatingSystem":     "macOS",
+		"downloadUrl":         "https://github.com/tiny-systems/tiny-systems/releases/latest/download/Tiny-Systems.dmg",
+		"license":             "https://opensource.org/licenses/MIT",
+		"codeRepository":      "https://github.com/tiny-systems/tiny-systems",
+		"offers":              map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+		"publisher":           org,
+	})
+}
 
 func ldHome() (template.JS, error) {
 	return jsonLD(map[string]any{
