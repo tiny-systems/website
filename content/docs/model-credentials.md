@@ -174,8 +174,10 @@ its signing keys, which is rare, usually at an upgrade.
 
 In the [desktop app](https://github.com/tiny-systems/tiny-systems), a greenhouse's **Advanced** tab switches either
 mode: **Keep the Claude key out of helpers** is the gateway (it needs
-"Sites you allow" on), **Set up federation** takes the rule and
-organization IDs. With federation on, the app offers to remove a key
+"Sites you allow" on), **Set up federation** shows what the Console asks for,
+read from the greenhouse (issuer, subject, audience, and **Copy keys**,
+with the Console option to pick), then takes the IDs the Console gives
+you. With federation on, the app offers to remove a key
 still stored in the greenhouse.
 
 The greenhouse's **Assistants** tab has a card for each agent, and signs
