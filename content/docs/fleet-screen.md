@@ -180,6 +180,12 @@ week`). Codex logs its limits, and tiny copies the newest every 30
 seconds. A greenhouse signed in with an API key has no plan limits, so it
 shows no ring. Needs helpers started on tiny 0.19.28 or later.
 
+A reading is what the plan stood at when a helper last made a request,
+and the same account keeps counting elsewhere: on your Mac, in other
+greenhouses. A reading older than 30 minutes dims and shows as a floor
+(`≥18%`), with when it was heard in the tooltip. A window that has reset
+since counts as empty.
+
 ## Keep working, and keep going on its own
 
 A helper that finished its turn has a **Keep working** button under its
