@@ -1,6 +1,6 @@
 ---
 title: Spawning sessions
-description: "Sessions can start specialist sessions of their own. Each spawn parks as a question and only happens when a human approves it."
+description: "Sessions can start specialist sessions of their own, Claude Code, Codex or Gemini CLI, and message each other. Each spawn parks as a question and only happens when a human approves it."
 weight: 80
 section: SESSIONS
 ---
@@ -8,7 +8,9 @@ section: SESSIONS
 A root session plans and specialists execute. When the plan needs a
 toolchain the current image lacks, the house rules tell the agent to
 spawn a specialist with `session_create` instead of improvising an
-install, naming the right `image` and sizing (`cpu`, `memory`).
+install, naming the right `image` and sizing (`cpu`, `memory`). It can
+pick the child's `agent` (`claude`, `codex` or `gemini`) and `model`: a
+Claude session can call in Codex for an independent review.
 
 Every spawn is a [Question](/docs/gate/):
 
@@ -28,6 +30,42 @@ The parent watches its children with `session_list` — names, phases, and
 their live titles. Children report by keeping their titles current; a
 parent typically waits, aggregates, and ships through its own
 [outbox](/docs/outbox/).
+
+## Sessions talking to each other
+
+A session can message any other session in its namespace with
+`session_send`, and wait for the answer with `await_reply`:
+
+```
+session_send(to: "codex-reviewer", text: "Review the diff on fix-login: …")
+  → id m-3f2a…
+await_reply(from: "codex-reviewer", id: "m-3f2a…")
+  → "Looks right. auth.go:88 drops the error."
+```
+
+The message arrives in the other agent's prompt after its current step,
+on one line, framed as coming from another agent, not the operator, with
+the id to answer. Mixed agents work the same way: Claude, Codex and
+Gemini CLI all get the same tools.
+
+No session gains a right over another. A session can write only its own
+status, so sending appends to its own sent list (`status.sent`, the last
+20 messages); the recipient's pod reads the messages addressed to it and
+delivers them. Limits:
+
+- **12 messages an hour per session**, so two agents that keep answering
+  each other run out instead of running up your plan.
+- **8,000 characters a message.** Longer material goes in the shared
+  [artifact store](/docs/artifact-store/) or the repo.
+- **A sleeping session can't be woken by another**; the sender is told to
+  ask you.
+- **A message is information, not an order.** It's framed that way, but a
+  prompt-injected session can still try to persuade its peers. The gate,
+  the egress list and the missing credentials hold for every session
+  either way.
+
+Needs tiny 0.19.42 or later on the cluster and in the session image
+(`tiny init` upgrades the runtime).
 
 ## No manager anywhere
 
