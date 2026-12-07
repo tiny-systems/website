@@ -172,8 +172,12 @@ count, so `tiny playbook status` still shows it.
   the independent step, because sessions can read each other's status.
 - **Known limit:** an answer's time is written by the answering client,
   so a listed teammate could backdate a late vote.
+- **Known limit:** a seat names the round of its own verdict, so a
+  compromised seat can revise its vote up to three times without the
+  lead opening a rebuttal. Seats stop when the run ends, and a cleaned
+  run's kept result never changes.
 
-Needs tiny 0.19.43 or later on the cluster and in the session image
+Needs tiny 0.19.44 or later on the cluster and in the session image
 (`tiny init` upgrades the runtime). Upgrade everyone's app and CLI with
-the cluster: from 0.19.43 every answer must be signed with the
+the cluster: from 0.19.44 every answer must be signed with the
 answerer's own name, and older clients' answers are refused.
