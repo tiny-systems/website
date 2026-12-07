@@ -71,6 +71,10 @@ the message as one line with control characters removed. Limits:
 Needs tiny 0.19.42 or later on the cluster and in the session image
 (`tiny init` upgrades the runtime).
 
+For a decision that deserves several independent opinions, counted by
+code, use a [playbook](/docs/playbooks/): a review panel, a dispute or a
+council, started with one approval.
+
 ## No manager anywhere
 
 Whoever creates a session builds its workload: your CLI on `tiny new`, a

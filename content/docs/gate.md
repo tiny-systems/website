@@ -29,6 +29,13 @@ things happen as one:
    this add-on — your answer *performs it, with your credentials*. The
    cluster's audit log names you, not a service account.
 
+Every answer is signed with the answering user's own name: an admission
+policy (`tiny-question-answer`) refuses an answer signed by anyone else,
+and an answer can't be changed once given. A question can be addressed
+to people or groups (`spec.for`, e.g. `group:reviewers`); the cluster
+refuses an answer from anyone not listed, and your client shows and
+notifies only the questions meant for you.
+
 There is no privileged manager acting on approvals. The sidecar that
 raises questions can create Questions and update its own session's
 status, and that is all it can do. The approved action runs with the
@@ -41,6 +48,9 @@ answering human's credentials or it does not run.
 - **Add-ons** — an agent that wants the artifact store calls
   `enable_store`; your answer provisions it and returns the wiring
   command to the agent.
+- **Playbook runs** — `playbook_run` parks one card for a whole
+  [playbook](/docs/playbooks/) run; `tiny questions` shows what allowing
+  it will do, computed by your client rather than taken from the card.
 - **Anything hard to undo** — the house rules tell the agent to
   `ask_human` first. That part is a convention the model follows; the
   hard backstop is that the agent holds no credentials to go around you

@@ -73,6 +73,10 @@ agent *can* do, not whether it might try.
   gate.
 - **`kubectl exec` into the pod is your cluster's RBAC, not ours.**
   Anyone who can exec into pods in the namespace can read the workspace.
+- **Playbook seats can peek.** A compromised seat can read the other
+  seats' votes during a [playbook](/docs/playbooks/) run's independent
+  step; the tally itself is counted by your client from each seat's own
+  vote, so it can't be forged.
 - **The gate is only as careful as its humans.** Approving a spawn you
   didn't read is still an approval, audited under your name.
 - **The house rules are conventions.** The model usually follows

@@ -159,6 +159,18 @@ directory and fetch from it: `git fetch ./<session> <branch>`.
 Both read stdin when given no argument, so any event source that can pipe
 text can drive a session — see [messages](/docs/messages-uploads/).
 
+## Playbooks
+
+| command | what |
+|---|---|
+| `tiny playbook list` | the built-in playbooks and your team's (`tiny-playbooks` ConfigMap), broken ones with their error |
+| `tiny playbook show <playbook>` | a playbook's source |
+| `tiny playbook run <playbook> <input>` | start a run on a PR (`owner/repo#123`) or a question, after one confirmation; `--seats`, `--quorum`, `--for a,group:b` change its numbers |
+| `tiny playbook status [run]` | the run's votes, counted from the seats (default: the newest run) |
+| `tiny playbook clean` | delete finished runs' seats and teammate questions |
+
+See [playbooks](/docs/playbooks/).
+
 ## Egress
 
 | command | what |
