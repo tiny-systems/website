@@ -111,7 +111,10 @@ cluster (the Session CRD and the session account) does not update itself,
 so after `tiny upgrade` run `tiny init` against each cluster you use, or
 `tiny init --yes` in CI. An outdated runtime silently drops newer session
 fields; tiny warns when it sees one and refuses a create that would lose a
-field.
+field. Each install stamps the namespace with the tiny release that made
+it (annotation `agents.tinysystems.io/runtime-version`), and the desktop
+app offers **Update runtime** under a greenhouse's Advanced tab when its
+own copy is newer. It never offers to go back to an older one.
 
 ## Uninstall
 
