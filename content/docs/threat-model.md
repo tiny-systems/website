@@ -28,7 +28,10 @@ agent *can* do, not whether it might try.
 - Its own workspace volume.
 - A localhost MCP sidecar whose Kubernetes permissions are: create
   Question objects, read Sessions and pods in the namespace, update its
-  own Session's status. The ServiceAccount cannot read secrets or
+  own Session's status. "Own" is enforced by an admission policy since
+  0.19.42; before that the Role let a session update any Session's status
+  in its namespace (titles and display fields, nothing that acts). The
+  ServiceAccount cannot read secrets or
   ConfigMaps (so it cannot widen its own egress allow-list), and cannot
   exec, delete, or create anything else.
 - A restricted container: runtime seccomp profile, every capability

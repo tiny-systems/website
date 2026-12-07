@@ -51,7 +51,10 @@ Gemini CLI all get the same tools.
 No session gains a right over another. A session can write only its own
 status, so sending appends to its own sent list (`status.sent`, the last
 20 messages); the recipient's pod reads the messages addressed to it and
-delivers them. Limits:
+delivers them. An admission policy (`tiny-session-own-status`) lets a
+session's pod write only its own Session's status, so no session can send
+in another's name. The receiving pod checks every field again and types
+the message as one line with control characters removed. Limits:
 
 - **12 messages an hour per session**, so two agents that keep answering
   each other run out instead of running up your plan.
