@@ -53,7 +53,8 @@ status, so sending appends to its own sent list (`status.sent`, the last
 20 messages); the recipient's pod reads the messages addressed to it and
 delivers them. An admission policy (`tiny-session-own-status`) lets a
 session's pod write only its own Session's status, so no session can send
-in another's name. The receiving pod checks every field again and types
+in another's name. (So that a pod's name always identifies its session,
+session names are at most 40 characters and can't contain `-agent-`.) The receiving pod checks every field again and types
 the message as one line with control characters removed. Limits:
 
 - **12 messages an hour per session**, so two agents that keep answering
