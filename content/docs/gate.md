@@ -31,7 +31,9 @@ things happen as one:
 
 Every answer is signed with the answering user's own name: an admission
 policy (`tiny-question-answer`) refuses an answer signed by anyone else,
-and an answer can't be changed once given. A question can be addressed
+and an answer can't be changed once given. Your client claims the card
+with your answer first, then carries out the action and records its
+result, so an action runs once however many people press allow. A question can be addressed
 to people or groups (`spec.for`, e.g. `group:reviewers`); the cluster
 refuses an answer from anyone not listed, and your client shows and
 notifies only the questions meant for you.

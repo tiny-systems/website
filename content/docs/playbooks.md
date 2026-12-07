@@ -93,7 +93,8 @@ at most 12 seats.
 starts, tiny checks:
 
 - the greenhouse has the memory: the lead and every agent seat take
-  `seat_memory`;
+  `seat_memory` (a teammate who can't see the cluster's nodes gets
+  "memory not checked" on the summary instead);
 - every assistant's hosts are on the [allow-list](/docs/egress/) (a run
   never widens it);
 - a Gemini seat has a key. Claude and Codex sign-ins can't be checked
@@ -112,6 +113,8 @@ on a `tiny-pr-<number>` branch.
 - Anything else, including a tie, is **no decision**: you see the tally
   and every seat's findings, and the lead summarises without picking a
   side.
+- A seat votes once per round: it can revise only after the lead sent it
+  the other side's points (at most three rounds).
 - A vote outside the options, or cast after the run's time is up, counts
   for nothing. One person votes once per run, however many teammate
   seats there are.
@@ -145,13 +148,16 @@ against the hourly limit.
   `tiny playbook status`.
 - `comment`: the lead proposes a PR comment; posting it is an approval
   card, carried out with your GitHub CLI. The comment you approve is
-  the one the lead recorded when it finished; it can't change it after.
+  the one the lead recorded when it finished; it can't change it after,
+  and it's posted only if the lead's decision matches the votes, with
+  the tally appended.
 - `act`: the lead makes the fixes in its own workspace, and you send the
   branch the usual way.
 
 When the run ends, or its time is up, each seat stops itself, even if
 the lead is asleep or deleted. `tiny playbook clean` deletes finished
-runs' seats and teammate questions; the lead stays with the outcome.
+runs' seats and teammate questions; the lead stays, and keeps the final
+count, so `tiny playbook status` still shows it.
 
 ## What you can rely on, and what you can't
 
@@ -168,4 +174,6 @@ runs' seats and teammate questions; the lead stays with the outcome.
   so a listed teammate could backdate a late vote.
 
 Needs tiny 0.19.43 or later on the cluster and in the session image
-(`tiny init` upgrades the runtime).
+(`tiny init` upgrades the runtime). Upgrade everyone's app and CLI with
+the cluster: from 0.19.43 every answer must be signed with the
+answerer's own name, and older clients' answers are refused.
