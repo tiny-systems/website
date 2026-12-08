@@ -354,9 +354,10 @@ the helper list or on the Greenhouses screen, to open its page:
   GB used, 61 free"). The numbers come from the kubelet's stats, so they need
   the rights to read node stats; without them only disk and memory
   pressure show.
-- **Notifications.** A bell beside New helper, with a count of the unread
-  ones; the same bell sits on each greenhouse's row on the Greenhouses
-  screen. Click it for the list, each with its button: an update for the
+- **Needs a look.** At the top of Overview, a list of what wants
+  attention, each with its button; from the other tabs, the Overview tab
+  shows how many are unread. On the Greenhouses screen the same list sits
+  behind a bell on each greenhouse's row. The list holds: an update for the
   greenhouse, sites helpers were turned away from, a sign-in missing, a
   full disk, a helper that can't start (the image won't download, it
   keeps crashing, there's no room for it), and leftover pods, which are
@@ -409,3 +410,21 @@ its node trust), [artifact store](/docs/artifact-store/), the read-only
 [web page](/docs/web/), the [egress policy](/docs/egress/) and its
 hostname allow-list, and the [GitHub runner](/docs/github-runner/). Your
 client applies each one with your credentials when you flip it.
+
+## Map
+
+**Map** in the left rail draws every greenhouse you've added at once, live.
+Each greenhouse is a zone: a [playbook run](/docs/playbooks/) is its lead
+joined to a ring of seats, each seat taking its option's colour as its
+vote lands (a teammate is a rounded square, a seat still thinking
+breathes), and the other helpers are dots coloured by what they're doing.
+Click a run for its greenhouse's Runs tab, a dot for that helper, a zone's
+name for its page.
+
+Under the zones, **Also in your clusters** lists greenhouses found in the
+clusters you already reach that you haven't added: often a teammate's.
+tiny stamps the namespaces it installs into, and installs from before
+that are found by their settings. **Add** saves one as a profile, the
+same one `tiny -p <name>` uses. Finding them needs the right to list the
+cluster's namespaces; without it the map says so.
+
