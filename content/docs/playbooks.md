@@ -34,6 +34,29 @@ $ tiny playbook status
 A helper can start one too: its `playbook_run` tool parks a single
 approval card with the same summary.
 
+## From the app
+
+Each greenhouse in the desktop app has a **Runs** tab. **New run** lists
+the playbooks the greenhouse can run (the built-ins and its own), with
+how many assistants and teammates each seats, its quorum and its time
+limit; the app warns when the greenhouse isn't signed in to an assistant
+a playbook uses. Type the question or the pull request, optionally change
+the seats, the quorum and who the teammate seats are for, and press
+**Check**: that is the same check `tiny playbook run` makes, and nothing
+starts until you press **Start run**.
+
+Every run is a card: a bar per option filling toward the quorum line, a
+tile per seat coloured by its vote (or pending, abstained, not reached),
+the decision once there is one, and the lead's summary. **Open the lead**
+opens its conversation. When a run decides, the app notifies you, even
+with the tab closed. **Clean up** deletes the seats of finished runs,
+like `tiny playbook clean`; the counts are kept.
+
+A teammate seat shows up as a question, but only for the people it names:
+the app hides a question addressed to someone else (the cluster would
+refuse their answer anyway), and records once that you were shown it, so
+the run can tell "not reached" from "left unanswered".
+
 ## The library
 
 | Playbook | What it does |

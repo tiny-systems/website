@@ -385,7 +385,8 @@ stage that fails turns red and says why.
 
 **New helper** opens the form with this greenhouse already chosen (pick
 Claude Code, Codex or Gemini at the top; the app warns when the greenhouse
-can't sign that one in yet). The page's tabs hold its settings:
+can't sign that one in yet). **Runs** starts and follows
+[playbook runs](/docs/playbooks/#from-the-app). The other tabs hold its settings:
 **Assistants** (sign-ins), **Internet** (see [egress](/docs/egress/))
 and **Advanced**: the sandbox switch, where the Claude key is kept (see
 [model credentials](/docs/model-credentials/)), the greenhouse runtime,
