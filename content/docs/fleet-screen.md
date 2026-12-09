@@ -384,7 +384,7 @@ workspace, start the agent) with the one it's on, and under **Details**
 the pod's recent Kubernetes events and the first lines it printed. A
 stage that fails turns red and says why.
 
-**New helper** opens the form with this greenhouse already chosen (pick
+**New** asks: a helper or a run. **New helper** opens the form with this greenhouse already chosen (pick
 Claude Code, Codex or Gemini at the top; the app warns when the greenhouse
 can't sign that one in yet). **Runs** starts and follows
 [playbook runs](/docs/playbooks/#from-the-app). The other tabs hold its settings:

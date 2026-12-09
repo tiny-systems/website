@@ -36,14 +36,17 @@ approval card with the same summary.
 
 ## From the app
 
-Each greenhouse in the desktop app has a **Runs** tab. **New run** lists
+Every **New** button in the desktop app (top of the list, the + beside a
+greenhouse, its page) offers **New helper** or **New run**; a greenhouse's
+**Runs** tab has New run too. New run opens a window that lists
 the playbooks the greenhouse can run (the built-ins and its own), with
 how many assistants and teammates each seats, its quorum and its time
 limit; the app warns when the greenhouse isn't signed in to an assistant
 a playbook uses. Type the question or the pull request, optionally change
 the seats, the quorum and who the teammate seats are for, and press
 **Check**: that is the same check `tiny playbook run` makes, and nothing
-starts until you press **Start run**.
+starts until you press **Start run**. The window then closes and the
+greenhouse's Runs tab shows the run.
 
 Every run is a card: a bar per option filling toward the quorum line, a
 tile per seat coloured by its vote (or pending, abstained, not reached),
