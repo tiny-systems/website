@@ -344,6 +344,15 @@ output) in `~/Library/Caches/Tiny Systems`, built in the background when
 it starts and read on from where it stopped, so a search takes a moment
 only the first time.
 
+## Help in the desktop app
+
+Each part of the desktop app (Channels, Direct, a channel, a helper's
+chat, Runs, Map, Greenhouses) has a **?** beside its name. It opens a
+short card saying what that part is for, with **Read more** linking to
+the matching page here. The first time you see a part, its card opens
+by itself, one at a time; **Got it** puts it away for good on that Mac,
+and **Settings → Help → Show tips again** brings every card back.
+
 ## A greenhouse's page in the desktop app
 
 The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
