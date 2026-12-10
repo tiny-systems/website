@@ -41,11 +41,15 @@ greenhouse, its page) offers **New helper** or **New run**; a greenhouse's
 **Runs** tab has New run too. New run opens a window that lists
 the playbooks the greenhouse can run (the built-ins and its own), with
 how many assistants and teammates each seats, its quorum and its time
-limit; the app warns when the greenhouse isn't signed in to an assistant
-a playbook uses. Type the question or the pull request, optionally change
-the seats, the quorum and who the teammate seats are for, and press
-**Check**: that is the same check `tiny playbook run` makes, and nothing
-starts until you press **Start run**. The window then closes and the
+limit. A playbook the greenhouse can't run yet is greyed out and says
+why (an assistant it uses isn't signed in, or its hosts aren't on the
+allow-list), so you see it before you pick. Type the question or the
+pull request, optionally change the seats, the quorum and who the
+teammate seats are for, and press **Check**: that is the same check
+`tiny playbook run` makes, plus, for a pull request, a lookup with this
+Mac's git access, so a private repo you can't reach or a wrong number is
+refused here rather than after Start. Nothing starts until you press
+**Start run**. The window then closes and the
 greenhouse's Runs tab shows the run.
 
 Every run is a card: a bar per option filling toward the quorum line, a
@@ -123,9 +127,10 @@ starts, tiny checks:
   "memory not checked" on the summary instead);
 - every assistant's hosts are on the [allow-list](/docs/egress/) (a run
   never widens it);
-- a Gemini seat has a key. Claude and Codex sign-ins can't be checked
-  from outside their pods; a seat that isn't signed in says so in its
-  own conversation.
+- a Codex seat has a sign-in or an OpenAI key, and a Gemini seat has a
+  key (in the greenhouse or its gateway). Claude isn't checked, since it
+  may sign in through the gateway or federation instead of a stored
+  token; the lead is Claude, so a missing Claude login shows at once.
 
 For a pull request, your client fetches it with your own git access and
 ships the code into each seat, so private repositories work and no
