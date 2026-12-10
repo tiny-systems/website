@@ -90,6 +90,9 @@ p { margin: 0; }
 @keyframes cue-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 .badge { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--line-2); background: #ffffff08; font-size: 13px; color: var(--text-2); }
 .badge span { background: var(--text); color: var(--bg); font: 600 11px var(--mono); padding: 3px 8px; border-radius: 999px; }
+.hero-h1 { margin-top: 26px; }
+.hero-h1 .hero-title { display: block; margin-top: 0; }
+.hero-kicker { display: block; margin: 18px auto 0; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; color: var(--text-2); max-width: 30ch; }
 .hero-title { font-size: clamp(48px, 9vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.055em; margin-top: 26px; }
 .lede { color: var(--text-2); font-size: clamp(17px, 2vw, 20px); margin: 24px auto 0; max-width: 40ch; }
 .lede b { color: var(--text); font-weight: 500; }
@@ -401,3 +404,7 @@ section { position: relative; }
 .cmp-list strong { color: var(--text); font-size: 19px; font-weight: 600; }
 .cmp-list span { color: var(--text-2); font-size: 15px; }
 .cmp-list a:hover strong, .cmp-list a:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
+
+.shot { margin: 0 0 32px; max-width: none !important; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); }
+.shot figcaption { margin-top: 10px; font-size: 14px; color: var(--text-3); }

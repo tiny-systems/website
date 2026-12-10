@@ -1,4 +1,4 @@
-{{define "doc"}}{{template "head" (dict_ "title" (or .Page.SEOTitle (printf "%s — tiny docs" .Page.Title)) "desc" .Page.Description "path" .Page.Path "ld" (and (eq .Page.Slug "faq") (ldfaq .Page)))}}
+{{define "doc"}}{{template "head" (dict_ "title" (or .Page.SEOTitle (printf "%s — tiny docs" .Page.Title)) "desc" .Page.Description "path" .Page.Path "ld" (lddoc .Page))}}
 {{template "mast"}}
 <div class="wrap">
   <div class="docwrap">

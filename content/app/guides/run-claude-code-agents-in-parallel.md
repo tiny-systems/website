@@ -1,7 +1,7 @@
 ---
 title: "How to run several Claude Code agents in parallel"
-seotitle: "Run multiple Claude Code sessions in parallel: worktrees, apps and sandboxes"
-description: "Three ways to run several Claude Code or Codex agents at once, from git worktrees in a few terminals to sandboxed helpers that keep going overnight, and what each leaves to you."
+seotitle: "Run multiple Claude Code sessions in parallel: 3 ways"
+description: "Three ways to run several Claude Code or Codex agents at once, from git worktrees in terminals to sandboxed helpers that keep going overnight."
 updated: "2026-12-06"
 ---
 

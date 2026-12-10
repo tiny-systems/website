@@ -1,6 +1,6 @@
 ---
 title: "Tiny Systems vs Crystal"
-seotitle: "Crystal alternative: run Claude Code and Codex in parallel, each sandboxed"
+seotitle: "Crystal alternative: Claude Code and Codex in parallel"
 description: "Crystal was deprecated in February 2026. Tiny Systems runs Claude Code, Codex and Gemini CLI side by side, each in its own sandbox, free and open source."
 weight: 40
 updated: "2026-12-06"

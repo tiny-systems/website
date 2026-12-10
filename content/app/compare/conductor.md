@@ -1,6 +1,6 @@
 ---
 title: "Tiny Systems vs Conductor"
-seotitle: "Conductor alternative: parallel Claude Code agents, sandboxed on your own computers"
+seotitle: "Conductor alternative: sandboxed parallel Claude Code agents"
 description: "Conductor runs parallel coding agents on your Mac, or in sandboxes in its cloud. Tiny Systems runs each one in a sandbox on computers you own."
 weight: 10
 updated: "2026-12-06"

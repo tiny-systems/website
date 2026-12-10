@@ -1,7 +1,7 @@
 ---
 title: "Tiny Systems vs Vibe Kanban"
-seotitle: "Vibe Kanban alternative: a maintained app for parallel Claude Code and Codex"
-description: "Vibe Kanban is sunsetting and community-maintained since bloop shut down. Tiny Systems runs Claude Code, Codex and Gemini CLI side by side, each in its own sandbox."
+seotitle: "Vibe Kanban alternative for parallel Claude Code and Codex"
+description: "Vibe Kanban is sunsetting since bloop shut down. Tiny Systems runs Claude Code, Codex and Gemini CLI side by side, each in its own sandbox."
 weight: 30
 updated: "2026-12-06"
 ---

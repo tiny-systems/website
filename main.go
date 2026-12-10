@@ -136,7 +136,7 @@ func run() error {
 		"ldhome":    ldHome,
 		"ldapp":     ldApp,
 		"ldarticle": ldArticle,
-		"ldfaq":     ldFAQ,
+		"lddoc":     ldDoc,
 		"dict_": func(kv ...any) (map[string]any, error) {
 			if len(kv)%2 != 0 {
 				return nil, fmt.Errorf("dict_ needs key/value pairs")
@@ -380,7 +380,34 @@ func jsonLD(v any) (template.JS, error) {
 	return template.JS(b), nil
 }
 
-var org = map[string]any{"@type": "Organization", "name": "tiny systems", "url": site}
+// org is evaluated per build: site is the domain being built.
+func org() map[string]any {
+	return map[string]any{"@type": "Organization", "name": "tiny systems", "url": site}
+}
+
+func graphLD(nodes ...map[string]any) (template.JS, error) {
+	return jsonLD(map[string]any{"@context": "https://schema.org", "@graph": nodes})
+}
+
+// crumbsLD is the page's breadcrumb trail: site home, its section, the page.
+func crumbsLD(p *Page) map[string]any {
+	home := "tiny"
+	if site == appSite {
+		home = "Tiny Systems"
+	}
+	trail := [][2]string{{home, "/"}}
+	for _, s := range [][3]string{{"/docs/", "Docs"}, {"/blog/", "Blog"}, {"/compare/", "Comparisons"}} {
+		if strings.HasPrefix(p.Path, s[0]) && p.Path != s[0] {
+			trail = append(trail, [2]string{s[1], s[0]})
+		}
+	}
+	trail = append(trail, [2]string{p.Title, p.Path})
+	var items []map[string]any
+	for i, t := range trail {
+		items = append(items, map[string]any{"@type": "ListItem", "position": i + 1, "name": t[0], "item": site + t[1]})
+	}
+	return map[string]any{"@type": "BreadcrumbList", "itemListElement": items}
+}
 
 // ldApp describes the desktop app on its own site.
 func ldApp() (template.JS, error) {
@@ -396,7 +423,12 @@ func ldApp() (template.JS, error) {
 		"license":             "https://opensource.org/licenses/MIT",
 		"codeRepository":      "https://github.com/tiny-systems/tiny-systems",
 		"offers":              map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-		"publisher":           org,
+		"publisher":           org(),
+		"screenshot": []string{
+			appSite + "/static/shots/helpers.webp",
+			appSite + "/static/shots/new-run.webp",
+			appSite + "/static/shots/map.webp",
+		},
 	})
 }
 
@@ -413,22 +445,38 @@ func ldHome() (template.JS, error) {
 		"codeRepository":      "https://github.com/tiny-systems/tiny",
 		"sameAs":              []string{"https://github.com/tiny-systems/tiny"},
 		"offers":              map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-		"publisher":           org,
+		"publisher":           org(),
 	})
 }
 
-// ldArticle describes a blog post or a compare page.
+// ldArticle describes a blog post, a compare page or a guide, with its
+// breadcrumb trail.
 func ldArticle(p *Page) (template.JS, error) {
+	return graphLD(articleLD(p), crumbsLD(p))
+}
+
+// ldDoc describes a docs page: a TechArticle with its trail, and the FAQ
+// page's questions too.
+func ldDoc(p *Page) (template.JS, error) {
+	a := articleLD(p)
+	a["@type"] = "TechArticle"
+	nodes := []map[string]any{a, crumbsLD(p)}
+	if p.Slug == "faq" {
+		nodes = append(nodes, faqLD(p))
+	}
+	return graphLD(nodes...)
+}
+
+func articleLD(p *Page) map[string]any {
 	m := map[string]any{
-		"@context":         "https://schema.org",
 		"@type":            "BlogPosting",
 		"headline":         p.Title,
 		"description":      p.Description,
 		"url":              site + p.Path,
 		"mainEntityOfPage": site + p.Path,
 		"image":            site + "/static/og.jpg",
-		"author":           org,
-		"publisher":        org,
+		"author":           org(),
+		"publisher":        org(),
 	}
 	if p.Date != "" {
 		m["datePublished"] = p.Date
@@ -441,7 +489,7 @@ func ldArticle(p *Page) (template.JS, error) {
 			m["datePublished"] = p.Updated
 		}
 	}
-	return jsonLD(m)
+	return m
 }
 
 var (
@@ -456,8 +504,8 @@ func plain(md string) string {
 	return strings.TrimSpace(spaces.ReplaceAllString(s, " "))
 }
 
-// ldFAQ turns a page made of "## Question" sections into FAQPage data.
-func ldFAQ(p *Page) (template.JS, error) {
+// faqLD turns a page made of "## Question" sections into FAQPage data.
+func faqLD(p *Page) map[string]any {
 	var items []map[string]any
 	for _, sec := range strings.Split("\n"+p.Raw, "\n## ")[1:] {
 		q, a, _ := strings.Cut(sec, "\n")
@@ -471,7 +519,7 @@ func ldFAQ(p *Page) (template.JS, error) {
 			"acceptedAnswer": map[string]any{"@type": "Answer", "text": a},
 		})
 	}
-	return jsonLD(map[string]any{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items})
+	return map[string]any{"@type": "FAQPage", "mainEntity": items}
 }
 
 // writeLLMs publishes /llms.txt: what the project is, and where to read more,

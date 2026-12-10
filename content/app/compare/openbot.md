@@ -1,6 +1,6 @@
 ---
 title: "Tiny Systems vs OpenBot"
-seotitle: "OpenBot alternative: run Claude Code and Codex in their own sandbox"
+seotitle: "OpenBot alternative: Claude Code and Codex, each sandboxed"
 description: "OpenBot runs agents on your computer with full access. The Tiny Systems app runs each one in its own container, with a network allow-list and the key kept out."
 weight: 20
 updated: "2026-12-06"
