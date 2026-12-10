@@ -54,6 +54,7 @@ tiny new [task]
 | `--cpu`, `--memory` | per-session requests (memory is also the limit) |
 | `--user <uid>` | for images wired to a specific user (buildah: 1000) |
 | `--runtime-class <name>` | run under a sandboxed runtime the cluster provides, e.g. `gvisor` or `kata`, or `none` to skip the namespace sandbox; see [images](/docs/images/#sandboxed-runtimes-gvisor-and-kata) |
+| `--channel <name>` | start the helper in a channel: it is labeled with it and starts from the channel's topic; a missing or archived channel refuses. See [channels](/docs/channels/) |
 | `--unconfined` | lift the seccomp and capability hardening — rootless buildah/podman need user namespaces; see [images](/docs/images/#confinement-and---unconfined) |
 | `--idle-sleep <duration>` | sleep after waiting this long for a message (`30m` by default, `2h`, `off`); see [sleeping](/docs/fleet-screen/#sleeping) |
 | `--quiet` | skip the follow-up hint |
@@ -170,6 +171,18 @@ text can drive a session — see [messages](/docs/messages-uploads/).
 | `tiny playbook clean` | delete finished runs' seats and teammate questions |
 
 See [playbooks](/docs/playbooks/).
+
+## Channels
+
+| command | what |
+|---|---|
+| `tiny channel list` | the greenhouse's channels, archived ones marked |
+| `tiny channel new <name> [--title] [--topic]` | add a channel; the name is lowercase letters, digits and dashes, at most 40 |
+| `tiny channel topic <name> <text>` | set what the channel is for; helpers started from then on read it first |
+| `tiny channel move <helper> <channel\|->` | make a channel a helper's home, or `-` for a direct helper; only its label changes, the pod keeps running |
+| `tiny channel archive <name>` / `unarchive <name>` | hide a channel or bring it back; nothing is deleted |
+
+See [channels](/docs/channels/).
 
 ## Egress
 
