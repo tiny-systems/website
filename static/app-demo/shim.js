@@ -47,6 +47,8 @@
     return d;
   });
   let state = null;
+  const OFFICE = { name: 'office', context: 'demo-office', namespace: 'demo' };
+  const office = { rows: [] };
   const handlers = new Map(); // event name -> [{cb, left}]
   const clone = (v) => JSON.parse(JSON.stringify(v));
   const now = () => new Date().toISOString();
@@ -127,12 +129,13 @@
     CheckForUpdates: async () => false,
     Updater: async () => false,
     DemoSelect: async () => params.get('select') || '',
-    Targets: async () => { await ready; return clone(state.targets); },
+    // ?second=1 (tests): a second, empty greenhouse beside the demo one.
+    Targets: async () => { await ready; return clone(params.get('second') ? [...state.targets, OFFICE] : state.targets); },
     Contexts: async () => [],
     // ?slowfleet=1 (tests): the greenhouse takes 2 s to answer, like a far one.
     // ?fleetfail=N (tests): the first N asks fail, as a greenhouse on the
     // network does while macOS checks a freshly updated app.
-    Fleet: async () => { await ready; if ((state.fleetFails = (state.fleetFails || 0) + 1) <= Number(params.get('fleetfail') || 0)) return { error: 'dial tcp 192.168.31.76:6443: connect: no route to host', rows: [] }; if (params.get('slowfleet') && !state.fleetOnce) { state.fleetOnce = true; await new Promise((ok) => setTimeout(ok, 2000)); } recount(); return clone({ ...state.fleet, readAt: new Date().toLocaleTimeString() }); },
+    Fleet: async (t) => { await ready; if (t?.context === OFFICE.context) return clone({ target: OFFICE, rows: office.rows, readAt: new Date().toLocaleTimeString() }); if ((state.fleetFails = (state.fleetFails || 0) + 1) <= Number(params.get('fleetfail') || 0)) return { error: 'dial tcp 192.168.31.76:6443: connect: no route to host', rows: [] }; if (params.get('slowfleet') && !state.fleetOnce) { state.fleetOnce = true; await new Promise((ok) => setTimeout(ok, 2000)); } recount(); return clone({ ...state.fleet, readAt: new Date().toLocaleTimeString() }); },
     Gardens: async () => { await ready; return clone(state.gardens); },
     Health: async () => { await ready; return clone(state.health); },
     Monitor: async () => { await ready; return clone(state.monitor); },
@@ -412,6 +415,11 @@
     },
     NewSession: async (t, req) => {
       await ready;
+      if (t?.context === OFFICE.context) {
+        const name = `s-oak${office.rows.length || ''}`;
+        office.rows.unshift({ name, depth: 0, phase: 'Running', glyph: '●', title: (req.task || '').trim() || 'Waiting for instructions', activity: '', message: '', task: req.task || '', age: 'now', agent: 'claude', attachable: true });
+        return name;
+      }
       // The demo greenhouse's site list predates Gemini, like a real one
       // set up before it: the first Gemini helper asks to allow its sites.
       if (req.agent === 'gemini' && !geminiAllowed && !state.gardenSettings.gemini?.gateway) {
@@ -420,8 +428,12 @@
       }
       const name = names.find((n) => !row(n)) || `s-${Date.now().toString(36)}`;
       const title = (req.task || '').trim() || 'Waiting for instructions';
-      state.fleet.rows.unshift({ name, depth: 0, phase: 'starting', glyph: '◌', title, activity: '', message: '', task: req.task || '', cpu: '', mem: '', age: 'now', paused: false, command: false, agent: req.agent || 'claude', attachable: false, stage: 'waiting for a machine' });
-      if (req.task) convo(name).push({ from: 'you', text: req.task, at: now() });
+      const ch = req.channel ? (state.channels || []).find((c) => c.name === req.channel) : null;
+      if (req.channel && !ch) throw new Error(`there's no channel #${req.channel} in this greenhouse`);
+      if (ch?.archived) throw new Error(`channel #${ch.name} is archived; unarchive it first`);
+      const brief = ch && (req.task || '').trim() ? `You are a helper in channel #${ch.name}${ch.title ? ` (${ch.title})` : ''}.${ch.topic ? ` What this channel is for:\n${ch.topic}` : ''}\n\nYour task:\n` : '';
+      state.fleet.rows.unshift({ name, channel: ch?.name, depth: 0, phase: 'starting', glyph: '◌', title, activity: '', message: '', task: brief + (req.task || ''), cpu: '', mem: '', age: 'now', paused: false, command: false, agent: req.agent || 'claude', attachable: false, stage: 'waiting for a machine' });
+      if (req.task || brief) convo(name).push({ from: 'you', text: brief + (req.task || ''), at: now() });
       later(2500, () => { const r = row(name); if (r) { r.phase = 'Running'; r.attachable = true; r.activity = req.task ? 'Reading the project' : ''; } });
       if (req.task) reply(name, 'Starting now. I’ll ask if anything needs your call.', 4000);
       return name;
@@ -490,6 +502,23 @@
     Discover: async () => { await ready; return { found: state.added ? [] : [{ context: 'demo', namespace: 'design-team', version: 'v0.19.45', helpers: 3 }] }; },
     AddFound: async (f) => { await ready; state.added = true; return { name: f.namespace, context: f.context, namespace: f.namespace }; },
     Playbooks: async () => { await ready; return clone(state.playbooks || []); },
+    // Channels: counts come from the rows, as on a real greenhouse.
+    Channels: async (t) => {
+      await ready;
+      if (t?.context === OFFICE.context) return { channels: [] };
+      const list = (state.channels || []).map((c) => ({ ...c, helpers: state.fleet.rows.filter((r) => r.channel === c.name).length }));
+      if (params.get('oldruntime')) return { channels: [], reason: 'update the runtime to use channels' };
+      return clone({ channels: list, reason: '' });
+    },
+    CreateChannel: async (t, name, title, topic) => {
+      await ready;
+      state.channels = state.channels || [];
+      if (state.channels.some((c) => c.name === name)) throw new Error(`channel #${name} already exists`);
+      state.channels.push({ name, title, topic, helpers: 0 });
+    },
+    UpdateChannel: async (t, name, title, topic) => { const c = (state.channels || []).find((x) => x.name === name); if (c) Object.assign(c, { title, topic }); },
+    ArchiveChannel: async (t, name, archived) => { const c = (state.channels || []).find((x) => x.name === name); if (c) c.archived = archived; },
+    SetHelperChannel: async (t, name, channel) => { const r = row(name); if (r) r.channel = channel || undefined; },
     CheckRun: async (t, r) => { await ready; if (!(r.input || '').trim()) throw new Error(`playbook ${r.playbook} needs a question or text to work on`); return `${r.playbook} on \u201c${r.input}\u201d: 3 members (Claude, Codex, Gemini) answer independently, quorum 2, at most 30 minutes, 4Gi of memory.`; },
     StartRun: async (t, r) => {
       await ready;
