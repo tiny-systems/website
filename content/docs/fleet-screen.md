@@ -353,6 +353,10 @@ the matching page here. The first time you see a part, its card opens
 by itself, one at a time; **Got it** puts it away for good on that Mac,
 and **Settings → Help → Show tips again** brings every card back.
 
+The helper list's right edge can be dragged to make the list wider or
+narrower (260 to 560 pixels, or the arrow keys with the edge focused).
+The app keeps the width; a double-click on the edge puts it back.
+
 ## A greenhouse's page in the desktop app
 
 The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
