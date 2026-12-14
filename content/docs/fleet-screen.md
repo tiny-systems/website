@@ -171,7 +171,9 @@ rules.
 In the desktop app, each greenhouse's name in the helper list carries a small
 ring per plan its helpers sign in with: Claude, and ChatGPT for Codex. The
 outer arc is the 5-hour limit, the inner one the week. They turn amber at
-75% and red at 90%; hover for the percentages and when each window resets.
+75% and red at 90%, and only then show the number beside them; hover for
+the percentages and when each window resets. An old reading whose limits
+have all reset since shows no ring, since it knows nothing.
 
 The helpers report these numbers themselves. Claude Code passes its limits
 to its status line, which tiny keeps in `/workspace/.tiny/plan.json` and
