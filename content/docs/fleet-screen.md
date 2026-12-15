@@ -359,6 +359,22 @@ The helper list's right edge can be dragged to make the list wider or
 narrower (260 to 560 pixels, or the arrow keys with the edge focused).
 The app keeps the width; a double-click on the edge puts it back.
 
+Every button answers at once. One whose work takes a moment shows a
+spinner, and past three seconds how long it has been going ("Wake ·
+12s"); it can't be clicked twice. The state stays on the button when the
+list redraws. Work whose button goes away (an item in a **…** menu, a
+dialog that closes, starting a helper) shows in a small tray at the
+bottom right until it ends. A list, page or folder that's still loading
+says so with a spinner or a placeholder shaped like what's coming.
+
+A greenhouse that doesn't answer is given three seconds, not a minute or
+two: its row says **Unreachable** (or **Asleep** for one on this Mac)
+and the rest of the app carries on. Until a greenhouse has answered once
+after the app opens, its row says **Checking…**. **Wake** on a
+greenhouse on this Mac starts its VM and finishes when Kubernetes inside
+answers; a VM that Lima reports running but that stopped answering (it
+can happen after the Mac sleeps) is restarted.
+
 ## A greenhouse's page in the desktop app
 
 The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
