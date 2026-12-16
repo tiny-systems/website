@@ -232,7 +232,7 @@ back on.
 
 ## Restarting a helper
 
-**… → Restart…**, or **Restart…** in the Monitoring tab, gives a helper a
+**… → Restart…**, or **Restart…** in Monitoring (**… → Monitoring**), gives a helper a
 fresh container on the greenhouse's current helper software and internet
 rules, in about half a minute. Its files and conversation stay. Use it
 for a helper that's stuck, or to pick up a new tiny release. A helper in
@@ -358,6 +358,14 @@ and **Settings → Help → Show tips again** brings every card back.
 The helper list's right edge can be dragged to make the list wider or
 narrower (260 to 560 pixels, or the arrow keys with the edge focused).
 The app keeps the width; a double-click on the edge puts it back.
+
+Each greenhouse has a tile in the app's left rail with its initial and a
+count of helpers waiting on you; a tile opens it, **+** adds one. A
+helper's pane has three tabs, **Chat**, **Changes** and **Files**; the
+assistant's own screen, a shell and **Monitoring** are under **…** (⌘4 to
+⌘6), and the one open shows as a fourth tab. When the greenhouse restarts
+a helper (a node restart, an update), the conversation shows one grey
+line saying so, with a count if it happened several times in a row.
 
 Every button answers at once. One whose work takes a moment shows a
 spinner, and past three seconds how long it has been going ("Wake ·
