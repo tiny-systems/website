@@ -383,6 +383,27 @@ greenhouse on this Mac starts its VM and finishes when Kubernetes inside
 answers; a VM that Lima reports running but that stopped answering (it
 can happen after the Mac sleeps) is restarted.
 
+## Tailscale in the desktop app
+
+**Settings → General → Tailscale → Sign in** puts the desktop app itself
+on your tailnet, using Tailscale's library inside the app. Greenhouses at
+tailnet addresses are then reachable without the Tailscale app (which
+needs macOS 13 and a VPN approval), and nothing is opened to the
+internet. The login opens in your browser; the app appears on your
+tailnet as `tiny-systems-<your Mac>`. Only connections to tailnet
+addresses go through it, and only while it's signed in, so the Tailscale
+app, if you have it, keeps working as before. **Sign out** logs it out
+and forgets it.
+
+When you add a greenhouse on another computer, **Advanced → Tailscale
+auth key** joins that computer to your tailnet during setup. The
+greenhouse is set up at its tailnet address, and at the end public SSH is
+closed where that can be done safely (Ubuntu images that keep
+`/etc/iptables/rules.v4`, such as Oracle Cloud's); elsewhere the setup
+log says the public ports were left as they were. The key is used once,
+handed over on stdin into a file deleted right after, and never shown in
+a command line or log.
+
 ## A greenhouse's page in the desktop app
 
 The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
