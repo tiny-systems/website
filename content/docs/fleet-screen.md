@@ -315,6 +315,8 @@ You need GitHub's `gh` installed and signed in (`gh auth login`).
 
 ## MCP servers from this Mac
 
+**Add by address.** A helper's **… → MCP servers…** also takes a server you type in: a short name (lowercase, like `lumistack`) and its `https://` address, for a Mac with no Claude Code to take servers from. Addresses on this Mac (`localhost`) and plain `http://` are refused, since a helper in a greenhouse can't or shouldn't use them. The site joins the greenhouse's allowed sites. Once saved, **Sign in** appears beside it: Claude Code in the helper starts the login and waits on a port in its container, the app forwards that port to this Mac and opens the sign-in page in your browser, and the service sends the browser back through it into the helper, which keeps the login in its workspace. The login never lands on the Mac.
+
 New helper lists the MCP servers Claude Code uses on this Mac (yours, and
 the chosen folder's). A server with a web address a helper can reach is
 ticked when you send a folder; it becomes one of the helper's own MCP
