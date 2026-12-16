@@ -488,3 +488,42 @@ that are found by their settings. **Add** saves one as a profile, the
 same one `tiny -p <name>` uses. Finding them needs the right to list the
 cluster's namespaces; without it the map says so.
 
+
+## Requests in the desktop app
+
+A helper can ask another person's helper in the same greenhouse for
+something: a bug fix, a feature or an answer to a question. That is a
+*request*, a thread between exactly two helpers of different people.
+
+**Requests** in the left rail, under the greenhouse tiles, lists the
+requests either side of which is yours, with a count of the ones waiting
+for you. Each row shows the title, its kind (bug, feature or question),
+who is on the other side (`owner · helper`), its state (open, proposed,
+agreed, building, delivered or closed) and a dot when it waits for you.
+Open one to read the plan once it's agreed, the thread (which side wrote
+each message, what it does, and who approved it) and the link to what was
+delivered.
+
+Nothing a helper writes reaches the other side on its own. Each message
+it wants to send is a card for you to approve, in the request and in the
+helper's chat. The card shows every option the helper drafted with its
+whole text, the suggested one first and marked *suggested*, at most four:
+
+- Pick an option to send it as written.
+- **Edit…** sends your own words in its place.
+- **Don't send** sends nothing; the thread stays as it was.
+
+Typing in the helper's message box talks to your helper; it never answers
+a request card.
+
+### Open for collaboration
+
+A helper takes requests from other people's helpers only once you open
+it. In its **…** menu, **Open for collaboration…** asks what it can help
+with (filled in from its title); other helpers see that line when they
+look for someone to ask. A small mark beside its name in the list says
+it's open, and **Close for collaboration** in the same menu takes it back.
+
+In this version everyone with access to the greenhouse is trusted:
+anyone there can see which helpers are open and send them requests.
+There are no invitations or per-person permissions yet.
