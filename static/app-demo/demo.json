@@ -256,7 +256,7 @@
         "stage": "downloading the assistant (about 1 GB the first time) (this takes a minute when it's new)"
       }
     ],
-    "readAt": "14:25:02",
+    "readAt": "17:30:36",
     "needsYou": 3,
     "running": 4
   },
@@ -347,8 +347,8 @@
       "title": "Council",
       "input": "Should we commit vendor/ for the CLI?",
       "inputKind": "text",
-      "startedAt": "2026-12-16T14:19:02.64078Z",
-      "deadline": "2026-12-16T14:49:02.64078Z",
+      "startedAt": "2026-12-16T17:24:36.949323Z",
+      "deadline": "2026-12-16T17:54:36.949323Z",
       "seats": [
         {
           "name": "s-c1",
@@ -388,8 +388,8 @@
       "title": "Review panel",
       "input": "acme/api#412",
       "inputKind": "pr",
-      "startedAt": "2026-12-16T11:25:02.64078Z",
-      "deadline": "2026-12-16T13:55:02.64078Z",
+      "startedAt": "2026-12-16T14:30:36.949323Z",
+      "deadline": "2026-12-16T17:00:36.949323Z",
       "seats": [
         {
           "name": "s-p1",
@@ -479,7 +479,7 @@
           "intent": "comment",
           "text": "The welcome email links to the pricing page. Can it have a link that won't change when the page is rebuilt?",
           "approvedBy": "alex",
-          "at": "2026-12-16T13:35:02Z"
+          "at": "2026-12-16T16:40:36Z"
         },
         {
           "id": "m2",
@@ -487,7 +487,7 @@
           "intent": "propose",
           "text": "I'll serve the page at /pricing for good and redirect the old address to it. The new page ships today.",
           "approvedBy": "sam",
-          "at": "2026-12-16T14:05:02Z"
+          "at": "2026-12-16T17:10:36Z"
         }
       ],
       "Drafts": [
@@ -504,7 +504,7 @@
           "Text": "That works: /pricing is what the email will link to."
         }
       ],
-      "Updated": "2026-12-16T14:05:02.640784Z"
+      "Updated": "2026-12-16T17:10:36.949325Z"
     }
   ],
   "conversations": {
@@ -512,12 +512,12 @@
       {
         "from": "you",
         "text": "Write the welcome email for new customers. Friendly, short, and link the getting-started guide.",
-        "at": "2026-12-16T14:13:02Z"
+        "at": "2026-12-16T17:18:36Z"
       },
       {
         "from": "helper",
         "text": "Should it come from the team or from you personally?",
-        "at": "2026-12-16T14:16:02Z",
+        "at": "2026-12-16T17:21:36Z",
         "question": "q-b1",
         "options": [
           "From the team",
@@ -528,18 +528,18 @@
       {
         "from": "helper",
         "text": "The first draft, from the team.",
-        "at": "2026-12-16T14:18:02Z",
+        "at": "2026-12-16T17:23:36Z",
         "file": "/workspace/repo/emails/welcome.md"
       },
       {
         "from": "you",
         "text": "Mention the free onboarding call too.",
-        "at": "2026-12-16T14:21:02Z"
+        "at": "2026-12-16T17:26:36Z"
       },
       {
         "from": "helper",
         "text": "Reply to Sam's helper on “A stable link to the pricing page”: That works: /pricing is what the email will link to.",
-        "at": "2026-12-16T14:23:02Z",
+        "at": "2026-12-16T17:28:36Z",
         "question": "q-basil-draft",
         "options": [
           "Accept",
@@ -580,23 +580,23 @@
       {
         "from": "you",
         "text": "Fix the checkout test that fails on Mondays",
-        "at": "2026-12-16T13:45:02Z"
+        "at": "2026-12-16T16:50:36Z"
       },
       {
         "from": "helper",
         "text": "Found it: the test builds a date from the local clock and assumes a weekday. On Mondays the 'previous business day' wraps to Friday and the expected total is off by one.",
-        "at": "2026-12-16T13:54:02Z"
+        "at": "2026-12-16T16:59:36Z"
       },
       {
         "from": "helper",
         "text": "A month of runs by weekday: every Monday run fails, every other day passes.",
-        "at": "2026-12-16T13:56:02Z",
+        "at": "2026-12-16T17:01:36Z",
         "file": "/workspace/notes/runs-by-weekday.png"
       },
       {
         "from": "helper",
         "text": "The test depends on the local time zone. Should I pin it to UTC, or make the test run in every time zone?",
-        "at": "2026-12-16T13:50:02Z",
+        "at": "2026-12-16T16:55:36Z",
         "question": "q-fern",
         "options": [
           "Pin to UTC",
@@ -609,38 +609,38 @@
       {
         "from": "you",
         "text": "Updating the payment library",
-        "at": "2026-12-16T13:25:02Z"
+        "at": "2026-12-16T16:30:36Z"
       }
     ],
     "s-mint": [
       {
         "from": "you",
         "text": "Added a dark mode to the settings page",
-        "at": "2026-12-16T13:25:02Z"
+        "at": "2026-12-16T16:30:36Z"
       }
     ],
     "s-moss": [
       {
         "from": "you",
         "text": "Summarising last week's support tickets",
-        "at": "2026-12-16T13:25:02Z"
+        "at": "2026-12-16T16:30:36Z"
       }
     ],
     "s-rue": [
       {
         "from": "you",
         "text": "Build the new pricing page from the Figma notes in docs/pricing.md",
-        "at": "2026-12-16T14:00:02Z"
+        "at": "2026-12-16T17:05:36Z"
       },
       {
         "from": "helper",
         "text": "The page is up in the dev server with all three plans and the yearly toggle.",
-        "at": "2026-12-16T14:22:02Z"
+        "at": "2026-12-16T17:27:36Z"
       },
       {
         "from": "helper",
         "text": "Can I open port 5173 so you can look at the page in your browser?",
-        "at": "2026-12-16T14:23:02Z",
+        "at": "2026-12-16T17:28:36Z",
         "question": "q-rue",
         "options": [
           "allow",
@@ -660,21 +660,21 @@
       {
         "from": "you",
         "text": "Translating the help pages into Spanish",
-        "at": "2026-12-16T13:25:02Z"
+        "at": "2026-12-16T16:30:36Z"
       }
     ],
     "s-sorrel": [
       {
         "from": "you",
         "text": "Checking every link in the welcome email",
-        "at": "2026-12-16T13:25:02Z"
+        "at": "2026-12-16T16:30:36Z"
       }
     ],
     "s-thyme": [
       {
         "from": "you",
         "text": "Wrote the release notes for 2.4",
-        "at": "2026-12-16T13:25:02Z"
+        "at": "2026-12-16T16:30:36Z"
       }
     ]
   },
@@ -810,13 +810,13 @@
       {
         "host": "registry.yarnpkg.com",
         "count": 6,
-        "last": "2026-12-16T14:21:02.640785Z",
+        "last": "2026-12-16T17:26:36.949326Z",
         "lookup": false
       },
       {
         "host": "telemetry.example.dev",
         "count": 2,
-        "last": "2026-12-16T13:54:02.640785Z",
+        "last": "2026-12-16T16:59:36.949326Z",
         "lookup": false
       }
     ],
@@ -857,19 +857,19 @@
         {
           "id": "b1",
           "kind": "you",
-          "at": "2026-12-16T14:13:02Z",
+          "at": "2026-12-16T17:18:36Z",
           "text": "Write the welcome email for new customers. Friendly, short, and link the getting-started guide."
         },
         {
           "id": "b2",
           "kind": "text",
-          "at": "2026-12-16T14:13:02Z",
+          "at": "2026-12-16T17:18:36Z",
           "text": "I'll look at the brand guide and the last two emails we sent, then draft."
         },
         {
           "id": "bt1",
           "kind": "tool",
-          "at": "2026-12-16T14:13:02Z",
+          "at": "2026-12-16T17:18:36Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -881,7 +881,7 @@
         {
           "id": "bt2",
           "kind": "tool",
-          "at": "2026-12-16T14:13:02Z",
+          "at": "2026-12-16T17:18:36Z",
           "tool": {
             "name": "Glob",
             "verb": "Looked for files",
@@ -893,7 +893,7 @@
         {
           "id": "bt3",
           "kind": "tool",
-          "at": "2026-12-16T14:15:02Z",
+          "at": "2026-12-16T17:20:36Z",
           "tool": {
             "name": "Write",
             "verb": "Wrote",
@@ -906,13 +906,13 @@
         {
           "id": "b5a",
           "kind": "you",
-          "at": "2026-12-16T14:16:02Z",
+          "at": "2026-12-16T17:21:36Z",
           "text": "Answer to your question \"q-b1\" (Should it come from the team or from you personally?): From the team"
         },
         {
           "id": "b6",
           "kind": "text",
-          "at": "2026-12-16T14:17:02Z",
+          "at": "2026-12-16T17:22:36Z",
           "text": "First draft is in`emails/welcome.md`. I'm tightening the second paragraph to stay under 120 words."
         }
       ],
@@ -932,25 +932,25 @@
         {
           "id": "f0",
           "kind": "you",
-          "at": "2026-12-16T13:44:02Z",
+          "at": "2026-12-16T16:49:36Z",
           "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.\n\n\u003csystem-reminder\u003e\n\u003ctools-used-before-summary\u003eBash, Edit, Read\u003c/tools-used-before-summary\u003e\n\u003c/system-reminder\u003e\nSummary:\n1. **Primary request:** fix the flaky checkout test.\n2. **Done so far:** reproduced it locally; it passes on every day but Monday.\n3. **Next:** find where the delivery date is built."
         },
         {
           "id": "f1",
           "kind": "you",
-          "at": "2026-12-16T13:45:02Z",
+          "at": "2026-12-16T16:50:36Z",
           "text": "Fix the checkout test that fails on Mondays"
         },
         {
           "id": "f2",
           "kind": "text",
-          "at": "2026-12-16T13:46:02Z",
+          "at": "2026-12-16T16:51:36Z",
           "text": "I'll reproduce it first, then look at how the test builds its dates."
         },
         {
           "id": "ft1",
           "kind": "tool",
-          "at": "2026-12-16T13:46:02Z",
+          "at": "2026-12-16T16:51:36Z",
           "tool": {
             "name": "Bash",
             "verb": "Ran",
@@ -963,13 +963,13 @@
         {
           "id": "f4",
           "kind": "text",
-          "at": "2026-12-16T13:47:02Z",
+          "at": "2026-12-16T16:52:36Z",
           "text": "It passes today, so I'll pretend it's Monday."
         },
         {
           "id": "ft2",
           "kind": "tool",
-          "at": "2026-12-16T13:47:02Z",
+          "at": "2026-12-16T16:52:36Z",
           "tool": {
             "name": "Bash",
             "verb": "Ran",
@@ -982,7 +982,7 @@
         {
           "id": "ft3",
           "kind": "tool",
-          "at": "2026-12-16T13:49:02Z",
+          "at": "2026-12-16T16:54:36Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -994,7 +994,7 @@
         {
           "id": "ft4",
           "kind": "tool",
-          "at": "2026-12-16T13:49:02Z",
+          "at": "2026-12-16T16:54:36Z",
           "tool": {
             "name": "Read",
             "verb": "Read",
@@ -1006,7 +1006,7 @@
         {
           "id": "ft5",
           "kind": "tool",
-          "at": "2026-12-16T13:49:02Z",
+          "at": "2026-12-16T16:54:36Z",
           "tool": {
             "name": "Grep",
             "verb": "Searched for",
@@ -1018,13 +1018,13 @@
         {
           "id": "f8",
           "kind": "text",
-          "at": "2026-12-16T13:52:02Z",
+          "at": "2026-12-16T16:57:36Z",
           "text": "Found it. The test uses the **local time zone**, so near midnight on Sunday in UTC it's already Monday where the CI runs:\n\n- `delivery.ts` calls `getDay()` on a local date\n- CI runs in UTC, laptops don't"
         },
         {
           "id": "ft6",
           "kind": "todo",
-          "at": "2026-12-16T13:52:02Z",
+          "at": "2026-12-16T16:57:36Z",
           "todos": [
             {
               "text": "Reproduce the Monday failure",
@@ -1047,7 +1047,7 @@
         {
           "id": "ft7",
           "kind": "tool",
-          "at": "2026-12-16T13:53:02Z",
+          "at": "2026-12-16T16:58:36Z",
           "tool": {
             "name": "Edit",
             "verb": "Edited",
@@ -1061,7 +1061,7 @@
         {
           "id": "f11",
           "kind": "text",
-          "at": "2026-12-16T13:54:02Z",
+          "at": "2026-12-16T16:59:36Z",
           "text": "Before I change the test too, one decision is yours."
         }
       ],
@@ -1134,34 +1134,34 @@
   "plans": [
     {
       "agent": "claude",
-      "at": "2026-12-16T14:23:02.608823Z",
+      "at": "2026-12-16T17:28:36.941692Z",
       "windows": [
         {
           "minutes": 300,
           "used": 62,
-          "resetsAt": "2026-12-16T16:02:02.608823Z"
+          "resetsAt": "2026-12-16T19:07:36.941692Z"
         },
         {
           "minutes": 10080,
           "used": 31,
-          "resetsAt": "2026-12-19T12:25:02.608823Z"
+          "resetsAt": "2026-12-19T15:30:36.941692Z"
         }
       ],
       "from": "s-basil"
     },
     {
       "agent": "codex",
-      "at": "2026-12-16T14:19:02.608823Z",
+      "at": "2026-12-16T17:24:36.941692Z",
       "windows": [
         {
           "minutes": 300,
           "used": 18,
-          "resetsAt": "2026-12-16T18:25:02.608823Z"
+          "resetsAt": "2026-12-16T21:30:36.941692Z"
         },
         {
           "minutes": 10080,
           "used": 44,
-          "resetsAt": "2026-12-21T14:25:02.608823Z"
+          "resetsAt": "2026-12-21T17:30:36.941692Z"
         }
       ],
       "from": "s-rue"
@@ -1173,7 +1173,7 @@
         "name": "welcome-email.bundle",
         "dir": false,
         "size": 5120,
-        "modified": "2026-12-16T14:05:02.637009Z"
+        "modified": "2026-12-16T17:10:36.945731Z"
       }
     ],
     "repo": [
@@ -1181,25 +1181,25 @@
         "name": "emails",
         "dir": true,
         "size": 0,
-        "modified": "2026-12-16T14:05:02.608824Z"
+        "modified": "2026-12-16T17:10:36.941693Z"
       },
       {
         "name": "src",
         "dir": true,
         "size": 0,
-        "modified": "2026-12-16T14:05:02.608824Z"
+        "modified": "2026-12-16T17:10:36.941693Z"
       },
       {
         "name": "package.json",
         "dir": false,
         "size": 812,
-        "modified": "2026-12-16T14:05:02.608824Z"
+        "modified": "2026-12-16T17:10:36.941693Z"
       },
       {
         "name": "README.md",
         "dir": false,
         "size": 2140,
-        "modified": "2026-12-16T14:05:02.608824Z"
+        "modified": "2026-12-16T17:10:36.941693Z"
       }
     ],
     "repo/emails": [
@@ -1207,13 +1207,13 @@
         "name": "header.png",
         "dir": false,
         "size": 18342,
-        "modified": "2026-12-16T14:05:02.608832Z"
+        "modified": "2026-12-16T17:10:36.941695Z"
       },
       {
         "name": "welcome.md",
         "dir": false,
         "size": 1290,
-        "modified": "2026-12-16T14:05:02.608832Z"
+        "modified": "2026-12-16T17:10:36.941695Z"
       }
     ],
     "repo/src": [
@@ -1221,13 +1221,13 @@
         "name": "send.js",
         "dir": false,
         "size": 3304,
-        "modified": "2026-12-16T14:05:02.637002Z"
+        "modified": "2026-12-16T17:10:36.945728Z"
       },
       {
         "name": "templates.js",
         "dir": false,
         "size": 1820,
-        "modified": "2026-12-16T14:05:02.637002Z"
+        "modified": "2026-12-16T17:10:36.945728Z"
       }
     ],
     "uploads": [
@@ -1235,7 +1235,7 @@
         "name": "notes-from-sales.txt",
         "dir": false,
         "size": 1460,
-        "modified": "2026-12-16T14:05:02.637007Z"
+        "modified": "2026-12-16T17:10:36.94573Z"
       }
     ]
   },
