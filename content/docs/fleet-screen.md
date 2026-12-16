@@ -444,6 +444,8 @@ workspace, start the agent) with the one it's on, and under **Details**
 the pod's recent Kubernetes events and the first lines it printed. A
 stage that fails turns red and says why.
 
+**Joining someone else's greenhouse.** Add greenhouse → **A file someone sent you** takes the kubeconfig they sent: pick it in Finder, and the app lists the greenhouses in it (server, who it logs in as, namespace) to choose and name. The app keeps its own copy, readable only by you, beside its settings, so nothing goes in `~/.kube` and there's nothing to run in Terminal. A context name this Mac already uses is renamed in the copy, so two greenhouses never share credentials by accident. After adding, it says *Connected as yuliya to oci*, or why it doesn't answer yet (often: sign in under Settings → General → Tailscale first). Removing the last greenhouse from a file deletes the copy.
+
 **New** asks: a helper or a run. **New helper** opens the form with this greenhouse already chosen (pick
 Claude Code, Codex or Gemini at the top; the app warns when the greenhouse
 can't sign that one in yet). **Runs** starts and follows
