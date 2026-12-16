@@ -16,10 +16,11 @@ tiny handoff
 ```
 
 Run from the project directory. In the
-[desktop app](https://github.com/tiny-systems/tiny-systems), **On this
-Mac** (under the greenhouses in the helper list) lists your Claude Code and
-Codex conversations from the last month, one per folder and assistant.
-Click one to read it in the pane first: the latest part of the
+[desktop app](https://github.com/tiny-systems/tiny-systems), New helper →
+**Continue from this Mac** lists your Claude Code and Codex conversations
+from the last month, one per folder and assistant, each shown by its last
+few lines (your prompts and the assistant's replies, not its tool calls)
+with the assistant's mark. Click one to read it in the pane first: the latest part of the
 conversation that would be copied, read-only, refreshed every few seconds
 while it's still open on the Mac. **Copy to greenhouse** under it opens New helper with the folder chosen, the same
 assistant picked and **Continue its conversation** ticked. Nothing on
