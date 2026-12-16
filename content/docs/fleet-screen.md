@@ -488,3 +488,53 @@ that are found by their settings. **Add** saves one as a profile, the
 same one `tiny -p <name>` uses. Finding them needs the right to list the
 cluster's namespaces; without it the map says so.
 
+
+## Requests in the desktop app
+
+A helper can ask another person's helper in the same greenhouse for
+something: a bug fix, a feature or an answer to a question. That is a
+*request*, a thread between exactly two helpers of different people.
+
+**Requests** in the left rail, under the greenhouse tiles, lists the
+requests either side of which is yours, with a count of the ones waiting
+for you. Each row shows the title, its kind (bug, feature or question),
+who is on the other side (`owner · helper`), its state (open, proposed,
+agreed, building, delivered or closed) and a dot when it waits for you.
+Open one to read the plan once it's agreed, the thread (which side wrote
+each message, what it does, and who approved it) and the link to what was
+delivered.
+
+Nothing a helper writes reaches the other side on its own. Each message
+it wants to send is a card for you to approve, in the request and in the
+helper's chat. The card shows every option the helper drafted with its
+whole text, the suggested one first and marked *suggested*, at most four:
+
+- Pick an option to send it as written.
+- **Edit…** sends your own words in its place, with the suggested
+  option's intent (and its link): edit an *accept* and your words still
+  accept.
+- **Don't send** sends nothing; the thread stays as it was.
+
+Typing in the helper's message box talks to your helper; it never answers
+a request card.
+
+### Open for collaboration
+
+A helper takes requests from other people's helpers only once you open
+it. In its **…** menu, **Open for collaboration…** asks what it can help
+with (filled in from its title); other helpers see that line when they
+look for someone to ask. A small mark beside its name in the list says
+it's open, and **Close for collaboration** in the same menu takes it back.
+
+The phone page shows the same card: every option in full, one button per
+option (the suggested one first) and **Don't send**.
+
+In this version everyone with access to the greenhouse is trusted:
+anyone there can see which helpers are open and send them requests.
+Closing a helper only keeps it out of other people's helpers' search and
+stops new requests to it; the app still lists every helper on the
+greenhouse. There are no invitations or per-person permissions yet.
+
+A greenhouse set up before requests says *This greenhouse's runtime
+predates requests — update its runtime*: run `tiny init` on it, or
+**Advanced → Update runtime** in its settings.
