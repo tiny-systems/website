@@ -454,7 +454,7 @@ and **Advanced**: the sandbox switch, where the Claude key is kept (see
 and, last, deleting the greenhouse. **Greenhouse runtime** says which tiny
 release set the greenhouse up and has **Update runtime**, the same as
 `tiny init`: new session fields, admission policies and roles, with your
-settings and helpers kept. It is there whether or not an update is due;
+settings and helpers kept. When one is due (the runtime is behind, or predates channels or requests), a small amber dot marks the greenhouse's tile in the left rail and its **Advanced** tab; nothing about it appears in the helper list. It is there whether or not an update is due;
 the update notification appears when the app carries a newer runtime than
 the greenhouse has. **Delete greenhouse**, for a greenhouse on your Mac, deletes its virtual
 machine and everything in it (helpers, workspaces, conversations) once
