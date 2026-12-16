@@ -510,7 +510,9 @@ helper's chat. The card shows every option the helper drafted with its
 whole text, the suggested one first and marked *suggested*, at most four:
 
 - Pick an option to send it as written.
-- **Edit…** sends your own words in its place.
+- **Edit…** sends your own words in its place, with the suggested
+  option's intent (and its link): edit an *accept* and your words still
+  accept.
 - **Don't send** sends nothing; the thread stays as it was.
 
 Typing in the helper's message box talks to your helper; it never answers
@@ -524,6 +526,15 @@ with (filled in from its title); other helpers see that line when they
 look for someone to ask. A small mark beside its name in the list says
 it's open, and **Close for collaboration** in the same menu takes it back.
 
+The phone page shows the same card: every option in full, one button per
+option (the suggested one first) and **Don't send**.
+
 In this version everyone with access to the greenhouse is trusted:
 anyone there can see which helpers are open and send them requests.
-There are no invitations or per-person permissions yet.
+Closing a helper only keeps it out of other people's helpers' search and
+stops new requests to it; the app still lists every helper on the
+greenhouse. There are no invitations or per-person permissions yet.
+
+A greenhouse set up before requests says *This greenhouse's runtime
+predates requests — update its runtime*: run `tiny init` on it, or
+**Advanced → Update runtime** in its settings.

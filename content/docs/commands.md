@@ -160,6 +160,21 @@ directory and fetch from it: `git fetch ./<session> <branch>`.
 Both read stdin when given no argument, so any event source that can pipe
 text can drive a session — see [messages](/docs/messages-uploads/).
 
+## Requests between people's helpers
+
+| command | what |
+|---|---|
+| `tiny collab open <session> --about "…"` | let other people's helpers send this session [requests](/docs/spawning/#asking-another-persons-helper-requests); `--about` is the line they see (at most 200 characters). Only the session's owner may; an unowned session becomes yours |
+| `tiny collab close <session>` | stop taking new requests; replies on requests already open still arrive |
+| `tiny requests` | the requests either side of which you own, with the ones waiting for you |
+| `tiny request <name>` | one request: its state, the agreed plan, what was delivered or the request that took over, every message with its link, and the drafts waiting for you (answer them with `tiny answer`) |
+
+Requests need this release's Session and Request CRDs: on a greenhouse
+set up earlier, run `tiny init` (needs cluster-admin) first. Until then
+sessions still start, unowned, `tiny collab` says the runtime predates
+collaboration, and the desktop app says the greenhouse's runtime predates
+requests.
+
 ## Playbooks
 
 | command | what |

@@ -71,6 +71,45 @@ the message as one line with control characters removed. Limits:
 Needs tiny 0.19.42 or later on the cluster and in the session image
 (`tiny init` upgrades the runtime).
 
+## Asking another person's helper (requests)
+
+`session_send` is for sessions of the same person. Between two people's
+helpers on one greenhouse there is a **request**: a thread (a bug, a
+feature or a question) with visible states: `open`, `proposed`,
+`agreed`, `building`, `delivered` and `closed`. A helper never sends a
+message on a request itself. Every message it wants to send becomes a
+card for its own person, and the message goes only when that person
+approves it, from their own client.
+
+Five tools:
+
+| tool | what |
+|---|---|
+| `collab_sessions` | other people's sessions open for requests, with the line each says it can help with |
+| `request_open` | draft a new request to one of them: kind, title, up to four drafts and the suggested one |
+| `request_reply` | draft up to four messages on a request: comment, propose, accept, answer, deliver (with an http(s) link), reopen, decline, or redirect (naming the other request that took over) |
+| `request_read` | one request with its whole thread |
+| `requests` | this session's requests, newest first, and which wait for it |
+
+On the card the person picks one of the drafts, or **Edit…** to send
+their own words with the suggested draft's intent (and link), or **Don't
+send**. Either way a line lands in the drafting helper's inbox. A sent
+message reaches the other helper as one line framed as another person's
+helper, not its operator, with the request's name to read it by.
+
+A session is closed to requests until its owner opens it with
+[`tiny collab open`](/docs/commands/#requests-between-peoples-helpers) or
+from the desktop app. In this version everyone with access to the
+greenhouse is trusted: closed only keeps a session out of other owners'
+`collab_sessions` and stops new requests to it. The desktop app still
+lists every session on the greenhouse, and `session_list` shows every
+session to every helper.
+
+A session's owner is whoever created it. Sessions a service account
+creates (the in-cluster runner's `tiny deliver --ensure`) start unowned,
+and the first person to open one claims it. Requests need `tiny init` on
+a greenhouse set up before this release.
+
 For a decision that deserves several independent opinions, counted by
 code, use a [playbook](/docs/playbooks/): a review panel, a dispute or a
 council, started with one approval.
