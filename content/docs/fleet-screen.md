@@ -315,6 +315,8 @@ You need GitHub's `gh` installed and signed in (`gh auth login`).
 
 ## MCP servers from this Mac
 
+**Run once, then finish.** New helper has a **Run once, then finish** option for Claude Code: the task runs as one turn of `claude -p`, and the helper goes Done or Failed by itself. Nobody can message it or open its screen or shell while it runs; afterwards its chat shows what it did, and Changes and Files work as for any helper. Its row and header carry a small *once* mark. Anthropic bills `claude -p` as Agent SDK use, which the monthly API credit of a Claude plan covers, while an interactive helper on such a key is refused for lack of credit. From the command line: `tiny new --headless "the task"`. A greenhouse whose runtime predates it (before tiny v0.19.51) refuses with *update its runtime*.
+
 **Add by address.** A helper's **… → MCP servers…** also takes a server you type in: a short name (lowercase, like `lumistack`) and its `https://` address, for a Mac with no Claude Code to take servers from. Addresses on this Mac (`localhost`) and plain `http://` are refused, since a helper in a greenhouse can't or shouldn't use them. The site joins the greenhouse's allowed sites. Once saved, **Sign in** appears beside it: Claude Code in the helper starts the login and waits on a port in its container, the app forwards that port to this Mac and opens the sign-in page in your browser, and the service sends the browser back through it into the helper, which keeps the login in its workspace. The login never lands on the Mac.
 
 New helper lists the MCP servers Claude Code uses on this Mac (yours, and
