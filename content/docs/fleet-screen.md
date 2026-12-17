@@ -429,57 +429,79 @@ a command line or log.
 The desktop app calls a namespace a *greenhouse*. The button beside the
 greenhouse menu in the top bar opens the page of the greenhouse you're
 in; a greenhouse's name on **All greenhouses** (at the bottom of that
-menu) or on the Map opens its page too. **Back** returns to where you
-came from. The page shows:
+menu) or on the Map opens its page too.
 
+One bar runs across the top of the page: **Back** (to where you came
+from), the greenhouse's name, how it stands (**Awake**, **Asleep**,
+**Unreachable**), its tabs **Overview**, **Runs**, **People**,
+**Sign-ins**, **Internet** and **Advanced**, and on the right how long
+ago the page was read ("Read 12 s ago") with **Read again**. A tab with
+something for you carries a small dot. A greenhouse that's asleep or
+doesn't answer shows no tabs: a banner says so, with **Wake** (for one on
+your Mac), **Try again**, and **Delete greenhouse…** or **Remove…**. If a
+greenhouse stops answering while one of its tabs is open, the page turns
+into that banner by itself.
+
+**Overview** has two columns.
+
+- **Needs a look.** At the top, what wants attention, each with its
+  button; from the other tabs, the Overview tab shows how many are
+  unread. On All greenhouses the same list sits behind a bell on each
+  greenhouse's row. The list holds: an update for the greenhouse, sites
+  helpers were turned away from, a sign-in missing, a full disk, a
+  helper that can't start (the image won't download, it keeps crashing,
+  there's no room for it), and leftover pods, which are failed pods
+  Kubernetes has already replaced (evictions after a full disk, mostly).
+  **Clean up** deletes those and only those, so nothing running or
+  starting is touched. Opening the list reads them; one stays listed
+  until it's dealt with, and counts again if it changes.
 - **Its computer.** Processor, memory and disk for each node, as bars that
   turn amber and then red as they fill ("1.3 of 4 cores busy", "39 of 100
   GB used, 61 free"). The numbers come from the kubelet's stats, so they need
   the rights to read node stats; without them only disk and memory
-  pressure show.
-- **Needs a look.** At the top of Overview, a list of what wants
-  attention, each with its button; from the other tabs, the Overview tab
-  shows how many are unread. On All greenhouses the same list sits
-  behind a bell on each greenhouse's row. The list holds: an update for the
-  greenhouse, sites helpers were turned away from, a sign-in missing, a
-  full disk, a helper that can't start (the image won't download, it
-  keeps crashing, there's no room for it), and leftover pods, which are
-  failed pods Kubernetes has already replaced (evictions after a full
-  disk, mostly). **Clean up** deletes those and only those, so nothing
-  running or starting is touched. Opening the list reads them; one stays
-  listed until it's dealt with, and counts again if it changes.
-- **Helpers.** How many are working, waiting on you, resting or done,
-  then a row each with its processor, memory and workspace size. A
-  starting helper says what it's waiting on, for example "downloading
-  the assistant (968 MB) · 1m 20s": the size comes from the image's
-  registry, and on a greenhouse on this Mac it's how much has arrived.
-  Kubernetes itself doesn't report download progress. To spare the wait,
-  the app has each greenhouse fetch a new version's helper image in the
-  background as soon as it sees the greenhouse: a one-pod job per machine
-  that lacks it, running `/bin/true`, gone two minutes after it finishes. Where the kubelet can't size a workspace (a
-  `local-path` volume is a folder on the node's disk, so it reports the
-  whole disk), the app measures the folder with `du` in the background,
-  every few minutes at most.
+  pressure show. Folded under the bars, **What each helper uses** lists
+  each helper with its processor, memory and workspace size; click one
+  to open it. A starting helper says what it's waiting on, for example
+  "downloading the assistant (968 MB) · 1m 20s": the size comes from the
+  image's registry, and on a greenhouse on this Mac it's how much has
+  arrived. Kubernetes itself doesn't report download progress. To spare
+  the wait, the app has each greenhouse fetch a new version's helper image
+  in the background as soon as it sees the greenhouse: a one-pod job per
+  machine that lacks it, running `/bin/true`, gone two minutes after it
+  finishes. Where the kubelet can't size a workspace (a `local-path`
+  volume is a folder on the node's disk, so it reports the whole disk),
+  the app measures the folder with `du` in the background, every few
+  minutes at most.
+- **What is in it.** How many helpers it holds and how many are working,
+  waiting on you, resting or done; **Show them** goes to the helper list
+  for this greenhouse, and **New** asks: a helper or a run. **New helper**
+  opens the form with this greenhouse already chosen (pick Claude Code,
+  Codex or Gemini at the top; the app warns when the greenhouse can't sign
+  that one in yet).
+- **About it**, the column on the right: where it runs, whether helpers
+  are sandboxed, what they may reach on the internet, whether its runtime
+  is up to date, and who uses it. A greenhouse on your Mac has **Put to
+  sleep** there, which stops its virtual machine (it asks first while
+  helpers are working).
 
 A helper that is starting shows the same thing in its own chat: the
 four stages (find a machine, download its software, prepare the
 workspace, start the agent) with the one it's on, and under **Details**
-the pod's recent Kubernetes events and the first lines it printed. A
-stage that fails turns red and says why.
+what the greenhouse recorded about it (the pod's recent events), the
+first lines it printed, and where it runs. A stage that fails turns red
+and says why.
 
-**Joining someone else's greenhouse.** Add greenhouse → **A file someone sent you** takes the kubeconfig they sent: pick it in Finder, and the app lists the greenhouses in it (server, who it logs in as, namespace) to choose and name. The app keeps its own copy, readable only by you, beside its settings, so nothing goes in `~/.kube` and there's nothing to run in Terminal. A context name this Mac already uses is renamed in the copy, so two greenhouses never share credentials by accident. The file is treated as untrusted: it must carry its server certificate and credentials inline, and a greenhouse in it that would run a program to sign in (exec or auth-provider), read other local files, go through a proxy or skip the certificate check is listed but can't be added. After adding, it says *Connected as yuliya to oci*, or why it doesn't answer yet (often: sign in under Settings → Tailscale first). Removing the last greenhouse from a file deletes the copy.
-
-**New** asks: a helper or a run. **New helper** opens the form with this greenhouse already chosen (pick
-Claude Code, Codex or Gemini at the top; the app warns when the greenhouse
-can't sign that one in yet). **Runs** starts and follows
-[playbook runs](/docs/playbooks/#from-the-app). The other tabs hold its settings:
-**Assistants** (sign-ins), **Internet** (see [egress](/docs/egress/))
-and **Advanced**: the sandbox switch, where the Claude key is kept (see
-[model credentials](/docs/model-credentials/)), the greenhouse runtime,
-and, last, deleting the greenhouse. **Greenhouse runtime** says which tiny
-release set the greenhouse up and has **Update runtime**, the same as
-`tiny init`: new session fields, admission policies and roles, with your
-settings and helpers kept. When one is due (the runtime is behind, or predates channels or requests), a small amber dot marks the greenhouse page button in the top bar and its **Advanced** tab; nothing about it appears in the helper list. It is there whether or not an update is due;
+**Runs** starts and follows [playbook runs](/docs/playbooks/#from-the-app).
+**People** is kept for inviting others; for now it says only you use the
+greenhouse. **Sign-ins** is where each assistant (Claude Code, Codex,
+Gemini) is signed in, see [model credentials](/docs/model-credentials/).
+**Internet** chooses what helpers may reach (see [egress](/docs/egress/)).
+**Advanced** has the sandbox switch, where the Claude key is kept,
+Claude Console federation, the greenhouse runtime and, last, deleting the
+greenhouse. **Greenhouse runtime** says which tiny release set the
+greenhouse up and has **Update runtime**, the same as `tiny init`: new
+session fields, admission policies and roles, with your settings and
+helpers kept. When one is due (the runtime is behind, or predates channels or requests), a small amber dot marks the greenhouse page button in the top bar and its **Advanced** tab; nothing about it appears in the helper list. It is there whether or not an update is due;
 the update notification appears when the app carries a newer runtime than
 the greenhouse has. **Delete greenhouse**, for a greenhouse on your Mac, deletes its virtual
 machine and everything in it (helpers, workspaces, conversations) once
@@ -487,6 +509,43 @@ you type the greenhouse's name, and removes the kubeconfig entry the
 installer added. **Remove**, for a greenhouse on another computer, only
 takes it out of the app and out of tiny's profiles; its helpers keep
 running there.
+
+## Adding a greenhouse in the desktop app
+
+**Add greenhouse**, at the bottom of the greenhouse menu, opens a page of
+its own. When the app has no greenhouse yet, it opens on this page.
+
+The left column is what you choose. **1 · Where it lives**: **This Mac**,
+**Another computer** (an address and SSH access) or **A file someone sent
+you**. **2 · Details**: a name, the address and SSH user for another
+computer, and how helpers sign in (the same as another greenhouse, your
+Claude account, a pasted key, or later). The rarer choices are folded
+under **Advanced**: extra isolation, the size of a greenhouse on your Mac,
+the SSH port, key file and sudo password and a Tailscale auth key for
+another computer, and a space name (the namespace, `tiny` unless someone
+told you another). **Create greenhouse** starts the setup.
+
+The right column follows the setup: **3 · Setting up** and the name, each
+step with how long it took, a progress bar, the time so far, and the
+setup log filling the rest of the column, with **Copy**. Before setup
+starts it lists what setup will do. The first time the app reaches
+another computer it shows that computer's host key in this column, with
+**Trust and continue**. While setup runs the fields are locked, so a
+second setup can't start by accident.
+
+You don't have to wait on the page. Leave it for anything else and setup
+carries on; the line at the bottom of the window says **Setting up
+Studio** with the time, and clicking it brings the page back with every
+step and the log. If setup needs you, finishes or stops while you're
+away, that line says so (**Office needs you: trust its computer**,
+**Studio is ready**, **Setup of Studio stopped**) until you've looked,
+and a short notice says it too. When setup finishes, the page offers
+**Start a helper**, **Add another** and **Later**, plus **Sign in with
+Claude** if you chose to sign in that way. When it stops, the step that
+failed says why, the fields unlock with what you typed, and **Try
+again** runs the setup again with what the form holds now.
+
+**Joining someone else's greenhouse.** Add greenhouse → **A file someone sent you** takes the kubeconfig they sent: pick it in Finder, and the app lists the greenhouses in it (server, who it logs in as) to choose and name. The app keeps its own copy, readable only by you, beside its settings, so nothing goes in `~/.kube` and there's nothing to run in Terminal. A context name this Mac already uses is renamed in the copy, so two greenhouses never share credentials by accident. The file is treated as untrusted: it must carry its server certificate and credentials inline, and a greenhouse in it that would run a program to sign in (exec or auth-provider), read other local files, go through a proxy or skip the certificate check is listed but can't be added. After adding, it says *Connected as yuliya to oci*, or why it doesn't answer yet (often: sign in under Settings → Tailscale first). Removing the last greenhouse from a file deletes the copy.
 
 ## Namespace settings
 
@@ -506,8 +565,8 @@ breathes), and the other helpers are dots coloured by what they're doing.
 Click a run for its greenhouse's Runs tab, a dot for that helper, a zone's
 name for its page.
 
-Under the zones, **Also in your clusters** lists greenhouses found in the
-clusters you already reach that you haven't added: often a teammate's.
+Under the zones, **Also on your computers** lists greenhouses found on
+the clusters you already reach that you haven't added: often a teammate's.
 tiny stamps the namespaces it installs into, and installs from before
 that are found by their settings. **Add** saves one as a profile, the
 same one `tiny -p <name>` uses. Finding them needs the right to list the
