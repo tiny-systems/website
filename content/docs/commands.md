@@ -56,6 +56,7 @@ tiny new [task]
 | `--runtime-class <name>` | run under a sandboxed runtime the cluster provides, e.g. `gvisor` or `kata`, or `none` to skip the namespace sandbox; see [images](/docs/images/#sandboxed-runtimes-gvisor-and-kata) |
 | `--channel <name>` | start the helper in a channel: it is labeled with it and starts from the channel's topic; a missing or archived channel refuses. See [channels](/docs/channels/) |
 | `--unconfined` | lift the seccomp and capability hardening — rootless buildah/podman need user namespaces; see [images](/docs/images/#confinement-and---unconfined) |
+| `--headless` | run once: the task runs as one turn of `claude -p` and the session goes Done or Failed by itself; nobody can attach or message it. Needs a task; Claude only. Anthropic bills `-p` as Agent SDK use, which a Claude plan's monthly API credit covers. A cluster set up before v0.19.51 needs `tiny init` first |
 | `--idle-sleep <duration>` | sleep after waiting this long for a message (`30m` by default, `2h`, `off`); see [sleeping](/docs/fleet-screen/#sleeping) |
 | `--quiet` | skip the follow-up hint |
 
