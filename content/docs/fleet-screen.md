@@ -430,7 +430,7 @@ The desktop app calls a namespace a *greenhouse*. The button beside the
 greenhouse menu in the top bar opens the page of the greenhouse you're
 in; a greenhouse's name on **All greenhouses** (at the bottom of that
 menu) or on the Map opens its page too. **Back** returns to where you
-came from.:
+came from. The page shows:
 
 - **Its computer.** Processor, memory and disk for each node, as bars that
   turn amber and then red as they fill ("1.3 of 4 cores busy", "39 of 100
