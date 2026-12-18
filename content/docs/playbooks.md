@@ -36,31 +36,49 @@ approval card with the same summary.
 
 ## From the app
 
-Every **New** button in the desktop app (top of the list, the + beside a
-greenhouse, its page) offers **New helper** or **New run**; a greenhouse's
-**Runs** tab has New run too. New run opens a window that lists
-the playbooks the greenhouse can run (the built-ins and its own), with
-how many assistants and teammates each seats, its quorum and its time
-limit. A playbook the greenhouse can't run yet is greyed out and says
-why (an assistant it uses isn't signed in, or its hosts aren't on the
-allow-list), so you see it before you pick. Type the question or the
-pull request, optionally change the seats, the quorum and who the
+Every **New** button in the desktop app (in the top bar, on a
+greenhouse's page) offers **New helper** or **New run**. New run opens a
+window that lists the playbooks the greenhouse can run (the built-ins and
+its own), with how many assistants and teammates each seats, its quorum
+and its time limit. A playbook the greenhouse can't run yet is greyed out
+and says why (an assistant it uses isn't signed in, or its hosts aren't
+on the allow-list), so you see it before you pick. Type the question or
+the pull request, optionally change the seats, the quorum and who the
 teammate seats are for, and press **Check**: that is the same check
 `tiny playbook run` makes, plus, for a pull request, a lookup with this
 Mac's git access, so a private repo you can't reach or a wrong number is
 refused here rather than after Start. Nothing starts until you press
-**Start run**. The window then closes and the
-greenhouse's Runs tab shows the run.
+**Start run**. The window then closes, and the run is a row in the
+helper list.
 
-Every run is a card: a bar per option filling toward the quorum line, a
-tile per seat coloured by its vote (or pending, abstained, not reached),
-the decision once there is one, and the lead's summary. **Open the lead**
-opens its conversation. When a run decides, the app notifies you, even
-with the tab closed. **Clean up** deletes the seats of finished runs,
-like `tiny playbook clean`; the counts are kept.
+A run is one row, not one per assistant: the run's title, its vote so
+far ("2 of 3") with a bar per option, its status (voting and the time
+left, decided, or no decision), what it is deciding and its project. Its
+lead and seats have no rows of their own; the run takes the most urgent
+state among them, so a seat that asks you something makes the row amber
+and a stuck seat makes it say so. A run waiting only on a teammate's seat
+says "waiting on a teammate", in grey: that seat is theirs to answer, so
+the run doesn't count as needing you.
+
+Click the row and the run's page fills the window: the question or pull
+request, a bar per option filling toward the quorum line, how many seats
+have voted, and a line saying what needs a look (a seat that asks you, a
+stuck one, or a teammate's seat still to answer). Below that is a tile
+per seat, the lead's first: coloured by its vote (or pending, abstained,
+not reached), marked when it asks you or is stuck. Click a tile for that
+seat's chat, which has **‹ back to the run**; a teammate's tile isn't a
+chat. Then the lead's summary once there is one, and **Open the lead’s
+chat**. When a run decides, the app notifies you.
+
+A finished run's page has **Clean up**, like `tiny playbook clean`: it
+deletes the seats of every finished run in the greenhouse, not only this
+one, and keeps the counts. Its label says which: "Clean up this run’s
+seats" when it is the only one, otherwise "Clean up all finished runs’
+seats" with how many runs. There is no button to stop a run that is
+still voting.
 
 A teammate seat shows up as a question, but only for the people it names:
-the app hides a question addressed to someone else (the cluster would
+the app hides a question addressed to someone else (the greenhouse would
 refuse their answer anyway), and records once that you were shown it, so
 the run can tell "not reached" from "left unanswered".
 
