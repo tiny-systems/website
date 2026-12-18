@@ -121,15 +121,15 @@ about.
 The [desktop app](https://github.com/tiny-systems/tiny-systems) reads the
 same thing in a helper's **Changes** tab: the files on the left, each
 one's diff on the right, reread every few seconds while the tab is open.
-To take the project home (history and uncommitted work included, like
+To take its code home (history and uncommitted work included, like
 `tiny pull`), use **… → Copy to this Mac**.
 
-Its **Files** tab browses the helper's workspace volume: the project,
-the files you sent it, and its outbox. Folders come first; each file
+Its **Files** tab browses the helper's workspace volume: its code
+(**Code**), the files you sent it, and its outbox. Folders come first; each file
 opens in the app (text and images) or saves to your Mac. Tags mark what
 is uncommitted, what arrived with a copy, and what the helper showed you
 in the chat. Each folder shows its size, and the header the folder's
-total, with the project's git history counted apart. Sign-ins (`.ssh`,
+total, with the code's git history counted apart. Sign-ins (`.ssh`,
 `.claude`, `.codex`…) and the agent's own files sit beside these folders
 and are never listed. In **Changes**, a changed image shows as a picture
 with its dimensions instead of a diff.
@@ -199,7 +199,7 @@ for you each time it stops. It's for Claude Code helpers, and it runs in
 the helper, so it carries on with the app closed. Claude Code's Stop hook
 sends it back to work until it ends a reply with a line that says `DONE`.
 It switches itself off after 30 rounds without a message from you, or
-after 3 rounds in a row in which neither the project nor the reply
+after 3 rounds in a row in which neither its code nor the reply
 changed. The switch is the file `/workspace/.tiny/keep-going`.
 
 ## More Claude accounts
@@ -352,20 +352,38 @@ only the first time.
 
 ## Help in the desktop app
 
-Each part of the desktop app (Channels, Direct, a channel, a helper's
-chat, Runs, Map, Greenhouses) has a **?** beside its name. It opens a
+Each part of the desktop app (Projects, a project, a helper's chat, a
+run, Map, All greenhouses) has a **?** beside its name. It opens a
 short card saying what that part is for, with **Read more** linking to
 the matching page here. The first time you see a part, its card opens
 by itself, one at a time; **Got it** puts it away for good on that Mac,
 and **Settings → Help → Show tips again** brings every card back.
 
-The helper list's right edge can be dragged to make the list wider or
-narrower (260 to 560 pixels, or the arrow keys with the edge focused).
-The app keeps the width; a double-click on the edge puts it back.
+## The desktop app's window
 
-Each greenhouse has a tile in the app's left rail with its initial and a
-count of helpers waiting on you; a tile opens it, **+** adds one. A
-helper's pane has three tabs, **Chat**, **Changes** and **Files**; the
+A bar runs across the top of the window. On its left is the greenhouse
+you're working in, by its full name and where it runs. Click it for a
+menu of every greenhouse with how many helpers need you in each, and
+**Wake** or **Try again** right there for one that's asleep or not
+answering; **Add greenhouse** and **All greenhouses** are at the bottom
+of the menu. The button beside it opens this greenhouse's page. Then come
+**Helpers**, **Requests** and **Map**, search, **Message several
+helpers**, **New**, **Settings** and **?**.
+
+Under the bar, one thing fills the window. The helper list comes first.
+Open a helper, a run or a project and it fills the window; **‹ Helpers**, Esc or ⌘[ goes
+back to the list at the same place. Beside the helper's tabs are its
+place in the list ("3 of 8"), previous and next (⌥⌘↑ / ⌥⌘↓) and **Next
+that needs you** (⌘J). Nothing opens by itself when the app starts.
+Typing in search or picking another greenhouse goes back to the list. If
+the open helper's greenhouse stops answering, the helper stays open with
+a note and **Try again**.
+
+A thin line along the bottom counts this greenhouse's helpers, how many
+need you and how many are working; names other greenhouses with helpers
+that need you (click one to switch to it); and shows work under way.
+
+A helper has three tabs, **Chat**, **Changes** and **Files**; the
 assistant's own screen, a shell and **Monitoring** are under **…** (⌘4 to
 ⌘6), and the one open shows as a fourth tab. When the greenhouse restarts
 a helper (a node restart, an update), the conversation shows one grey
@@ -375,8 +393,8 @@ Every button answers at once. One whose work takes a moment shows a
 spinner, and past three seconds how long it has been going ("Wake ·
 12s"); it can't be clicked twice. The state stays on the button when the
 list redraws. Work whose button goes away (an item in a **…** menu, a
-dialog that closes, starting a helper) shows in a small tray at the
-bottom right until it ends. A list, page or folder that's still loading
+dialog that closes, starting a helper) shows in the line at the bottom
+of the window, with how long it has taken, until it ends. A list, page or folder that's still loading
 says so with a spinner or a placeholder shaped like what's coming.
 
 A greenhouse that doesn't answer is given three seconds, not a minute or
@@ -387,9 +405,89 @@ greenhouse on this Mac starts its VM and finishes when Kubernetes inside
 answers; a VM that Lima reports running but that stopped answering (it
 can happen after the Mac sleeps) is restarted.
 
+## The helper list in the desktop app
+
+The list is a table of the greenhouse picked in the top bar, one row per
+helper, each 32 pixels high so a long list fits: **Name**, **State**,
+**Project**, **Assistant**, **Latest** (what it last said) and **When**.
+While you search, a **Greenhouse** column joins them, since a search
+looks through every greenhouse. Narrow windows drop the Project column
+and show only the assistant's mark.
+
+Rows are in order of what needs you, not of when they started:
+
+1. helpers with a question for you (amber),
+2. stuck helpers,
+3. runs,
+4. working,
+5. finished,
+6. idle,
+7. resting and asleep.
+
+Within each, the newest comes first. A helper started by another helper
+sits indented under it, and its parent's row folds it away.
+
+A row can answer the one simple thing it needs, without opening the
+helper:
+
+- a short question (up to four options, each a few words) shows its
+  options as buttons;
+- a resting helper has **Resume**, an asleep one **Wake up**;
+- a stuck helper whose error names one site its greenhouse turned away
+  has **Allow** with that site's name, for example **Allow
+  registry.yarnpkg.com**. It is offered only for one plain site name,
+  never a whole domain like `.example.com` (type that under the
+  greenhouse page's **Internet** tab if you mean it), and the app refuses
+  anything wider whichever way it is asked.
+
+Anything else (a long question, a permission prompt, a draft to send to
+another person's helper) opens with a click on the row. A button in a
+row never opens the helper, and the keyboard stays on the row while the
+button works.
+
+### Projects
+
+A row of chips sits above the list: **All** with how many it lists, then
+one chip per [project](/docs/channels/) with its own count. Pick one to
+see only that project's helpers; a helper started by another helper is
+listed under its parent's project when it has none of its own. **Brief**,
+beside the chip on show, opens the project's page: its topic, its brief
+(the text every helper started in the project reads first), **New helper
+here** and **Archive** (nothing is deleted). **+ Project** makes a
+project, and **Archived** lists archived ones to open and bring back. A
+helper's **…** menu has **Move to project…**. The right end of the row
+has the plan rings, how long ago the list was read ("Read 12 s ago") and
+**Read again**.
+
+### Runs
+
+A [playbook run](/docs/playbooks/) is one row in the list, named by its
+lead: the vote so far as a small bar and "2 of 3" (seats that voted, of
+all), its project, the seats' assistants, and what it's deciding
+("Voting · 24m left · …" or "Decided: …"). Its lead and seats don't have
+rows of their own; a search still finds them. A run takes the most
+urgent state among them, so a seat that asks you something makes the run
+row amber and counts once toward what needs you. **New → New run** starts
+one.
+
+Click the row (or press Enter on it) for the run's page, which fills the
+window like a helper, with its place in the list and previous and next.
+It shows the question, a bar per answer filling toward the number of
+votes that decides, a tile per seat with its vote (the lead's first),
+the lead's summary when there is one, and **Open the lead’s chat**. Click
+a seat's tile for its chat; that chat has **‹ back to the run**. A tile
+that asks you something or is stuck is marked, with a line above the
+tiles saying which.
+
+A finished run's page has **Clean up**, which deletes the seats of every
+finished run in the greenhouse, not only this one, like `tiny playbook
+clean`; the counts are kept. Its label says what it touches: **Clean up
+this run’s seats** when this is the only one, or **Clean up all finished
+runs’ seats (2 runs)**.
+
 ## Tailscale in the desktop app
 
-**Settings → General → Tailscale → Sign in** puts the desktop app itself
+**Settings → Tailscale → Sign in** puts the desktop app itself
 on your tailnet, using Tailscale's library inside the app. Greenhouses at
 tailnet addresses are then reachable without the Tailscale app (which
 needs macOS 13 and a VPN approval), and nothing is opened to the
@@ -410,57 +508,81 @@ a command line or log.
 
 ## A greenhouse's page in the desktop app
 
-The desktop app calls a namespace a *greenhouse*. Click a greenhouse's name, in
-the helper list or on the Greenhouses screen, to open its page:
+The desktop app calls a namespace a *greenhouse*. The button beside the
+greenhouse menu in the top bar opens the page of the greenhouse you're
+in; a greenhouse's name on **All greenhouses** (at the bottom of that
+menu) or on the Map opens its page too.
 
+One bar runs across the top of the page: **Back** (to where you came
+from), the greenhouse's name, how it stands (**Awake**, **Asleep**,
+**Unreachable**), its tabs **Overview**, **People**,
+**Sign-ins**, **Internet** and **Advanced**, and on the right how long
+ago the page was read ("Read 12 s ago") with **Read again**. A tab with
+something for you carries a small dot. A greenhouse that's asleep or
+doesn't answer shows no tabs: a banner says so, with **Wake** (for one on
+your Mac), **Try again**, and **Delete greenhouse…** or **Remove…**. If a
+greenhouse stops answering while one of its tabs is open, the page turns
+into that banner by itself.
+
+**Overview** has two columns.
+
+- **Needs a look.** At the top, what wants attention, each with its
+  button; from the other tabs, the Overview tab shows how many are
+  unread. On All greenhouses the same list sits behind a bell on each
+  greenhouse's row. The list holds: an update for the greenhouse, sites
+  helpers were turned away from, a sign-in missing, a full disk, a
+  helper that can't start (the image won't download, it keeps crashing,
+  there's no room for it), and leftover pods, which are failed pods
+  Kubernetes has already replaced (evictions after a full disk, mostly).
+  **Clean up** deletes those and only those, so nothing running or
+  starting is touched. Opening the list reads them; one stays listed
+  until it's dealt with, and counts again if it changes.
 - **Its computer.** Processor, memory and disk for each node, as bars that
   turn amber and then red as they fill ("1.3 of 4 cores busy", "39 of 100
   GB used, 61 free"). The numbers come from the kubelet's stats, so they need
   the rights to read node stats; without them only disk and memory
-  pressure show.
-- **Needs a look.** At the top of Overview, a list of what wants
-  attention, each with its button; from the other tabs, the Overview tab
-  shows how many are unread. On the Greenhouses screen the same list sits
-  behind a bell on each greenhouse's row. The list holds: an update for the
-  greenhouse, sites helpers were turned away from, a sign-in missing, a
-  full disk, a helper that can't start (the image won't download, it
-  keeps crashing, there's no room for it), and leftover pods, which are
-  failed pods Kubernetes has already replaced (evictions after a full
-  disk, mostly). **Clean up** deletes those and only those, so nothing
-  running or starting is touched. Opening the list reads them; one stays
-  listed until it's dealt with, and counts again if it changes.
-- **Helpers.** How many are working, waiting on you, resting or done,
-  then a row each with its processor, memory and workspace size. A
-  starting helper says what it's waiting on, for example "downloading
-  the assistant (968 MB) · 1m 20s": the size comes from the image's
-  registry, and on a greenhouse on this Mac it's how much has arrived.
-  Kubernetes itself doesn't report download progress. To spare the wait,
-  the app has each greenhouse fetch a new version's helper image in the
-  background as soon as it sees the greenhouse: a one-pod job per machine
-  that lacks it, running `/bin/true`, gone two minutes after it finishes. Where the kubelet can't size a workspace (a
-  `local-path` volume is a folder on the node's disk, so it reports the
-  whole disk), the app measures the folder with `du` in the background,
-  every few minutes at most.
+  pressure show. Folded under the bars, **What each helper uses** lists
+  each helper with its processor, memory and workspace size; click one
+  to open it. A starting helper says what it's waiting on, for example
+  "downloading the assistant (968 MB) · 1m 20s": the size comes from the
+  image's registry, and on a greenhouse on this Mac it's how much has
+  arrived. Kubernetes itself doesn't report download progress. To spare
+  the wait, the app has each greenhouse fetch a new version's helper image
+  in the background as soon as it sees the greenhouse: a one-pod job per
+  machine that lacks it, running `/bin/true`, gone two minutes after it
+  finishes. Where the kubelet can't size a workspace (a `local-path`
+  volume is a folder on the node's disk, so it reports the whole disk),
+  the app measures the folder with `du` in the background, every few
+  minutes at most.
+- **What is in it.** How many helpers it holds and how many are working,
+  waiting on you, resting or done; **Show them** goes to the helper list
+  for this greenhouse, and **New** asks: a helper or a run. **New helper**
+  opens the form with this greenhouse already chosen (pick Claude Code,
+  Codex or Gemini at the top; the app warns when the greenhouse can't sign
+  that one in yet).
+- **About it**, the column on the right: where it runs, whether helpers
+  are sandboxed, what they may reach on the internet, whether its runtime
+  is up to date, and who uses it. A greenhouse on your Mac has **Put to
+  sleep** there, which stops its virtual machine (it asks first while
+  helpers are working).
 
 A helper that is starting shows the same thing in its own chat: the
 four stages (find a machine, download its software, prepare the
 workspace, start the agent) with the one it's on, and under **Details**
-the pod's recent Kubernetes events and the first lines it printed. A
-stage that fails turns red and says why.
+what the greenhouse recorded about it (the pod's recent events), the
+first lines it printed, and where it runs. A stage that fails turns red
+and says why.
 
-**Joining someone else's greenhouse.** Add greenhouse → **A file someone sent you** takes the kubeconfig they sent: pick it in Finder, and the app lists the greenhouses in it (server, who it logs in as, namespace) to choose and name. The app keeps its own copy, readable only by you, beside its settings, so nothing goes in `~/.kube` and there's nothing to run in Terminal. A context name this Mac already uses is renamed in the copy, so two greenhouses never share credentials by accident. The file is treated as untrusted: it must carry its server certificate and credentials inline, and a greenhouse in it that would run a program to sign in (exec or auth-provider), read other local files, go through a proxy or skip the certificate check is listed but can't be added. After adding, it says *Connected as yuliya to oci*, or why it doesn't answer yet (often: sign in under Settings → General → Tailscale first). Removing the last greenhouse from a file deletes the copy.
-
-**New** asks: a helper or a run. **New helper** opens the form with this greenhouse already chosen (pick
-Claude Code, Codex or Gemini at the top; the app warns when the greenhouse
-can't sign that one in yet). **Runs** starts and follows
-[playbook runs](/docs/playbooks/#from-the-app). The other tabs hold its settings:
-**Assistants** (sign-ins), **Internet** (see [egress](/docs/egress/))
-and **Advanced**: the sandbox switch, where the Claude key is kept (see
-[model credentials](/docs/model-credentials/)), the greenhouse runtime,
-and, last, deleting the greenhouse. **Greenhouse runtime** says which tiny
-release set the greenhouse up and has **Update runtime**, the same as
-`tiny init`: new session fields, admission policies and roles, with your
-settings and helpers kept. When one is due (the runtime is behind, or predates channels or requests), a small amber dot marks the greenhouse's tile in the left rail and its **Advanced** tab; nothing about it appears in the helper list. It is there whether or not an update is due;
+**People** is kept for inviting others; for now it says only you use the
+greenhouse. **Sign-ins** is where each assistant (Claude Code, Codex,
+Gemini) is signed in, see [model credentials](/docs/model-credentials/).
+**Internet** chooses what helpers may reach (see [egress](/docs/egress/)).
+**Advanced** has the sandbox switch, where the Claude key is kept,
+Claude Console federation, the greenhouse runtime and, last, deleting the
+greenhouse. **Greenhouse runtime** says which tiny release set the
+greenhouse up and has **Update runtime**, the same as `tiny init`: new
+session fields, admission policies and roles, with your settings and
+helpers kept. When one is due (the runtime is behind, or predates projects or requests), a small amber dot marks the greenhouse page button in the top bar and its **Advanced** tab; nothing about it appears in the helper list. It is there whether or not an update is due;
 the update notification appears when the app carries a newer runtime than
 the greenhouse has. **Delete greenhouse**, for a greenhouse on your Mac, deletes its virtual
 machine and everything in it (helpers, workspaces, conversations) once
@@ -468,6 +590,43 @@ you type the greenhouse's name, and removes the kubeconfig entry the
 installer added. **Remove**, for a greenhouse on another computer, only
 takes it out of the app and out of tiny's profiles; its helpers keep
 running there.
+
+## Adding a greenhouse in the desktop app
+
+**Add greenhouse**, at the bottom of the greenhouse menu, opens a page of
+its own. When the app has no greenhouse yet, it opens on this page.
+
+The left column is what you choose. **1 · Where it lives**: **This Mac**,
+**Another computer** (an address and SSH access) or **A file someone sent
+you**. **2 · Details**: a name, the address and SSH user for another
+computer, and how helpers sign in (the same as another greenhouse, your
+Claude account, a pasted key, or later). The rarer choices are folded
+under **Advanced**: extra isolation, the size of a greenhouse on your Mac,
+the SSH port, key file and sudo password and a Tailscale auth key for
+another computer, and a space name (the namespace, `tiny` unless someone
+told you another). **Create greenhouse** starts the setup.
+
+The right column follows the setup: **3 · Setting up** and the name, each
+step with how long it took, a progress bar, the time so far, and the
+setup log filling the rest of the column, with **Copy**. Before setup
+starts it lists what setup will do. The first time the app reaches
+another computer it shows that computer's host key in this column, with
+**Trust and continue**. While setup runs the fields are locked, so a
+second setup can't start by accident.
+
+You don't have to wait on the page. Leave it for anything else and setup
+carries on; the line at the bottom of the window says **Setting up
+Studio** with the time, and clicking it brings the page back with every
+step and the log. If setup needs you, finishes or stops while you're
+away, that line says so (**Office needs you: trust its computer**,
+**Studio is ready**, **Setup of Studio stopped**) until you've looked,
+and a short notice says it too. When setup finishes, the page offers
+**Start a helper**, **Add another** and **Later**, plus **Sign in with
+Claude** if you chose to sign in that way. When it stops, the step that
+failed says why, the fields unlock with what you typed, and **Try
+again** runs the setup again with what the form holds now.
+
+**Joining someone else's greenhouse.** Add greenhouse → **A file someone sent you** takes the kubeconfig they sent: pick it in Finder, and the app lists the greenhouses in it (server, who it logs in as) to choose and name. The app keeps its own copy, readable only by you, beside its settings, so nothing goes in `~/.kube` and there's nothing to run in Terminal. A context name this Mac already uses is renamed in the copy, so two greenhouses never share credentials by accident. The file is treated as untrusted: it must carry its server certificate and credentials inline, and a greenhouse in it that would run a program to sign in (exec or auth-provider), read other local files, go through a proxy or skip the certificate check is listed but can't be added. After adding, it says *Connected as yuliya to oci*, or why it doesn't answer yet (often: sign in under Settings → Tailscale first). Removing the last greenhouse from a file deletes the copy.
 
 ## Namespace settings
 
@@ -479,16 +638,16 @@ client applies each one with your credentials when you flip it.
 
 ## Map
 
-**Map** in the left rail draws every greenhouse you've added at once, live.
+**Map** in the top bar draws every greenhouse you've added at once, live.
 Each greenhouse is a zone: a [playbook run](/docs/playbooks/) is its lead
 joined to a ring of seats, each seat taking its option's colour as its
 vote lands (a teammate is a rounded square, a seat still thinking
 breathes), and the other helpers are dots coloured by what they're doing.
-Click a run for its greenhouse's Runs tab, a dot for that helper, a zone's
+Click a run for its page, a dot for that helper, a zone's
 name for its page.
 
-Under the zones, **Also in your clusters** lists greenhouses found in the
-clusters you already reach that you haven't added: often a teammate's.
+Under the zones, **Also on your computers** lists greenhouses found on
+the clusters you already reach that you haven't added: often a teammate's.
 tiny stamps the namespaces it installs into, and installs from before
 that are found by their settings. **Add** saves one as a profile, the
 same one `tiny -p <name>` uses. Finding them needs the right to list the
@@ -501,7 +660,7 @@ A helper can ask another person's helper in the same greenhouse for
 something: a bug fix, a feature or an answer to a question. That is a
 *request*, a thread between exactly two helpers of different people.
 
-**Requests** in the left rail, under the greenhouse tiles, lists the
+**Requests** in the top bar lists the
 requests either side of which is yours, with a count of the ones waiting
 for you. Each row shows the title, its kind (bug, feature or question),
 who is on the other side (`owner · helper`), its state (open, proposed,
