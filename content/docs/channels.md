@@ -1,28 +1,36 @@
 ---
-title: Channels
-description: "Group helpers into channels, Slack-style: each channel has a topic every helper in it starts from. A greenhouse is the workspace; channels live in it, so every teammate and client sees the same ones."
+title: Projects
+description: "Group helpers into projects: each project has a brief every helper started in it reads first. A greenhouse holds its projects, so every teammate and client sees the same ones. The command line calls them channels."
 weight: 84
 section: SESSIONS
 ---
 
-A greenhouse works like a Slack workspace, and a channel is a group of
-helpers around one project. Each channel has a **topic**: what it's for,
-the repo, the conventions ("Go generator; never commit
-.hugo_build.lock"). A helper started in a channel reads the topic before
-its task, so you stop re-explaining the project to every new helper.
+A project is a group of helpers around one piece of work. Each project
+has a **brief**: what it's for, the code it works on, the conventions
+("Go generator; never commit .hugo_build.lock"). A helper started in a
+project reads the brief before its task, so you stop re-explaining the
+work to every new helper. A helper's own code (its repository or folder)
+is called its **code**; "project" only ever means the group.
 
-Each helper has one home channel. A helper without one is a **direct**
-helper, which is how every helper worked before channels.
+Each helper is in at most one project. The desktop app says **project**;
+the command line and the greenhouse itself still say **channel**, and the
+brief is the channel's **topic** there.
 
 ## In the desktop app
 
-The top of the list picks the greenhouse you're working in (or This
-Mac). Under it, **Channels** lists the greenhouse's channels with how
-many helpers each has, and **Direct** lists helpers with no channel.
-Open a channel to edit its topic, start a helper in it (**New helper
-here**), or archive it. A helper's menu has **Move to channel…**; moving
-changes only its label, so its pod keeps running. Adding, connecting and
-updating greenhouses is under **Settings → Greenhouses**.
+A row of chips above the helper list picks what it shows: **All**, then
+one chip per project with how many helpers it lists. A helper with no
+project of its own that another helper started is listed under its
+parent's project. **Brief**, beside the chip on show, opens the
+project's page: a one-line **Topic**, the **Brief**, **New helper here**
+and **Archive** (it hides the project; nothing is deleted). A helper
+reads the brief once, when it starts, so helpers already in the project
+keep the one they read. **+ Project** makes a project (a name of
+lowercase letters, digits and dashes; the topic and brief go on its
+page), and **Archived** lists archived projects to open and bring back.
+A helper's **…** menu has **Move to project…**; moving changes only its
+label, so its work keeps running. See [the helper
+list](/docs/fleet-screen/#projects).
 
 ## From the command line
 
@@ -40,12 +48,12 @@ people with their own access; a helper's home channel is the
 `tinysystems.io/channel` label on its Session. Nothing new runs in the
 cluster, and everyone with access to the greenhouse sees the same
 channels. A runtime from before channels says "update the runtime" until
-you run `tiny init` (or **Settings → Greenhouses → Update runtime** in
-the app).
+you run `tiny init` (or **Update runtime** on the greenhouse page's
+**Advanced** tab in the app).
 
 ## Coming next
 
-Helpers posting to the channel and to their own threads (others get a
+Helpers posting to the project and to their own threads (others get a
 one-line headline and read a thread only when they need it), playbook
-runs as temporary sub-channels that report back, teammates in channels,
+runs as temporary sub-projects that report back, teammates in projects,
 and a Slack bridge.
