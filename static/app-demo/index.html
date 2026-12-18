@@ -5,68 +5,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tiny Systems</title>
-  <script type="module" crossorigin src="./assets/index-Cj59MZve.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C7VdnFqL.css">
+  <script type="module" crossorigin src="./assets/index-B9aTkCjx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcJRW6CW.css">
 </head>
 <body>
   <div class="app" id="app">
-    <nav class="rail" aria-label="Sections">
-      <div class="rail-drag"></div>
-      <button class="rail-btn" data-view="helpers" aria-label="Helpers" title="Helpers">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="rail-badge" id="rail-badge" hidden></span>
+    <!-- Top bar: which greenhouse, its page, the sections, then search and New -->
+    <header class="top" id="top">
+      <button class="gh-switch" id="gh-switch" type="button" aria-haspopup="menu" aria-expanded="false" aria-busy="true"><span class="gh-sw-name">Reading greenhouses…</span></button>
+      <button class="top-icon" id="gh-page" type="button" aria-label="Greenhouse page" title="Greenhouse page">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="top-dot" id="gh-page-dot" hidden></span>
       </button>
-      <div class="rail-gardens" id="rail-gardens" role="group" aria-label="Greenhouses"></div>
-      <button class="rail-btn" data-view="requests" aria-label="Requests" title="Requests">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v4a2.5 2.5 0 0 1-2.5 2.5H9l-3.2 2.6V13H6.5A2.5 2.5 0 0 1 4 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 9.5a2 2 0 0 1 1.5 1.9v3.8a2 2 0 0 1-2 2h-.6V20l-3-2.8H12a2 2 0 0 1-1.6-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
-        <span class="rail-badge" id="rq-badge" hidden></span>
+      <nav class="top-sections" aria-label="Sections">
+        <button class="top-btn" type="button" data-view="helpers">Helpers<span class="top-badge" id="helpers-badge" hidden></span></button>
+        <button class="top-btn" type="button" data-view="requests">Requests<span class="top-badge" id="rq-badge" hidden></span></button>
+        <button class="top-btn" type="button" data-view="map">Map</button>
+      </nav>
+      <div class="top-fill"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" placeholder="Search" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" title="Clear search (Esc)" hidden>&times;</button>
+      </label>
+      <button class="icon-btn" id="many-btn" type="button" aria-label="Message several helpers" title="Message several helpers">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 10.5v3a1 1 0 0 0 .8 1L19.5 18a1 1 0 0 0 1.2-1V7a1 1 0 0 0-1.2-1L3.8 9.5a1 1 0 0 0-.8 1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 15.3v2.2a2.5 2.5 0 0 0 5 .3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
-      <button class="rail-btn" data-view="map" aria-label="Map" title="Map">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="19.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.8l3 2.6M17 7.8l-3 2.6M12 14.6v3.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <button class="new-btn" id="new-btn" type="button" title="New helper or run" aria-haspopup="menu">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>New
       </button>
-      <div class="rail-fill"></div>
-      <button class="rail-btn" id="settings-btn" data-view="settings" aria-label="Settings" title="Settings">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10.3 3.5h3.4l.5 2.4c.6.2 1.2.6 1.7 1l2.3-.8 1.7 3-1.8 1.6a6.7 6.7 0 0 1 0 2l1.8 1.6-1.7 3-2.3-.8c-.5.4-1.1.8-1.7 1l-.5 2.4h-3.4l-.5-2.4c-.6-.2-1.2-.6-1.7-1l-2.3.8-1.7-3 1.8-1.6a6.7 6.7 0 0 1 0-2L4.1 9.1l1.7-3 2.3.8c.5-.4 1.1-.8 1.7-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      </button>
-      <button class="rail-btn" id="help" aria-label="Help" title="Help">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg>
-      </button>
-      <span class="rail-mark" id="rail-mark" title=""></span>
-    </nav>
+      <button class="top-btn" id="settings-btn" type="button" data-view="settings">Settings</button>
+      <button class="top-icon" id="help" type="button" aria-label="Help" title="Help">?</button>
+    </header>
 
-    <!-- Helpers: list and conversation -->
-    <section class="list" id="list">
-      <div class="list-resize" role="separator" aria-orientation="vertical" aria-label="Resize the list" title="Drag to resize; double-click for the usual width" tabindex="0"></div>
-      <div class="list-drag"></div>
-      <div class="list-head">
-        <label class="search">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="search" placeholder="Search" autocomplete="off" spellcheck="false">
-          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" title="Clear search (Esc)" hidden>&times;</button>
-        </label>
-        <button class="icon-btn" id="many-btn" aria-label="Message several helpers" title="Message several helpers">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 10.5v3a1 1 0 0 0 .8 1L19.5 18a1 1 0 0 0 1.2-1V7a1 1 0 0 0-1.2-1L3.8 9.5a1 1 0 0 0-.8 1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 15.3v2.2a2.5 2.5 0 0 0 5 .3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
-        <button class="new-btn" id="new-btn" title="New helper or run" aria-haspopup="menu">
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>New
-        </button>
-      </div>
-      <div class="rows" id="rows"></div>
-    </section>
+    <!-- Helpers: the list fills the window, or one helper does -->
+    <div class="body" id="body">
+      <section class="list" id="list">
+        <!-- Filter row: the projects as chips, then how fresh the list is -->
+        <div class="filters" id="filters">
+          <div class="chips" id="chips" role="group" aria-label="Projects"></div>
+          <span class="filter-state" id="filter-state" role="status" hidden></span>
+          <span class="runs-note" id="runs-note" role="status" hidden><span class="runs-why">Couldn’t read the runs</span><button class="btn small" id="runs-again" type="button">Try again</button></span>
+          <span class="filters-fill"></span>
+          <span class="filter-plans" id="filter-plans"></span>
+          <span class="list-read" id="list-read"></span>
+          <button class="btn small" id="list-reread" type="button">Read again</button>
+        </div>
+        <div class="filter-tip" id="filter-tip"></div>
+        <div class="rows" id="rows" aria-label="Helpers"></div>
+      </section>
 
-    <section class="pane" id="pane">
-      <div class="pane-drag"></div>
-      <div id="pane-body" class="pane-body"></div>
-    </section>
+      <section class="pane" id="pane">
+        <div id="pane-body" class="pane-body"></div>
+      </section>
+    </div>
 
     <!-- Gardens -->
     <section class="gardens-view" id="gardens-view" hidden>
-      <div class="pane-drag"></div>
       <div id="gv-list">
-        <div id="gv-tabs"></div>
         <header class="gv-head">
           <div>
-            <h1>Greenhouses</h1>
+            <div class="gv-title">
+              <button class="back-btn back" id="gv-back" type="button" title="Back to where you were"></button>
+              <h1>All greenhouses</h1>
+            </div>
             <p>Where your helpers live, sealed off from everything else. Each greenhouse is a computer they work on.</p>
           </div>
           <button class="btn primary" id="add-garden">Add greenhouse</button>
@@ -76,23 +78,33 @@
       <div class="gp" id="gp" hidden></div>
     </section>
 
+    <!-- A project: its topic and brief, New helper here, Archive -->
+    <section class="gardens-view project-view" id="project-view" hidden></section>
+
+    <!-- Add a greenhouse: where it lives, its details, and its setup -->
+    <section class="gardens-view add-view" id="add-view" hidden></section>
+
     <!-- Map: every greenhouse at once, and the ones found beside them -->
     <section class="gardens-view map-view" id="map-view" hidden>
-      <div class="pane-drag"></div>
       <div class="mv" id="mv"></div>
     </section>
 
     <!-- Requests: threads between your helpers and other people's -->
     <section class="gardens-view requests-view" id="requests-view" hidden>
-      <div class="pane-drag"></div>
       <div class="rq" id="rq"></div>
     </section>
 
     <!-- Settings: the app's own, on this Mac -->
     <section class="gardens-view settings-view" id="settings-view" hidden>
-      <div class="pane-drag"></div>
       <div class="sv" id="sv"></div>
     </section>
+
+    <!-- Footer line: this greenhouse's counts, others that need you, work under way -->
+    <footer class="foot" id="foot">
+      <span class="foot-counts" id="foot-counts"></span>
+      <span class="foot-others" id="foot-others"></span>
+      <span class="foot-work" id="foot-work" role="status" aria-live="polite"></span>
+    </footer>
   </div>
 
   <dialog id="new-dialog" class="dialog">
@@ -105,7 +117,7 @@
       <div id="new-mac" class="mac-pick" hidden></div>
       <div class="row2 tight" id="new-where">
         <label class="field" id="new-garden-row">Greenhouse <select name="garden" id="new-garden"></select></label>
-        <label class="field" id="new-channel-row" hidden>Channel <select name="channel" id="new-channel"></select></label>
+        <label class="field" id="new-channel-row" hidden>Project <select name="channel" id="new-channel"></select></label>
         <label class="field" id="new-preset-row" hidden>Preset <select id="new-preset"></select></label>
       </div>
       <div class="field">Assistant
@@ -125,12 +137,12 @@
       <label class="field">What should it do? <span class="opt">optional</span>
         <textarea name="task" rows="4" placeholder="Fix the flaky checkout test and open a pull request. Leave empty to start a blank session and talk to it in the terminal."></textarea>
       </label>
-      <div class="field">Project <span class="opt">optional</span>
-        <div class="seg source" id="new-source" role="group" aria-label="Where the project comes from">
+      <div class="field">Code <span class="opt">optional</span>
+        <div class="seg source" id="new-source" role="group" aria-label="Where the code comes from">
           <button type="button" data-source="git" aria-pressed="true">From git</button>
           <button type="button" data-source="folder" aria-pressed="false">Folder on this Mac</button>
         </div>
-        <input name="repo" id="new-repo" placeholder="https://github.com/you/your-project">
+        <input name="repo" id="new-repo" placeholder="https://github.com/you/your-code">
         <div id="new-folder" class="folder-pick" hidden>
           <div class="folder-row"><span id="new-folder-name">No folder chosen</span><button type="button" class="btn small" id="new-folder-pick">Choose…</button></div>
           <label class="check" id="new-continue-row" hidden><input type="checkbox" id="new-continue"> <span><span id="new-continue-label">Continue its Claude Code conversation</span><br><span class="hint" id="new-continue-note"></span></span></label>
@@ -198,6 +210,7 @@
 
   <dialog id="wizard" class="dialog wizard"><div class="wz" id="wz"></div></dialog>
   <div class="menu" id="menu" hidden></div>
+  <div class="gh-menu" id="gh-menu" role="menu" aria-label="Greenhouses" hidden></div>
   <div class="notif-pop" id="notif-pop" role="dialog" aria-label="Notifications" hidden></div>
   <div class="update" id="update" role="status" hidden>
     <span class="update-dot" aria-hidden="true"></span>
@@ -208,6 +221,5 @@
     </button>
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
-  <div id="activity" class="activity" role="status" aria-live="polite"></div>
 </body>
 </html>
