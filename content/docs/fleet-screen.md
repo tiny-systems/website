@@ -361,16 +361,25 @@ and **Settings → Help → Show tips again** brings every card back.
 
 ## The desktop app's window
 
-A bar runs across the top of the window. On its left is the greenhouse
-you're working in, by its full name and where it runs. Click it for a
-menu of every greenhouse with how many helpers need you in each, and
-**Wake** or **Try again** right there for one that's asleep or not
-answering; **Add greenhouse** and **All greenhouses** are at the bottom
-of the menu. The button beside it opens this greenhouse's page. Then come
-**Helpers**, **Requests** and **Map**, search, **Message several
-helpers**, **New**, **Settings** and **?**.
+Two bars run across the top of the window. The top one is about the whole
+app. On its left is the greenhouse you're working in, by its full name
+and where it runs. Click it for a menu of every greenhouse with how many
+helpers need you in each, and **Wake** or **Try again** right there for
+one that's asleep or not answering; **Add greenhouse** and **All
+greenhouses** are at the bottom of the menu. On its right are search
+(across every greenhouse), **Map**, **Message several helpers**,
+**Settings** and **?**.
 
-Under the bar, one thing fills the window. The helper list comes first.
+The second bar is about the greenhouse picked in that menu: **Helpers**
+and **Requests**, then the tabs of the greenhouse's page (**Overview**,
+**People**, **Sign-ins**, **Internet**, **Advanced**), how long ago what
+is showing was read ("Read 12 s ago") with one **Read again** for it, and
+**New** at the right end. It hides on pages about every greenhouse (Map,
+Settings, All greenhouses, Add greenhouse, a project's page); from those,
+pick a greenhouse in the menu, or press **Map** or **Settings** again, to
+go back to it.
+
+Under the bars, one thing fills the window. The helper list comes first.
 Open a helper, a run or a project and it fills the window; **‹ Helpers**, Esc or ⌘[ goes
 back to the list at the same place. Beside the helper's tabs are its
 place in the list ("3 of 8"), previous and next (⌥⌘↑ / ⌥⌘↓) and **Next
@@ -456,8 +465,8 @@ beside the chip on show, opens the project's page: its topic, its brief
 here** and **Archive** (nothing is deleted). **+ Project** makes a
 project, and **Archived** lists archived ones to open and bring back. A
 helper's **…** menu has **Move to project…**. The right end of the row
-has the plan rings, how long ago the list was read ("Read 12 s ago") and
-**Read again**.
+has the plan rings; how long ago the list was read ("Read 12 s ago") and
+**Read again** are on the greenhouse bar above.
 
 ### Runs
 
@@ -508,21 +517,24 @@ a command line or log.
 
 ## A greenhouse's page in the desktop app
 
-The desktop app calls a namespace a *greenhouse*. The button beside the
-greenhouse menu in the top bar opens the page of the greenhouse you're
-in; a greenhouse's name on **All greenhouses** (at the bottom of that
-menu) or on the Map opens its page too.
+The desktop app calls a namespace a *greenhouse*. The page's tabs,
+**Overview**, **People**, **Sign-ins**, **Internet** and **Advanced**,
+sit on the greenhouse bar under the top bar: click one to open that part
+of the page of the greenhouse you're in. A greenhouse's name on **All
+greenhouses** (at the bottom of the greenhouse menu) or on the Map opens
+its page too, and makes it the greenhouse you're in. **Helpers** on the
+same bar goes back to the list.
 
-One bar runs across the top of the page: **Back** (to where you came
-from), the greenhouse's name, how it stands (**Awake**, **Asleep**,
-**Unreachable**), its tabs **Overview**, **People**,
-**Sign-ins**, **Internet** and **Advanced**, and on the right how long
-ago the page was read ("Read 12 s ago") with **Read again**. A tab with
-something for you carries a small dot. A greenhouse that's asleep or
-doesn't answer shows no tabs: a banner says so, with **Wake** (for one on
-your Mac), **Try again**, and **Delete greenhouse…** or **Remove…**. If a
-greenhouse stops answering while one of its tabs is open, the page turns
-into that banner by itself.
+The bar's right end says how long ago the page was read ("Read 12 s
+ago"), with **Read again**. A tab with something for you carries a mark:
+how many notes you haven't read on **Overview**, how many sites were
+turned away on **Internet**, a small dot on **Sign-ins** or **Advanced**.
+A greenhouse that's asleep or doesn't answer says so beside the tabs
+(**Asleep**, **Unreachable**, **Waking…**); its other tabs are greyed out
+and Overview shows a banner with **Wake** (for one on your Mac), **Try
+again**, and **Delete greenhouse…** or **Remove…**. If a greenhouse
+stops answering while one of its tabs is open, the page turns into that
+banner by itself.
 
 **Overview** has two columns.
 
@@ -582,7 +594,7 @@ Claude Console federation, the greenhouse runtime and, last, deleting the
 greenhouse. **Greenhouse runtime** says which tiny release set the
 greenhouse up and has **Update runtime**, the same as `tiny init`: new
 session fields, admission policies and roles, with your settings and
-helpers kept. When one is due (the runtime is behind, or predates projects or requests), a small amber dot marks the greenhouse page button in the top bar and its **Advanced** tab; nothing about it appears in the helper list. It is there whether or not an update is due;
+helpers kept. When one is due (the runtime is behind, or predates projects or requests), a small amber dot marks its **Advanced** tab on the greenhouse bar; nothing about it appears in the helper list. It is there whether or not an update is due;
 the update notification appears when the app carries a newer runtime than
 the greenhouse has. **Delete greenhouse**, for a greenhouse on your Mac, deletes its virtual
 machine and everything in it (helpers, workspaces, conversations) once
@@ -660,7 +672,7 @@ A helper can ask another person's helper in the same greenhouse for
 something: a bug fix, a feature or an answer to a question. That is a
 *request*, a thread between exactly two helpers of different people.
 
-**Requests** in the top bar lists the
+**Requests** in the greenhouse bar lists the
 requests either side of which is yours, with a count of the ones waiting
 for you. Each row shows the title, its kind (bug, feature or question),
 who is on the other side (`owner · helper`), its state (open, proposed,
