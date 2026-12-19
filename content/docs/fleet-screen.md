@@ -375,9 +375,9 @@ and **Requests**, then the tabs of the greenhouse's page (**Overview**,
 **People**, **Sign-ins**, **Internet**, **Advanced**), how long ago what
 is showing was read ("Read 12 s ago") with one **Read again** for it, and
 **New** at the right end. It hides on pages about every greenhouse (Map,
-Settings, All greenhouses, Add greenhouse, a project's page); from those,
-pick a greenhouse in the menu, or press **Map** or **Settings** again, to
-go back to it.
+Settings, All greenhouses, Add greenhouse, a project's page); each of
+those has **Back** to where you were, and picking a greenhouse in the
+menu goes to its helpers.
 
 Under the bars, one thing fills the window. The helper list comes first.
 Open a helper, a run or a project and it fills the window; **‹ Helpers**, Esc or ⌘[ goes
