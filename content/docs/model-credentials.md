@@ -154,6 +154,14 @@ its signing keys, which is rare, usually at an upgrade.
 
 `tiny federation off` switches back to the stored credential.
 
+## Members need one of them
+
+If you give other people [member keys](/docs/threat-model/#owner-and-members),
+their helpers run on your model account, and the pod must not hold the real
+credential. So a member's helper only starts when the gateway or federation
+is on. With neither, it is refused. Codex helpers are refused for members
+altogether, because Codex keeps its login in the pod.
+
 ## What changes, and what doesn't
 
 - **Leaking the key is closed or bounded.** Behind the gateway there is no
