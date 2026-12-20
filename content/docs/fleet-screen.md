@@ -526,7 +526,10 @@ its page too, and makes it the greenhouse you're in. **Helpers** on the
 same bar goes back to the list. Each of them has a small line icon to
 the left of its name (a sprout for **Helpers**, two speech bubbles for
 **Requests**, four tiles, two heads, a key, a globe and sliders for the
-tabs), in the same colour as the words.
+tabs), in the same colour as the words. The same kind of icon marks
+**Map**, **Settings**, **Read again**, a helper's **Chat**, **Changes**
+and **Files** tabs, **Open pull request**, and the section headings on a
+greenhouse's page and on Settings.
 
 The bar's right end says how long ago the page was read ("Read 12 s
 ago"), with **Read again**. A tab with something for you carries a mark:
