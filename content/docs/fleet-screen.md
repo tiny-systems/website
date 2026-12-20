@@ -531,6 +531,12 @@ tabs), in the same colour as the words. The same kind of icon marks
 and **Files** tabs, **Open pull request**, and the section headings on a
 greenhouse's page and on Settings.
 
+To give a greenhouse a name of your own, use **Rename …** at the bottom
+of the greenhouse menu, or **Name** on its **Advanced** tab. Only the app
+on that Mac shows your name: nothing in the greenhouse changes, and
+`tiny` in the terminal still uses its own name. Leave the name empty to
+bring that back. A name another greenhouse already shows is refused.
+
 The bar's right end says how long ago the page was read ("Read 12 s
 ago"), with **Read again**. A tab with something for you carries a mark:
 how many notes you haven't read on **Overview**, how many sites were
