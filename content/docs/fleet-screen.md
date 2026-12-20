@@ -523,7 +523,10 @@ sit on the greenhouse bar under the top bar: click one to open that part
 of the page of the greenhouse you're in. A greenhouse's name on **All
 greenhouses** (at the bottom of the greenhouse menu) or on the Map opens
 its page too, and makes it the greenhouse you're in. **Helpers** on the
-same bar goes back to the list.
+same bar goes back to the list. Each of them has a small line icon to
+the left of its name (a sprout for **Helpers**, two speech bubbles for
+**Requests**, four tiles, two heads, a key, a globe and sliders for the
+tabs), in the same colour as the words.
 
 The bar's right end says how long ago the page was read ("Read 12 s
 ago"), with **Read again**. A tab with something for you carries a mark:
