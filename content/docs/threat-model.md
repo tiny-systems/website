@@ -56,6 +56,13 @@ person's helpers. Her helpers' pods can't mount secrets, run privileged or
 carry a cluster token. `tiny member rm <name>` stops her key within about
 10 to 15 seconds; her helpers stay.
 
+Projects ([channels](/docs/channels/)) are shared to use, but only the
+owner can change them. A member can start a project with its brief and put
+her helpers in any project. Every new helper in a project reads its brief
+first, the owner's helpers too, so only the owner can change a brief (the
+topic, and the title it names the project by), archive a project or delete
+one. That includes projects she started.
+
 The limits:
 
 - **Everyone with a key can still read.** The app lists every session, and
