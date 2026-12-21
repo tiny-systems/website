@@ -101,11 +101,13 @@ p { margin: 0; }
    and scaled to fit (home.js sets --s). */
 .window { position: relative; margin: 72px auto 0; max-width: 1080px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; text-align: left;
   box-shadow: 0 0 0 1px #000, 0 28px 56px -24px #000, 0 -30px 120px -40px #46D87A33; }
-.titlebar { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: 12px; }
-.titlebar i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; } .titlebar i + i { background: #FEBC2E; } .titlebar i + i + i { background: #28C840; }
-.titlebar span { margin-left: 12px; color: var(--text-3); }
-.titlebar em { margin-left: auto; font-style: normal; color: var(--leaf); background: var(--leaf-bg); padding: 2px 9px; border-radius: 99px; font-size: 11px; }
-.appframe { --s: 1; position: relative; height: calc(720px * var(--s)); overflow: hidden; background: #0E0F11; }
+/* The window buttons sit on the app's own top bar, in the room it leaves
+   for them (84 px at full size), as they do on the Mac: no bar of their own. */
+.titlebar { position: absolute; z-index: 1; top: 0; left: 0; height: calc(44px * var(--s)); display: flex; align-items: center; gap: calc(8px * var(--s)); padding-left: calc(20px * var(--s)); pointer-events: none; }
+.titlebar i { width: calc(12px * var(--s)); height: calc(12px * var(--s)); border-radius: 50%; background: #FF5F57; } .titlebar i + i { background: #FEBC2E; } .titlebar i + i + i { background: #28C840; }
+.demo-note { max-width: 1080px; margin: 72px auto -62px; text-align: right; } .demo-note em { font-style: normal; color: var(--leaf); background: var(--leaf-bg); padding: 2px 9px; border-radius: 99px; font-size: 11px; }
+.window { --s: 1; }
+.appframe { position: relative; height: calc(720px * var(--s)); overflow: hidden; background: #0E0F11; }
 .appframe iframe { position: absolute; top: 0; left: 0; width: 1180px; height: 720px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; display: block; }
 
 /* Grove: pinned while you scroll */
