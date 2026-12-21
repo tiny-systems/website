@@ -604,9 +604,9 @@
     },
     PickFolder: notInDemo,
     Retry: async () => { await new Promise((r) => setTimeout(r, 300)); if (params.get('fleetfail')) throw new Error('its API server doesn’t answer'); return null; },
-    // A greenhouse from a file someone sent: the demo "picks" Yuliya's.
-    PickKubeconfig: async () => '/Users/you/Downloads/yuliya-oci.kubeconfig',
-    ReadKubeconfig: async (path) => ({ path, contexts: [{ context: 'oci', server: 'https://100.111.238.30:6443', user: 'yuliya-oci', namespace: 'tiny', known: false }] }),
+    // A greenhouse from a file someone sent: the demo "picks" Sam's.
+    PickKubeconfig: async () => '/Users/you/Downloads/sam-oci.kubeconfig',
+    ReadKubeconfig: async (path) => ({ path, contexts: [{ context: 'oci', server: 'https://100.64.0.7:6443', user: 'sam-oci', namespace: 'tiny', known: false }] }),
     AddKubeconfig: async (path, picks) => {
       await ready;
       const out = picks.map((p) => ({ name: p.name || p.context, context: p.context, namespace: 'tiny' }));
@@ -614,7 +614,7 @@
       state.gardens.push(...out.map((t) => ({ target: t, where: 'From a file', local: false })));
       return clone(out);
     },
-    SignedInAs: async () => 'yuliya',
+    SignedInAs: async () => 'sam',
     Folder: async (dir) => ({ path: dir, name: dir.split('/').pop(), session: !dir.endsWith('/api'), recent: false, codex: dir.endsWith('/api'), codexRecent: false }),
     MacSessions: async () => {
       const ago = (m) => new Date(Date.now() - m * 60000).toISOString();
