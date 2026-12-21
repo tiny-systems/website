@@ -41,8 +41,10 @@ greenhouse's page) offers **New helper** or **New run**. New run opens a
 window that lists the playbooks the greenhouse can run (the built-ins and
 its own), with how many assistants and teammates each seats, its quorum
 and its time limit. A playbook the greenhouse can't run yet is greyed out
-and says why (an assistant it uses isn't signed in, or its hosts aren't
-on the allow-list), so you see it before you pick. Type the question or
+and says in a few words what it needs ("Needs Codex sign-in"). Above the
+list, each missing step is said once ("Sign in to Codex", "Let Gemini
+reach the sites it needs"), with a button to the tab of the greenhouse's
+page that takes it, so you see it before you pick. Type the question or
 the pull request, optionally change the seats, the quorum and who the
 teammate seats are for, and press **Check**: that is the same check
 `tiny playbook run` makes, plus, for a pull request, a lookup with this
