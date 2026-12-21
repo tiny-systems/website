@@ -433,6 +433,12 @@ assistant's own screen, a shell and **Monitoring** are under **…** (⌘4 to
 a helper (a node restart, an update), the conversation shows one grey
 line saying so, with a count if it happened several times in a row.
 
+Something the app can't show yet (an image a helper shared, a new kind of
+chat entry, or a question or request message from a newer runtime) shows
+its plain words in a dashed box with **Check for updates**, so nothing a
+helper sends is lost or shown wrong. A request draft's button says what
+it does: **Send “Plan + clarifying questions”**.
+
 Every button answers at once. One whose work takes a moment shows a
 spinner, and past three seconds how long it has been going ("Wake ·
 12s"); it can't be clicked twice. The state stays on the button when the
