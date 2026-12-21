@@ -632,8 +632,18 @@ what the greenhouse recorded about it (the pod's recent events), the
 first lines it printed, and where it runs. A stage that fails turns red
 and says why.
 
-**People** is kept for inviting others; for now it says only you use the
-greenhouse. **Sign-ins** is where each assistant (Claude Code, Codex,
+**People** lists you and the people you invited. **Invite a person…** asks
+for a name (lowercase letters and digits, with single dashes between) and
+saves a key file for you to send them privately; they add the greenhouse
+with **Add greenhouse → A file someone sent you**. With the key they start
+their own helpers, whose names begin with theirs, and send requests to
+yours; the greenhouse refuses them its settings and your helpers (see
+[owner and members](/docs/threat-model/#owner-and-members)). If you reach the
+greenhouse over Tailscale, share it with them in Tailscale too. **Take
+back…** makes the key stop working at once; their helpers stay. In
+**Requests**, a member shows by their name.
+
+**Sign-ins** is where each assistant (Claude Code, Codex,
 Gemini) is signed in, see [model credentials](/docs/model-credentials/).
 **Internet** chooses what helpers may reach (see [egress](/docs/egress/)).
 **Advanced** has the sandbox switch, where the Claude key is kept,
