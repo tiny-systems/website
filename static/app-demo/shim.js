@@ -227,6 +227,7 @@
   const appSettings = { openAtLogin: false, startVMs: true, checkUpdates: true, autoUpdate: true, language: 'system' };
   try { Object.assign(appSettings, JSON.parse(sessionStorage.getItem('demo.settings') || '{}')); } catch { /* fresh */ }
   const tailnet = { state: 'off' };
+  let members = params.get('members') ? params.get('members').split(',').map((name) => ({ name, since: '2026-12-01T10:00:00Z' })) : [];
 
   function emit(name, ...args) {
     const list = handlers.get(name);
@@ -894,6 +895,15 @@
       Object.assign(appSettings, v);
       try { sessionStorage.setItem('demo.settings', JSON.stringify(appSettings)); } catch { /* this load only */ }
     },
+    // People with a member's key; ?members=anna starts with one.
+    Members: async () => members.map((m) => ({ ...m })),
+    InviteMember: async (t, name) => {
+      if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name) || name.length > 30) throw new Error('use lowercase letters and digits, with single dashes between, starting with a letter');
+      if (members.some((m) => m.name === name)) throw new Error(`${name} already has a key; take it back first`);
+      members.push({ name, since: now() });
+      return `~/Downloads/tiny-greenhouse-${name}.kubeconfig`;
+    },
+    RemoveMember: async (t, name) => { members = members.filter((m) => m.name !== name); },
     // ?lang=uk stands for a Mac set to Ukrainian.
     SystemLanguages: async () => (params.get('lang') ? [params.get('lang')] : ['en-US']),
     CopyDiagnostics: notInDemo,
