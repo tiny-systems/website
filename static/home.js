@@ -13,7 +13,7 @@
   // The embedded app is laid out at 1180x720; scale it to the frame.
   const frame = $('appframe');
   if (frame) {
-    const fit = () => frame.style.setProperty('--s', String(Math.min(1, frame.clientWidth / 1180)));
+    const fit = () => frame.parentElement.style.setProperty('--s', String(Math.min(1, frame.clientWidth / 1180)));
     fit();
     new ResizeObserver(fit).observe(frame);
   }

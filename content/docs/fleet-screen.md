@@ -359,6 +359,18 @@ the matching page here. The first time you see a part, its card opens
 by itself, one at a time; **Got it** puts it away for good on that Mac,
 and **Settings → Help → Show tips again** brings every card back.
 
+## Language in the desktop app
+
+The desktop app speaks English and Ukrainian (Українська). Out of the
+box it follows the Mac: the first language in System Settings → General
+→ Language & Region that the app speaks wins, else English.
+**Settings → Language** picks one for the app alone (**System**,
+**English** or **Українська**); the window switches at once, and so do
+the app's File, View, Go and Help menus. Edit and Window are macOS's own.
+
+Only the app's words change. What helpers write, a greenhouse's own
+messages and `tiny` in the terminal stay in the language they use.
+
 ## The desktop app's window
 
 Two bars run across the top of the window. The top one is about the whole
