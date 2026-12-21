@@ -317,7 +317,7 @@ You need GitHub's `gh` installed and signed in (`gh auth login`).
 
 **Run once, then finish.** New helper has a **Run once, then finish** option for Claude Code: the task runs as one turn of `claude -p`, and the helper goes Done or Failed by itself. Nobody can message it or open its screen or shell while it runs; afterwards its chat shows what it did, and Changes and Files work as for any helper. Its row and header carry a small *once* mark. Anthropic bills `claude -p` as Agent SDK use, which the monthly API credit of a Claude plan covers, while an interactive helper on such a key is refused for lack of credit. From the command line: `tiny new --headless "the task"`. A greenhouse whose runtime predates it (before tiny v0.19.51) refuses with *update its runtime*.
 
-**Add by address.** A helper's **… → MCP servers…** also takes a server you type in: a short name (lowercase, like `lumistack`) and its `https://` address, for a Mac with no Claude Code to take servers from. Addresses on this Mac (`localhost`) and plain `http://` are refused, since a helper in a greenhouse can't or shouldn't use them. The site joins the greenhouse's allowed sites. Once saved, **Sign in** appears beside it: Claude Code in the helper starts the login and waits on a port in its container, the app forwards that port to this Mac and opens the sign-in page in your browser, and the service sends the browser back through it into the helper, which keeps the login in its workspace. The login never lands on the Mac.
+**Add by address.** A helper's **… → MCP servers…** also takes a server you type in: a short name (lowercase, like `lumistack`) and its `https://` address, for a Mac with no Claude Code to take servers from. Addresses on this Mac (`localhost`) and plain `http://` are refused, since a helper in a greenhouse can't or shouldn't use them. The site joins the greenhouse's allowed sites. Once saved, **Sign in** appears beside it: Claude Code in the helper starts the login, the app opens the sign-in page in your browser, the service sends the browser back to this Mac, and the app hands that return address to the login in the helper, which keeps it in its workspace.
 
 New helper lists the MCP servers Claude Code uses on this Mac (yours, and
 the chosen folder's). A server with a web address a helper can reach is
@@ -329,10 +329,15 @@ and one that runs as a program here.
 **… → MCP servers…** shows a helper's servers, drops or adds them (the
 helper restarts, files and conversation kept), and signs in. **Sign in**
 runs `claude mcp login` inside the helper, opens the sign-in page in your
-browser, and forwards the server's sign-in return port (47101 and up)
-from this Mac into the helper, so the page comes back there. The sign-in
-is saved in the helper's workspace and outlives restarts; the helper
-restarts once to use it. Signing in works for Claude Code helpers.
+browser, and listens on this Mac for the page to come back (on port
+47101 and up); the app then hands the return address to the login in the
+helper. The sign-in is saved in the helper's workspace and outlives
+restarts; the helper restarts once to use it. If it fails, the reason
+shows next to the button. Signing in works for Claude Code helpers.
+
+When a helper tried to sign in to a server on its own and couldn't (it
+can't open a browser in the greenhouse), a **Sign in** bar shows under
+its conversation, naming the server: one click does the same as above.
 
 
 ## MCP servers for every helper
