@@ -334,6 +334,29 @@ from this Mac into the helper, so the page comes back there. The sign-in
 is saved in the helper's workspace and outlives restarts; the helper
 restarts once to use it. Signing in works for Claude Code helpers.
 
+
+## MCP servers for every helper
+
+A greenhouse can give every new helper the same MCP servers, so you set
+up Linear or Figma once instead of per helper. On its **Internet** tab,
+**MCP servers for every helper** lists them: **Add from this Mac** picks
+from the servers Claude Code uses here, **Add by address** takes a name
+and an `https://` address. Either way the server's site joins the
+greenhouse's allowed sites. A project's page has **MCP servers for its
+helpers** too: helpers started in the project get those as well as the
+greenhouse's.
+
+New helper shows the shared servers ticked under **MCP servers every
+helper here gets**; untick one to leave it out for that helper. Helpers
+already running keep the servers they started with. A server that asks
+you to sign in asks each helper once, from its **… → MCP servers**.
+
+A project only takes servers by address: a server that runs a program
+goes on the greenhouse, where only its owner can add it. In a greenhouse
+with members, only the owner chooses a project's servers (see
+[owner and members](/docs/threat-model/#owner-and-members)). From the terminal: `tiny mcp`,
+`tiny mcp add NAME URL`, `tiny mcp --channel PROJECT add …`, and
+`tiny new --mcp-skip NAME`.
 ## Search every conversation
 
 The search box above the helper list filters helpers by name and, below
