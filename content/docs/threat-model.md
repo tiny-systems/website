@@ -42,6 +42,45 @@ agent *can* do, not whether it might try.
   model credential, no deploy key, no service-account token and no
   sidecar, only the command and its image.
 
+## Owner and members
+
+A greenhouse has one owner, the person who ran `tiny init`, and any number
+of members, each with a key made by `tiny member add <name>`. The cluster
+itself enforces what a member's key can do, so it holds whatever program
+uses the file, not just tiny.
+
+A member can start and work with her own helpers, answer her own cards,
+send requests and read the rest of the greenhouse. She cannot change the
+greenhouse's settings, read stored keys, make keys, or touch another
+person's helpers. Her helpers' pods can't mount secrets, run privileged or
+carry a cluster token. `tiny member rm <name>` stops her key within about
+10 to 15 seconds; her helpers stay.
+
+Projects ([channels](/docs/channels/)) are shared to use, but only the
+owner can change them. A member can start a project with its brief and put
+her helpers in any project. Every new helper in a project reads its brief
+first, the owner's helpers too, so only the owner can change a brief (the
+topic, and the title it names the project by), archive a project or delete
+one. That includes projects she started.
+
+The limits:
+
+- **Everyone with a key can still read.** The app lists every session, and
+  a member with kubectl can read them all.
+- **Her helpers spend your model account.** They use the owner's model
+  credential, so keep the [gateway or federation](/docs/model-credentials/)
+  on. A member's helper doesn't start without one.
+- **Tailscale access is separate.** tiny doesn't decide who is on your
+  tailnet. Someone who can reach the cluster but has no key can do nothing;
+  someone with the owner's key can do everything.
+- **Helpers made before this release** keep their older, wider permissions
+  until they next wake or restart.
+- **Cards that can't be verified don't run actions.** If the helper behind
+  a card is gone, or the card isn't for the person holding the key, it
+  shows without buttons.
+- **No Codex helpers for members, and no shells on GKE Sandbox.** The
+  cluster refuses both.
+
 ## What a session pod does not hold
 
 - Git credentials. Cloning uses a deploy key that is mounted read-only

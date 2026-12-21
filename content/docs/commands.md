@@ -176,6 +176,18 @@ sessions still start, unowned, `tiny collab` says the runtime predates
 collaboration, and the desktop app says the greenhouse's runtime predates
 requests.
 
+## People with their own key
+
+| command | what |
+|---|---|
+| `tiny member add <name> [-o <file>]` | make a member's key, a kubeconfig file for one person (default `./<name>.kubeconfig`). With it she can start her own helpers, answer cards and send requests, and read the greenhouse, but not change settings, other people's helpers or stored keys. The cluster refuses those, whichever tool holds the file |
+| `tiny member rm <name>` | take the key back; it stops working within about 10 to 15 seconds. Her helpers stay |
+
+Her helpers are named `m-<name>--…` and run on your model account, so the
+[gateway or federation](/docs/model-credentials/#members-need-one-of-them)
+must be on. `tiny init` records you as the greenhouse's owner and says so.
+More in the [threat model](/docs/threat-model/#owner-and-members).
+
 ## Playbooks
 
 | command | what |
